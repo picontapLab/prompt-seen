@@ -22,7 +22,8 @@ test('composition commits neither a search URL nor navigation until its final va
   await expect(input).toHaveValue('ink');
   await input.focus();
   await expect(input).toBeFocused();
-  await expect(page.locator('[data-search-status]')).toContainText('ink');
+  // Wait for the cold Worker index before exercising the composition events.
+  await expect(page.locator('[data-search-status]')).toContainText('ink', { timeout: 15_000 });
   await input.dispatchEvent('compositionstart');
   await composingText(input, '한');
   // The URL debounce must elapse: observing it immediately would pass even without protection.
