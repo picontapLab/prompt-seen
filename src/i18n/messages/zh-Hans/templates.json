@@ -9,7 +9,15 @@
     "count": "{count, plural, other {# 个模板}}",
     "fields": "{count, plural, other {# 个字段}}",
     "version": "版本 {version}",
-    "empty": "这种语言还没有模板。"
+    "empty": "这种语言还没有模板。",
+    "filters": {
+      "label": "筛选模板",
+      "all": "全部",
+      "textOnly": "纯文生图",
+      "singleEdit": "单图编辑",
+      "multiSeries": "多图参考与套图",
+      "emptyFiltered": "当前筛选下没有匹配的模板。"
+    }
   },
   "editor": {
     "fields": "字段",
@@ -58,6 +66,13 @@
       "empty-item": "第 {item} 项是空的，请删除或填写。",
       "invalid-option": "请为{label}选择一个选项。",
       "wrong-type": "这个值不能用于{label}，请重新填写。"
+    },
+    "series": {
+      "badge": "全系列共享",
+      "keptNotice": "切换到示例 {n} 时已保留你填写的全系列设定。",
+      "useAllValues": "全部字段重置为此示例",
+      "copySeries": "复制整套提示词（共 {count} 页）",
+      "copiedSeries": "已复制全部 {count} 页提示词"
     }
   },
   "tokens": {

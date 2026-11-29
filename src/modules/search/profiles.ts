@@ -255,9 +255,79 @@ const PROFILES = {
   },
 } as const;
 
+const ZH_HANS_TERMS = [
+  ['去路人', '消除路人', '移除路人', '去掉路人', '背景路人', '游客'],
+  ['去杂物', '清理杂物', '移除杂物', '消除杂物', '桌面杂物', '清理桌面'],
+  ['去电线', '移除电线', '消除电线', '架空电线', '架空线'],
+  ['瑕疵', '修瑕疵', '去瑕疵', '祛痘', '痘印', '斑点'],
+  ['反光', '去反光', '减弱反光', '眼镜反光', '镜片反光', '眩光', '倒影'],
+  ['逆光', '提亮', '补光', '补脸', '逆光人像', '逆光合影'],
+  ['扩图', '改画幅', '扩展画布', '延展画面', '补画'],
+  ['白底图', '白底商品图', '商品白底图', '纯白背景', '抠图换白底', '抠图'],
+  ['换背景', '整理背景', '替换背景', '背景替换', '保留产品字', '保留刻字', '保留标记'],
+  ['闭眼', '睁眼', '修成睁眼', '合影闭眼'],
+  ['老照片', '旧照', '折痕', '照片修复', '老照片修复', '去折痕'],
+  ['职业头像', '自拍转头像', '自拍转职业头像', '证件照', '形象照'],
+  ['多图套版', '多图风格统一', '风格统一', '图文套图', '小红书套图', '小红书', '系列图', '套图', '轮播'],
+  ['表情包', '贴纸', '真人照片转表情包', '宠物变人', '宠物拟人'],
+  ['极简', '极简主义', '简约'],
+  ['封面', '书籍封面', '书封'],
+] as const;
+
+const EN_TERMS = [
+  ['passerby', 'tourists', 'tourist', 'photobomber', 'background people', 'crowd'],
+  ['clutter', 'messy', 'tidy', 'cleanup', 'clean up', 'desk', 'table'],
+  ['overhead wires', 'power lines', 'wires', 'cables'],
+  ['glare', 'reflection', 'lens glare'],
+  ['eyeglasses', 'glasses', 'spectacles'],
+  ['blemish', 'acne', 'skin retouch', 'retouch', 'retouching', 'spot'],
+  ['closed eyes', 'blinking', 'blink', 'open eyes'],
+  ['outpaint', 'uncrop', 'extend', 'expand', 'aspect ratio'],
+  ['white background', 'pure white background', 'cutout', 'packshot', 'product listing'],
+  ['replace background', 'swap background', 'change background', 'clean up the background'],
+  ['keep label', 'preserve text', 'keep text', 'existing markings', 'label text'],
+  ['carousel', 'series', 'multi-image', 'consistent series', 'multi-image series'],
+  ['minimal', 'minimalist'],
+  ['dimension', 'dimensions', 'measurement', 'measurements'],
+  ['blueprint', 'cutaway', 'technical drawing'],
+  ['battle', 'pixel art', 'sprite'],
+  ['pet as human', 'pet into human', 'turn pet into human'],
+] as const;
+
+function zhHansAliases(text: string): string {
+  const norm = normalizeTerm(text, 'zh-Hans');
+  const out: string[] = [];
+  for (const group of ZH_HANS_TERMS) {
+    if (group.some((phrase) => norm.includes(normalizeTerm(phrase, 'zh-Hans')))) {
+      out.push(...group);
+    }
+  }
+  return [...new Set(out)].join(' ');
+}
+
+function enAliases(text: string): string {
+  const norm = normalizeTerm(text, 'en');
+  const tokens = new Set(tokenize(text, 'en'));
+  const contains = (phrase: string) => {
+    const words = queryTerms(phrase, 'en');
+    if (words.length <= 1) return words.length === 1 && tokens.has(words[0]!);
+    const escaped = normalizeTerm(phrase, 'en')
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/\s+/g, '\\s+');
+    return new RegExp(`(?:^|[^a-z0-9])${escaped}(?=$|[^a-z0-9])`).test(norm);
+  };
+  const out: string[] = [];
+  for (const group of EN_TERMS) {
+    if (group.some(contains)) out.push(...group);
+  }
+  return [...new Set(out)].join(' ');
+}
+
 export function domainAliases(text: string, locale: string, kind?: SearchKind): string {
   if (locale === 'zh-Hant') return traditionalChineseAliases(text, kind);
+  if (locale === 'zh-Hans') return zhHansAliases(text);
   const language = locale.split('-')[0]!.toLowerCase();
+  if (language === 'en') return enAliases(text);
   if (language === 'ko')
     return (
       koreanAliases(text) +

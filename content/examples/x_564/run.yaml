@@ -25,7 +25,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 1:1
 notes:
   en: The four-minute difference and the pilot-only demo label now sit together in the middle of the paper. No extra numeric labels or charts are present.
   zh-Hans: 缩短四分钟的结论与「仅限本次试点」的演示数据说明一同位于纸面中央。画面没有多余的数字标签或图表。
@@ -39,3 +40,43 @@ notes:
   it: La riduzione di quattro minuti e l’indicazione che i dati dimostrativi si riferiscono solo alla prova pilota sono riunite al centro. Non compaiono altri numeri o grafici.
   ar: يجتمع في الوسط فرق الدقائق الأربع والتنبيه إلى أن البيانات التوضيحية تخص هذه التجربة فقط. لا توجد أرقام توضيحية أو رسوم بيانية إضافية.
   zh-Hant: 縮短四分鐘的結論與「僅限本次試辦」的示範資料說明都位於紙面中央。畫面沒有多餘的數字標示或圖表。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1080) was cropped/resized from the raw 1254×1254 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1080）是在模型原始输出（1254×1254）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1080）是在模型原始輸出（1254×1254）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1080）はモデルの元出力（1254×1254）からトリミング／リサイズされています。
+  ko: 게시본(1080×1080)은 모델 원본 출력(1254×1254)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1080) wurde aus der Rohausgabe (1254×1254) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1080) se recortó/redimensionó a partir de la salida original (1254×1254).
+  fr: La version publiée (1080×1080) a été recadrée/redimensionnée à partir de la sortie brute (1254×1254).
+  it: La versione pubblicata (1080×1080) è stata ritagliata/ridimensionata dall’output grezzo (1254×1254).
+  pt-BR: A versão publicada (1080×1080) foi recortada/redimensionada da saída bruta (1254×1254).
+  ru: Опубликованная версия (1080×1080) обрезана/масштабирована из исходного вывода модели (1254×1254).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1080) من المخرج الخام للنموذج (1254×1254).
+observation:
+  en: The four-minute difference and the pilot-only demo label now sit together in the middle of the paper. No extra numeric labels or charts are present.
+  zh-Hans: 缩短四分钟的结论与「仅限本次试点」的演示数据说明一同位于纸面中央。画面没有多余的数字标签或图表。
+  es: La diferencia de cuatro minutos y la aclaración de que los datos de ejemplo se limitan al piloto están juntas en el centro. No hay cifras ni gráficos adicionales.
+  pt-BR: A diferença de quatro minutos e a indicação de que os dados demonstrativos se limitam ao piloto estão juntas no centro. Não aparecem outros números nem gráficos.
+  ja: 4 分短縮という結果と、この試行だけのデモデータである旨の注記が中央にまとまっている。ほかの数値ラベルやグラフはない。
+  ko: 4분 단축이라는 결과와 이번 실험에만 해당하는 예시 데이터라는 설명이 중앙에 모여 있다. 추가 수치나 그래프는 없다.
+  de: Die Verkürzung um vier Minuten und der Hinweis auf die nur für diesen Versuch geltenden Beispieldaten stehen zusammen in der Mitte. Weitere Zahlenangaben oder Diagramme fehlen.
+  fr: L’écart de quatre minutes et la mention qui limite ces données de démonstration à l’essai figurent ensemble au centre. Aucun chiffre ni graphique supplémentaire n’apparaît.
+  ru: Сокращение на четыре минуты и пояснение, что демонстрационные данные относятся только к пилотному проекту, расположены вместе в центре. Других числовых подписей и диаграмм нет.
+  zh-Hant: 縮短四分鐘的結論與「僅限本次試辦」的示範資料說明都位於紙面中央。畫面沒有多餘的數字標示或圖表。
+  it: La riduzione di quattro minuti e l’indicazione che i dati dimostrativi si riferiscono solo alla prova pilota sono riunite al centro. Non compaiono altri numeri o grafici.
+  ar: يجتمع في الوسط فرق الدقائق الأربع والتنبيه إلى أن البيانات التوضيحية تخص هذه التجربة فقط. لا توجد أرقام توضيحية أو رسوم بيانية إضافية.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

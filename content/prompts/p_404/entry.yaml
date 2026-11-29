@@ -10,6 +10,7 @@ categoryId: landscape
 styleIds: []
 useCaseIds:
   - social-post
+  - photo-restoration
 coverAssetId: a_633
 relatedTemplateIds: []
 model:
@@ -48,6 +49,10 @@ inputRequirements:
         zh-Hant: 要修改的照片
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 同尺度检查噪点空区和有纹理区。蜡感涂抹、新造纹理或合并灯点即退回。
+    en: "Check at 100% zoom: Inspect fine grain and hair edges at 100% scale to verify denoising did not
+      over-smooth details."
 showcaseExampleId: x_473
 promptProvenance: independent-adaptation
 inspirationSources:

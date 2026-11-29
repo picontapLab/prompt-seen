@@ -25,7 +25,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 4:5
 notes:
   en: The whole ivory mug sits below the title. Both lines are legible, and the square handle and single blue mark are visible.
   zh-Hans: 标题下完整显示整只象牙白杯。两行字均清楚可读，方形杯柄和唯一的一道蓝色笔触也清晰可见。
@@ -39,3 +40,43 @@ notes:
   it: Sotto il titolo si vede l’intera tazza avorio. Le due righe sono leggibili e si distinguono il manico squadrato e l’unico tratto blu.
   ar: يظهر الكوب العاجي كاملا تحت العنوان. السطران مقروءان ويمكن تمييز المقبض المربع والأثر الأزرق الوحيد.
   zh-Hant: 標題下完整呈現整只象牙白杯。兩行文字都清楚可讀，方形杯把和唯一一道藍色筆觸也清晰可見。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1350) was cropped/resized from the raw 1122×1402 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1350）是在模型原始输出（1122×1402）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1350）是在模型原始輸出（1122×1402）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1350）はモデルの元出力（1122×1402）からトリミング／リサイズされています。
+  ko: 게시본(1080×1350)은 모델 원본 출력(1122×1402)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1350) wurde aus der Rohausgabe (1122×1402) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1350) se recortó/redimensionó a partir de la salida original (1122×1402).
+  fr: La version publiée (1080×1350) a été recadrée/redimensionnée à partir de la sortie brute (1122×1402).
+  it: La versione pubblicata (1080×1350) è stata ritagliata/ridimensionata dall’output grezzo (1122×1402).
+  pt-BR: A versão publicada (1080×1350) foi recortada/redimensionada da saída bruta (1122×1402).
+  ru: Опубликованная версия (1080×1350) обрезана/масштабирована из исходного вывода модели (1122×1402).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1350) من المخرج الخام للنموذج (1122×1402).
+observation:
+  en: The whole ivory mug sits below the title. Both lines are legible, and the square handle and single blue mark are visible.
+  zh-Hans: 标题下完整显示整只象牙白杯。两行字均清楚可读，方形杯柄和唯一的一道蓝色笔触也清晰可见。
+  es: La taza entera queda debajo del título. Se leen las dos líneas y se distinguen el asa cuadrada y el único trazo azul.
+  pt-BR: A caneca aparece inteira sob o título. As duas linhas são legíveis, e a alça quadrada e o único traço azul ficam visíveis.
+  ja: 見出しの下にマグ全体が収まる。二行とも読め、角形の取っ手と一本だけの青い筆跡が見える。
+  ko: 제목 아래에 머그 전체가 보인다. 두 줄 모두 읽을 수 있고 각진 손잡이와 하나뿐인 파란 붓 자국도 보인다.
+  de: Der Becher ist unter der Überschrift vollständig zu sehen. Beide Zeilen sind lesbar. Der eckige Henkel und der einzelne blaue Strich sind erkennbar.
+  fr: La tasse apparaît en entier sous le titre. Les deux lignes sont lisibles et l’on distingue l’anse carrée et l’unique trait bleu.
+  ru: Кружка видна целиком под заголовком. Обе строки разборчивы, видны прямоугольная ручка и единственный синий мазок.
+  zh-Hant: 標題下完整呈現整只象牙白杯。兩行文字都清楚可讀，方形杯把和唯一一道藍色筆觸也清晰可見。
+  it: Sotto il titolo si vede l’intera tazza avorio. Le due righe sono leggibili e si distinguono il manico squadrato e l’unico tratto blu.
+  ar: يظهر الكوب العاجي كاملا تحت العنوان. السطران مقروءان ويمكن تمييز المقبض المربع والأثر الأزرق الوحيد.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

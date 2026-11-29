@@ -9,7 +9,15 @@
     "count": "{count, plural, other {템플릿 #개}}",
     "fields": "{count, plural, other {입력 항목 #개}}",
     "version": "버전 {version}",
-    "empty": "아직 이 언어로 된 템플릿이 없습니다."
+    "empty": "아직 이 언어로 된 템플릿이 없습니다.",
+    "filters": {
+      "label": "템플릿 필터",
+      "all": "전체",
+      "textOnly": "텍스트 전용",
+      "singleEdit": "단일 이미지 편집",
+      "multiSeries": "다중 이미지·시리즈",
+      "emptyFiltered": "이 필터에 맞는 템플릿이 없습니다."
+    }
   },
   "editor": {
     "fields": "입력 항목",
@@ -58,6 +66,13 @@
       "empty-item": "{item}번 항목이 비어 있습니다. 입력하거나 제거하세요.",
       "invalid-option": "{label}: 제시된 옵션 중 하나를 선택하세요.",
       "wrong-type": "{label}: 사용할 수 없는 값입니다. 다시 입력하세요."
+    },
+    "series": {
+      "badge": "시리즈 공통",
+      "keptNotice": "샘플 {n}(으)로 전환할 때 시리즈 공통 설정을 유지했습니다.",
+      "useAllValues": "모든 항목을 이 샘플로 초기화",
+      "copySeries": "전체 시리즈 복사 ({count}페이지)",
+      "copiedSeries": "전체 {count}페이지를 복사했습니다"
     }
   },
   "tokens": {

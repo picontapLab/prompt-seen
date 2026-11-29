@@ -338,6 +338,7 @@ describe('queries', () => {
   it('round-trips the URL fragment and drops unknown values', () => {
     const q = {
       style: 'ink',
+      cat: [],
       use: ['poster'],
       shape: ['portrait' as const, 'panorama' as const],
       ref: ['required' as const],
@@ -349,6 +350,29 @@ describe('queries', () => {
       use: ['poster'],
     });
     expect(formatQuery(EMPTY_QUERY)).toBe('');
+  });
+
+  it('filters by category, counts category facets, and round-trips cat in the URL fragment', () => {
+    const catPrompts = [
+      prompt(10, { categoryId: 'product', styleIds: ['ink'], useCaseIds: ['poster'] }),
+      prompt(11, { categoryId: 'portrait', styleIds: ['neon'], useCaseIds: ['avatar'] }),
+      prompt(12, { categoryId: 'product', styleIds: ['neon'], useCaseIds: ['avatar'] }),
+    ];
+    const { index: catIndex } = composeFeed(
+      input(catPrompts, {
+        terms: [
+          { kind: 'style', id: 'ink', label: 'Ink', aliases: [], count: 1, path: null },
+          { kind: 'style', id: 'neon', label: 'Neon', aliases: [], count: 2, path: null },
+          { kind: 'category', id: 'product', label: 'Product', aliases: [], count: 2, path: null },
+          { kind: 'category', id: 'portrait', label: 'Portrait', aliases: [], count: 1, path: null },
+        ],
+      }),
+    );
+    expect(queryResults(catIndex, { ...EMPTY_QUERY, cat: ['product'] }).map((f) => f.id)).toEqual(['p_010', 'p_012']);
+    const counts = facetCounts(catIndex, { ...EMPTY_QUERY, style: 'neon' });
+    expect(counts.cat).toEqual({ product: 1, portrait: 1 });
+    const q = { ...EMPTY_QUERY, cat: ['product'] };
+    expect(parseQuery(formatQuery(q), catIndex)).toEqual(q);
   });
 });
 

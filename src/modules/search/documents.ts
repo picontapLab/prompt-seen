@@ -85,6 +85,21 @@ export function searchDocuments({ index, prompt, template, pages }: DocumentSour
 
   const docs: SearchDocument[] = [];
 
+  const taskKeywords = (
+    refMode: 'none' | 'optional' | 'required' | undefined,
+    refCount: number | undefined,
+    locale: string,
+  ): string[] => {
+    if (refMode !== 'required') return [];
+    const lang = locale.split('-')[0]!.toLowerCase();
+    const out =
+      lang === 'zh'
+        ? ['原图编辑', '图生图', '修图', '参考图']
+        : ['image edit', 'photo editing', 'reference image'];
+    if ((refCount ?? 0) >= 2) out.push(lang === 'zh' ? '多图参考' : 'multi-image');
+    return out;
+  };
+
   for (const p of index.prompts) {
     const detail = prompt(p.id);
     const { tags, tagLocales, words } = collect([
@@ -92,6 +107,16 @@ export function searchDocuments({ index, prompt, template, pages }: DocumentSour
       ...p.styleIds.map((id) => term('style', id)),
       ...p.useCaseIds.map((id) => term('useCase', id)),
     ]);
+    const refMode = detail?.test.referenceImage ?? p.referenceImage;
+    const refCount = p.referenceCount ?? detail?.examples[0]?.references.length ?? 0;
+    const extraGuidance = [
+      detail?.inputInstructions,
+      detail?.invariants,
+      detail?.inspectionChecklist,
+      detail?.facts?.observation,
+      detail?.facts?.limitation,
+      ...(detail?.inputSlots?.map((s) => s.label) ?? []),
+    ].filter(Boolean);
     docs.push({
       id: `prompt:${p.id}`,
       kind: 'prompt',
@@ -104,9 +129,20 @@ export function searchDocuments({ index, prompt, template, pages }: DocumentSour
       thumb: thumbOf(p.cover),
       tags,
       tagLocales,
-      terms: [p.id, p.frameNumber, words, p.hasGifOutput || p.cover.mimeType === 'image/gif' ? 'GIF' : ''].join(' \n'),
+      referenceMode: refMode,
+      referenceCount: refCount,
+      ...(p.postProcessing && p.postProcessing !== 'none' ? { postProcessing: p.postProcessing } : {}),
+      terms: [
+        p.id,
+        p.frameNumber,
+        words,
+        ...taskKeywords(refMode, refCount, index.locale),
+        p.hasGifOutput || p.cover.mimeType === 'image/gif' ? 'GIF' : '',
+      ].join(' \n'),
       model: [p.model.displayName, p.model.providerModelId].filter(Boolean).join(' \n'),
-      body: detail ? `${detail.prompt.text}\n${explanationText(detail.body)}` : p.promptOpening,
+      body: detail
+        ? [detail.prompt.text, explanationText(detail.body), ...extraGuidance].join('\n')
+        : p.promptOpening,
     });
   }
 
@@ -117,6 +153,14 @@ export function searchDocuments({ index, prompt, template, pages }: DocumentSour
       ...(detail?.taxonomy.styles ?? []).map((s) => term('style', s.id)),
       ...(detail?.taxonomy.useCases ?? []).map((u) => term('useCase', u.id)),
     ]);
+    const refMode = detail?.referenceImage ?? t.referenceImage;
+    const refCount = t.referenceCount ?? detail?.examples[0]?.references.length ?? 0;
+    const extraGuidance = [
+      detail?.inputInstructions,
+      detail?.invariants,
+      detail?.inspectionChecklist,
+      ...(detail?.inputSlots?.map((s) => s.label) ?? []),
+    ].filter(Boolean);
     docs.push({
       id: `template:${t.id}`,
       kind: 'template',
@@ -129,15 +173,19 @@ export function searchDocuments({ index, prompt, template, pages }: DocumentSour
       thumb: thumbOf(t.cover),
       tags,
       tagLocales,
+      referenceMode: refMode,
+      referenceCount: refCount,
+      ...(t.postProcessing && t.postProcessing !== 'none' ? { postProcessing: t.postProcessing } : {}),
       terms: [
         t.id,
         words,
+        ...taskKeywords(refMode, refCount, index.locale),
         t.hasGifOutput || t.cover?.mimeType === 'image/gif' ? 'GIF' : '',
         ...(detail?.version.fields.map((f) => f.label) ?? []),
       ].join(' \n'),
       model: '',
       body: detail
-        ? `${detail.version.body.replace(/\{\{\s*\w+\s*\}\}/g, ' ')}\n${explanationText(detail.body)}`
+        ? [detail.version.body.replace(/\{\{\s*\w+\s*\}\}/g, ' '), explanationText(detail.body), ...extraGuidance].join('\n')
         : t.bodyExcerpt,
     });
   }

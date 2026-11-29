@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import type { ImageRef } from '@/modules/content/types';
+import type { ImageRef, PostProcessingKind } from '@/modules/content/types';
 import { IsolatedMessage } from '@/ui/rich-text/IsolatedMessage';
 import styles from './GifBadge.module.css';
 
@@ -21,23 +21,31 @@ export const gifBadgeViewportHost = styles.viewportHost!;
 export function GifBadge({
   image,
   hasGifOutput,
+  postProcessing,
   overlay = false,
 }: {
   image?: Pick<ImageRef, 'mimeType' | 'generationModel'> | null;
   hasGifOutput?: boolean;
+  postProcessing?: PostProcessingKind | null;
   overlay?: boolean;
 }) {
   const t = useTranslations('primitives.media');
   const gif = image?.mimeType === 'image/gif';
   if (!gif && !hasGifOutput) return null;
-  const label =
-    gif && image.generationModel ? (
-      <IsolatedMessage format={(model) => t('gifGenerated', { model })} value={image.generationModel} dir="ltr" />
-    ) : gif ? null : (
-      t('gifExample')
-    );
+  const composed = postProcessing === 'frame-compose';
+  const label = composed ? (
+    t('gifComposed')
+  ) : gif && image.generationModel ? (
+    <IsolatedMessage format={(model) => t('gifGenerated', { model })} value={image.generationModel} dir="ltr" />
+  ) : gif ? null : (
+    t('gifExample')
+  );
   return (
-    <span className={styles.badge} data-overlay={overlay || undefined} data-media-badge="gif">
+    <span
+      className={styles.badge}
+      data-overlay={overlay || undefined}
+      data-media-badge={composed ? 'composed-gif' : 'gif'}
+    >
       {label ? (
         <>
           <span className={styles.full}>{label}</span>

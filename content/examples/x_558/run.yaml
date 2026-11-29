@@ -25,7 +25,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 4:5
 notes:
   en: Three bowls form a vertical column beside the lunchbox. The list pairs cooking with rice, draining with chickpeas and slicing with cucumber.
   zh-Hans: 三个碗在餐盒旁纵向排列。清单逐项对应煮米饭、沥干鹰嘴豆、切黄瓜片。
@@ -39,3 +40,43 @@ notes:
   it: Le tre ciotole formano una colonna a fianco del portapranzo. La lista indica di cuocere il riso, scolare i ceci e affettare il cetriolo.
   ar: "تصطف الأوعية الثلاثة عموديا إلى جانب العلبة. وتربط القائمة كل مكون بالخطوة الخاصة به: طهي الأرز وتصفية الحمص وتقطيع الخيار إلى شرائح."
   zh-Hant: 三個碗在便當盒旁縱向排列。清單逐項對應煮米飯、瀝乾鷹嘴豆、將小黃瓜切片。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1350) was cropped/resized from the raw 1122×1402 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1350）是在模型原始输出（1122×1402）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1350）是在模型原始輸出（1122×1402）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1350）はモデルの元出力（1122×1402）からトリミング／リサイズされています。
+  ko: 게시본(1080×1350)은 모델 원본 출력(1122×1402)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1350) wurde aus der Rohausgabe (1122×1402) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1350) se recortó/redimensionó a partir de la salida original (1122×1402).
+  fr: La version publiée (1080×1350) a été recadrée/redimensionnée à partir de la sortie brute (1122×1402).
+  it: La versione pubblicata (1080×1350) è stata ritagliata/ridimensionata dall’output grezzo (1122×1402).
+  pt-BR: A versão publicada (1080×1350) foi recortada/redimensionada da saída bruta (1122×1402).
+  ru: Опубликованная версия (1080×1350) обрезана/масштабирована из исходного вывода модели (1122×1402).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1350) من المخرج الخام للنموذج (1122×1402).
+observation:
+  en: Three bowls form a vertical column beside the lunchbox. The list pairs cooking with rice, draining with chickpeas and slicing with cucumber.
+  zh-Hans: 三个碗在餐盒旁纵向排列。清单逐项对应煮米饭、沥干鹰嘴豆、切黄瓜片。
+  es: Los tres cuencos forman una columna junto a la fiambrera. La lista indica cocer el arroz, escurrir los garbanzos y cortar el pepino en rodajas.
+  pt-BR: As três tigelas ficam em coluna ao lado da marmita. A lista orienta a cozinhar o arroz, escorrer o grão-de-bico e fatiar o pepino.
+  ja: 三つの器が弁当箱の横に縦に並ぶ。一覧では、ご飯は炊く、ひよこ豆は水を切る、きゅうりは薄く切る、と作業が対応している。
+  ko: 그릇 세 개가 도시락통 옆에 세로로 늘어서 있다. 목록에서 밥은 짓고 병아리콩은 물기를 빼며 오이는 썰도록 각각 안내한다.
+  de: "Die drei Schalen bilden neben der Dose eine Spalte. Die Liste ordnet jedem Schritt die richtige Zutat zu: Reis kochen, Kichererbsen abtropfen lassen und Gurke schneiden."
+  fr: Les trois bols sont alignés verticalement à côté de la boîte. La liste associe le riz à la cuisson, les pois chiches à l’égouttage et le concombre à la découpe.
+  ru: Три миски выстроены вертикально рядом с ланчбоксом. В списке указано сварить рис, слить воду с нута и нарезать огурец.
+  zh-Hant: 三個碗在便當盒旁縱向排列。清單逐項對應煮米飯、瀝乾鷹嘴豆、將小黃瓜切片。
+  it: Le tre ciotole formano una colonna a fianco del portapranzo. La lista indica di cuocere il riso, scolare i ceci e affettare il cetriolo.
+  ar: "تصطف الأوعية الثلاثة عموديا إلى جانب العلبة. وتربط القائمة كل مكون بالخطوة الخاصة به: طهي الأرز وتصفية الحمص وتقطيع الخيار إلى شرائح."
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

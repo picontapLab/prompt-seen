@@ -178,6 +178,40 @@
       font-size: var(--text-xl);
     }
   }
+  .refNotice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    background: var(--surface-sunken);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+  .refThumb {
+    inline-size: 32px;
+    block-size: 32px;
+    object-fit: cover;
+    border-radius: var(--radius-image);
+    outline: 1px solid var(--image-hairline);
+    outline-offset: -1px;
+    flex: none;
+  }
+  .refPill {
+    padding: 2px var(--space-8);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+  .refText {
+    color: var(--text-secondary);
+  }
   .actions {
     display: flex;
     flex-wrap: wrap;

@@ -131,6 +131,20 @@ type Localized = {
 // Summaries: the small records lists, feeds, search and related links use (§3.5: the browser
 // gets title, cover, taxonomy, summary and address, never the full prompt).
 
+export type ReferenceRequirement = 'none' | 'optional' | 'required';
+export type PostProcessingKind = 'none' | 'crop-resize' | 'pad-extend' | 'frame-compose';
+
+export type InputSlotView = {
+  id: string;
+  label: string;
+  labelLocale?: string | null;
+  min: number;
+  max: number;
+  acceptedRatios?: string[];
+  subjectConstraints?: string | null;
+  subjectConstraintsLocale?: string | null;
+};
+
 export type PromptSummary = Localized & {
   kind: 'prompt';
   /** Derived from example outputs, never reference inputs. */
@@ -152,6 +166,10 @@ export type PromptSummary = Localized & {
   /** First sentence of the prompt, for the card hover line (§11.8.2). */
   promptOpening: string;
   annotated: boolean;
+  referenceImage?: ReferenceRequirement;
+  referenceCount?: number;
+  beforeThumb?: ImageRef | null;
+  postProcessing?: PostProcessingKind;
 };
 
 export type TemplateSummary = Localized & {
@@ -163,6 +181,11 @@ export type TemplateSummary = Localized & {
   promptLanguage: string;
   /** The opening of the body with placeholders, for template cards (§11.8.1). */
   bodyExcerpt: string;
+  referenceImage?: ReferenceRequirement;
+  referenceCount?: number;
+  categoryId?: string | null;
+  useCaseIds?: string[];
+  postProcessing?: PostProcessingKind;
 };
 
 export type CollectionSummary = Localized & {
@@ -230,6 +253,13 @@ export type ExampleRunView = {
   outputs: ImageRef[];
   notes: string | null;
   notesLocale?: string | null;
+  observation?: string | null;
+  observationLocale?: string | null;
+  limitation?: string | null;
+  limitationLocale?: string | null;
+  postProcessing?: PostProcessingKind;
+  postProcessingNote?: string | null;
+  postProcessingNoteLocale?: string | null;
 };
 
 export type SourceInfo = {
@@ -270,6 +300,11 @@ export type PromptDetail = PromptSummary & {
   facts?: PromptFacts;
   inputInstructions?: string | null;
   inputInstructionsLocale?: string | null;
+  inputSlots?: InputSlotView[];
+  invariants?: string | null;
+  invariantsLocale?: string | null;
+  inspectionChecklist?: string | null;
+  inspectionChecklistLocale?: string | null;
   showcaseExampleId?: string | null;
   promptProvenance?: 'unknown' | 'original' | 'independent-adaptation' | 'source-prompt';
   inspirationSources?: InspirationSource[];
@@ -323,6 +358,11 @@ export type TemplateDetail = TemplateSummary & {
   translationOfWorkPath?: string | null;
   inputInstructions?: string | null;
   inputInstructionsLocale?: string | null;
+  inputSlots?: InputSlotView[];
+  invariants?: string | null;
+  invariantsLocale?: string | null;
+  inspectionChecklist?: string | null;
+  inspectionChecklistLocale?: string | null;
   seo: SeoText;
   body: RichBlock[];
   toc: TocItem[];

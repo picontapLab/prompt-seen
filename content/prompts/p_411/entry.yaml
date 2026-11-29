@@ -10,6 +10,7 @@ categoryId: portrait
 styleIds: []
 useCaseIds:
   - social-post
+  - photo-restoration
 coverAssetId: a_663
 relatedTemplateIds: []
 model:
@@ -48,6 +49,10 @@ inputRequirements:
         zh-Hant: 要修改的照片
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 猫看 M 纹、犬看鼻斑和扣件。新增胡须、毛斑移位、出现双轮廓或背景被锐化即退回。
+    en: "Check at 100% zoom: Fine overlapping whiskers and fur tips cannot be verified strand-by-strand
+      after deblurring."
 showcaseExampleId: x_487
 promptProvenance: original
 inspirationSources: []

@@ -78,6 +78,10 @@ export const inputRequirementsSchema = z
   .object({
     referenceImage: z.enum(['none', 'optional', 'required']).default('none'),
     instructions: localeText.default({}),
+    /** Elements of the source image(s) that must stay unchanged. */
+    invariants: localeText.optional(),
+    /** Concrete verification checklist for inspecting the generated result. */
+    inspectionChecklist: localeText.optional(),
     slots: z
       .array(
         z
@@ -86,6 +90,8 @@ export const inputRequirementsSchema = z
             labels: localeText,
             min: z.number().int().nonnegative(),
             max: z.number().int().positive(),
+            acceptedRatios: z.array(z.string().trim().min(1)).optional(),
+            subjectConstraints: localeText.optional(),
           })
           .strict()
           .refine((s) => s.min <= s.max, 'slot minimum exceeds maximum'),
@@ -184,6 +190,7 @@ const fieldBase = {
   name: z.string().regex(FIELD_NAME_PATTERN, 'field names start with a lowercase letter, then letters or digits'),
   required: z.boolean().default(false),
   group: termId.nullable().default(null),
+  scope: z.enum(['item', 'series']).optional(),
   labels: localeText,
   help: localeText.default({}),
 };
@@ -198,6 +205,8 @@ const stringField = z
     minLength: count,
     maxLength: positive,
     multiline: z.boolean().default(false),
+    renderPrefix: z.string().optional(),
+    renderSuffix: z.string().optional(),
   })
   .strict();
 const listField = z
@@ -209,6 +218,8 @@ const listField = z
     maxItems: positive,
     itemMaxLength: positive,
     separator: z.string().min(1).default(', '),
+    renderPrefix: z.string().optional(),
+    renderSuffix: z.string().optional(),
   })
   .strict();
 const enumField = z
@@ -314,6 +325,9 @@ export const exampleRunSchema = z
     notes: localeText.default({}),
     observation: localeText.default({}),
     limitation: localeText.default({}),
+    /** Offline post-processing applied to the model output before publication. */
+    postProcessing: z.enum(['none', 'crop-resize', 'pad-extend', 'frame-compose']).optional(),
+    postProcessingNote: localeText.optional(),
   })
   .strict()
   .refine((r) => r.promptId !== null || r.template !== null, {

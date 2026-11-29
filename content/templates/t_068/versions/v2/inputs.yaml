@@ -1,0 +1,31 @@
+referenceImage: required
+instructions:
+  en: Upload the first blue axonometric result from case 42.
+  zh-Hans: 上传案例 42 第一轮生成的蓝色轴测图。
+  ja: 作例 42 で最初に生成した青い軸測投影図をアップロードしてください。
+  de: Lade das erste blaue axonometrische Ergebnis aus Beispiel 42 hoch.
+  pt-BR: Envie o primeiro resultado axonométrico azul do caso 42.
+  es: Sube el primer resultado axonométrico azul del caso 42.
+  ko: 사례 42의 첫 번째 파란색 축측도 결과를 업로드하세요.
+  zh-Hant: 上傳案例 42 第一輪生成的藍色軸測圖。
+  fr: Importez le premier résultat axonométrique bleu du cas 42.
+  it: Carica il primo risultato assonometrico blu del caso 42.
+  ru: Загрузите первый синий аксонометрический результат из примера 42.
+  ar: ارفع النتيجة المحورية الزرقاء الأولى من الحالة 42.
+slots:
+  - id: axonometric
+    labels:
+      en: First axonometric result
+      zh-Hans: 第一轮轴测图
+      ja: 最初に生成した軸測投影図
+      de: Erstes axonometrisches Ergebnis
+      pt-BR: Primeiro resultado axonométrico
+      es: Primer resultado axonométrico
+      ko: 첫 번째 축측도 결과
+      zh-Hant: 第一輪軸測圖
+      fr: Premier résultat axonométrique
+      it: Primo risultato assonometrico
+      ru: Первый аксонометрический результат
+      ar: النتيجة المحورية الأولى
+    min: 1
+    max: 1

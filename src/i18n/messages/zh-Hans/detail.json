@@ -138,5 +138,27 @@
     "observed": "观察时间：{date}",
     "evidence": "证据",
     "scope": "这些数字属于原始帖子或视频，是调研时的快照，并非实时计数或本站图片的评分。"
+  },
+  "stage": {
+    "before": "修改前",
+    "after": "修改后",
+    "compare": "对比修改前后",
+    "compareValue": "修改前占 {percent}%",
+    "view": "对比方式",
+    "viewSlider": "滑动对比",
+    "viewPair": "并排"
+  },
+  "contract": {
+    "heading": "输入前提与验收清单",
+    "slots": "需上传的原图顺序",
+    "invariants": "应保持不变的部分",
+    "checklist": "成片检查要点",
+    "heroNotice": "需先在生图工具中上传 {count, plural, other {# 张参考图}}，再粘贴此提示词。"
+  },
+  "postProcessing": {
+    "label": "后处理说明",
+    "frame-compose": "该 GIF 由多张独立生成的静帧后期合成，非模型单次原生输出动画。",
+    "crop-resize": "成片在模型生成后进行了裁切或缩放以匹配目标画幅。",
+    "pad-extend": "成片在模型生成后进行了边缘补齐或扩展以适配目标画幅。"
   }
 }

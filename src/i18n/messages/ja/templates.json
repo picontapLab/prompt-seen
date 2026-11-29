@@ -9,7 +9,15 @@
     "count": "{count, plural, other {# 個のテンプレート}}",
     "fields": "{count, plural, other {# 個のフィールド}}",
     "version": "バージョン {version}",
-    "empty": "この言語のテンプレートはまだありません。"
+    "empty": "この言語のテンプレートはまだありません。",
+    "filters": {
+      "label": "テンプレートを絞り込む",
+      "all": "すべて",
+      "textOnly": "テキストのみ",
+      "singleEdit": "単一画像の編集",
+      "multiSeries": "複数画像・シリーズ",
+      "emptyFiltered": "条件に一致するテンプレートがありません。"
+    }
   },
   "editor": {
     "fields": "フィールド",
@@ -58,6 +66,13 @@
       "empty-item": "{item} 番目の項目が空です。削除するか入力してください。",
       "invalid-option": "{label}の選択肢から一つ選んでください。",
       "wrong-type": "この値は{label}に使えません。もう一度入力してください。"
+    },
+    "series": {
+      "badge": "シリーズ共通",
+      "keptNotice": "サンプル {n} へ切り替えてもシリーズ共通設定を保持しました。",
+      "useAllValues": "全項目をこのサンプルでリセット",
+      "copySeries": "シリーズ全 {count} ページをコピー",
+      "copiedSeries": "全 {count} ページをコピーしました"
     }
   },
   "tokens": {

@@ -138,5 +138,27 @@
     "loop": "持續循環",
     "loopUnknown": "未指定循環次數",
     "loopCount": "循環次數 {count}"
+  },
+  "stage": {
+    "before": "修改前",
+    "after": "修改後",
+    "compare": "對比修改前後",
+    "compareValue": "修改前佔 {percent}%",
+    "view": "對比方式",
+    "viewSlider": "滑動對比",
+    "viewPair": "並排"
+  },
+  "contract": {
+    "heading": "輸入前提與驗收清單",
+    "slots": "需上傳的原圖順序",
+    "invariants": "應保持不變的部分",
+    "checklist": "成片檢查要點",
+    "heroNotice": "需先在生圖工具中上傳 {count, plural, other {# 張參考圖}}，再貼上此提示詞。"
+  },
+  "postProcessing": {
+    "label": "後處理說明",
+    "frame-compose": "此 GIF 由多張獨立生成的靜幀後期合成，非模型單次原生輸出動畫。",
+    "crop-resize": "成片在模型生成後進行了裁切或縮放以符合目標畫幅。",
+    "pad-extend": "成片在模型生成後進行了邊緣補齊或擴展以適配目標畫幅。"
   }
 }

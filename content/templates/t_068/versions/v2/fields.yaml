@@ -1,0 +1,96 @@
+fields:
+  - name: sceneSubject
+    type: string
+    required: true
+    maxLength: 80
+    labels:
+      en: Reference 3D scene or model
+      zh-Hans: 参考3D场景或建筑主体
+      zh-Hant: 參考3D場景或建築主體
+      ja: 参照する3Dシーン・建築モデル
+      ko: 참조 3D 장면 또는 건축 모델
+      de: Referenz-3D-Szene oder Modell
+      es: Escena o modelo 3D de referencia
+      fr: Scène ou modèle 3D de référence
+      it: Scena o modello 3D di riferimento
+      pt-BR: Cena ou modelo 3D de referência
+      ru: Исходная 3D-сцена или модель
+      ar: مشهد أو نموذج ثلاثي الأبعاد مرجعي
+  - name: rotation
+    type: enum
+    required: true
+    default: "180"
+    labels:
+      en: Rotation in degrees
+      zh-Hans: 旋转角度
+      ja: 回転角度（度）
+      de: Drehung in Grad
+      pt-BR: Rotação em graus
+      es: Rotación en grados
+      ko: 회전 각도(도)
+      zh-Hant: 旋轉角度
+      fr: Rotation en degrés
+      it: Rotazione in gradi
+      ru: Поворот в градусах
+      ar: الدوران بالدرجات
+    options:
+      - value: "90"
+        labels:
+          en: 90°
+          zh-Hans: 90°
+          es: 90°
+          pt-BR: 90°
+          ja: 90°
+          ko: 90°
+          de: 90°
+          fr: 90°
+          ru: 90°
+          zh-Hant: 90°
+          it: 90°
+          ar: 90°
+      - value: "180"
+        labels:
+          en: 180°
+          zh-Hans: 180°
+          es: 180°
+          pt-BR: 180°
+          ja: 180°
+          ko: 180°
+          de: 180°
+          fr: 180°
+          ru: 180°
+          zh-Hant: 180°
+          it: 180°
+          ar: 180°
+      - value: "270"
+        labels:
+          en: 270°
+          zh-Hans: 270°
+          es: 270°
+          pt-BR: 270°
+          ja: 270°
+          ko: 270°
+          de: 270°
+          fr: 270°
+          ru: 270°
+          zh-Hant: 270°
+          it: 270°
+          ar: 270°
+  - name: expectedLayout
+    type: string
+    required: false
+    maxLength: 140
+    renderPrefix: " "
+    labels:
+      en: Expected spatial check (optional)
+      zh-Hans: 旋转后的空间方位核对（可选）
+      zh-Hant: 旋轉後的空間方位核對（可選）
+      ja: 回転後の空間配置メモ（任意）
+      ko: 회전 후 공간 배치 메모(선택)
+      de: Erwartete räumliche Anordnung (optional)
+      es: Comprobación espacial esperada (opcional)
+      fr: Repère spatial attendu (facultatif)
+      it: Verifica spaziale attesa (facoltativo)
+      pt-BR: Verificação espacial esperada (opcional)
+      ru: Ожидаемое расположение (необязательно)
+      ar: التحقق المكاني المتوقع (اختياري)

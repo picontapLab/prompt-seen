@@ -30,6 +30,9 @@ const STORED: (keyof SearchStored)[] = [
   'tags',
   'tagLocales',
   'hasGifOutput',
+  'referenceMode',
+  'referenceCount',
+  'postProcessing',
 ];
 
 /**
@@ -98,8 +101,69 @@ export function loadEngine(file: SearchIndexFile): Engine {
   return { locale: file.locale, mini, file };
 }
 
+const EN_STOPWORDS = new Set([
+  'a', 'an', 'the', 'to', 'from', 'in', 'on', 'of', 'for', 'with', 'into', 'by', 'at', 'as', 'and', 'or', 'my', 'your', 'this', 'that', 'photo', 'image', 'picture',
+]);
+const ZH_FILLER_CHARS = new Set(['的', '了', '把', '在', '将', '一', '张', '个', '中', '里', '上', '下', '转', '成', '做', '用', '给']);
+
+/** Overlapping CJK bigrams + alphabetic content words for fallback recall when strict AND misses. */
+function fallbackUnits(query: string, locale: string): { terms: string[]; isCjk: boolean } {
+  const runs = cjkRuns(query, locale);
+  const latin = queryTerms(query, locale).filter((t) => !isCjkTerm(t) && !EN_STOPWORDS.has(t));
+  if (runs.length > 0) {
+    const bigrams: string[] = [];
+    for (const run of runs) {
+      const chars = [...run];
+      if (chars.length === 1) bigrams.push(chars[0]!);
+      else for (let i = 0; i + 1 < chars.length; i++) bigrams.push(chars[i]! + chars[i + 1]!);
+    }
+    const meaningfulChars = runs.flatMap((r) => [...r]).filter((c) => !ZH_FILLER_CHARS.has(c));
+    return { terms: [...new Set([...bigrams, ...meaningfulChars, ...latin])], isCjk: true };
+  }
+  return { terms: [...new Set(latin)], isCjk: false };
+}
+
 function run(engine: Engine, query: string): SearchResult[] {
-  const hits = engine.mini.search(query);
+  const strictHits = engine.mini.search(query);
+  let hits = strictHits;
+  const lang = engine.locale.split('-')[0]!.toLowerCase();
+  const runs = cjkRuns(query, engine.locale);
+  const hasLongUnspacedCjk = (lang === 'zh' || lang === 'ja') && runs.some((r) => [...r].length >= 3);
+  const { terms: units, isCjk } = fallbackUnits(query, engine.locale);
+
+  // Adaptive fallback triggers ONLY when strict AND yields zero hits, rescuing cross-boundary CJK
+  // bigrams (zh/ja) and long English natural-language queries (>=3 content words) without polluting
+  // exact matches in any locale.
+  if (strictHits.length === 0 && (hasLongUnspacedCjk || (lang === 'en' && !isCjk && units.length >= 3))) {
+    const queryStr = units.join(' ');
+    const relaxed = engine.mini.search(queryStr, {
+      combineWith: 'OR',
+      tokenize: (text) => text.split(/\s+/).filter(Boolean),
+      prefix: false,
+      fuzzy: (term) => (!isCjkTerm(term) && term.length >= 5 ? 0.2 : false),
+    });
+    const seen = new Set(strictHits.map((h) => String(h.id)));
+    const minNeeded = isCjk
+      ? Math.max(2, Math.ceil(units.filter((u) => [...u].length === 1 || !isCjkTerm(u)).length * 0.55))
+      : Math.max(2, Math.ceil(units.length * 0.6));
+    const extra: SearchResult[] = [];
+    for (const r of relaxed) {
+      if (seen.has(String(r.id))) continue;
+      const matched = new Set(r.queryTerms);
+      const bigramHits = units.filter((u) => isCjkTerm(u) && [...u].length === 2 && matched.has(u)).length;
+      const charOrWordHits = units.filter((u) => (!isCjkTerm(u) || [...u].length === 1) && matched.has(u)).length;
+      const qualified = isCjk
+        ? (bigramHits >= 2 || (bigramHits >= 1 && charOrWordHits >= minNeeded))
+        : charOrWordHits >= minNeeded;
+      if (qualified) {
+        seen.add(String(r.id));
+        extra.push({ ...r, score: r.score * 0.5 + bigramHits * 2 });
+      }
+    }
+    extra.sort((a, b) => b.score - a.score);
+    hits = [...strictHits, ...extra];
+  }
+
   const kind = engine.locale === 'zh-Hant' ? traditionalChineseKindQuery(query) : null;
   if (!kind) return hits;
   return hits.sort((a, b) => {
@@ -143,6 +207,9 @@ export function search(engine: Engine, query: string, limit = Infinity): SearchR
       tags: (r.tags as string[]) ?? [],
       tagLocales: r.tagLocales as SearchStored['tagLocales'],
       hasGifOutput: r.hasGifOutput === true,
+      referenceMode: r.referenceMode as SearchStored['referenceMode'],
+      referenceCount: typeof r.referenceCount === 'number' ? r.referenceCount : undefined,
+      postProcessing: r.postProcessing as SearchStored['postProcessing'],
     });
   }
   return {
@@ -195,8 +262,27 @@ function closeTerms(terms: readonly SuggestTerm[], query: string, locale: string
 export function noResultHelp(engine: Engine, others: readonly Engine[], query: string): NoResultHelp {
   const q = query.trim();
   const words = [...new Set(q.split(/\s+/).filter(Boolean))];
-  const broader =
-    words.length > 1 ? words.map((word) => ({ word, total: countHits(engine, word) })).filter((w) => w.total > 0) : [];
+  let broader: { word: string; total: number }[] = [];
+  if (words.length > 1) {
+    broader = words.map((word) => ({ word, total: countHits(engine, word) })).filter((w) => w.total > 0);
+  } else {
+    // Unspaced CJK queries have words.length === 1; surface valid 2-char sub-phrases that match.
+    const runs = cjkRuns(q, engine.locale);
+    const candidates: string[] = [];
+    for (const run of runs) {
+      const chars = [...run];
+      for (let i = 0; i + 1 < chars.length; i++) {
+        const pair = chars[i]! + chars[i + 1]!;
+        if (!ZH_FILLER_CHARS.has(chars[i]!) && !ZH_FILLER_CHARS.has(chars[i + 1]!)) candidates.push(pair);
+      }
+    }
+    broader = [...new Set(candidates)]
+      .filter((w) => w !== q)
+      .map((word) => ({ word, total: countHits(engine, word) }))
+      .filter((w) => w.total > 0)
+      .sort((a, b) => a.total - b.total)
+      .slice(0, 4);
+  }
   const terms = closeTerms(engine.file.terms, q, engine.locale)
     .map((t) => ({ label: t.label, labelLocale: t.labelLocale, total: countHits(engine, t.label) }))
     .filter((t) => t.total > 0 && normalizeTerm(t.label, engine.locale) !== normalizeTerm(q, engine.locale))

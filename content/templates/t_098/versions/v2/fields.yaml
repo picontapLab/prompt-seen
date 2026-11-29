@@ -1,0 +1,216 @@
+fields:
+  - name: anchor
+    required: true
+    group: subject
+    labels:
+      en: Series details to keep
+      zh-Hans: 整套保持的特征
+      es: Rasgos comunes
+      pt-BR: Características da série
+      ja: 共通の特徴
+      ko: 공통 특징
+      de: Gemeinsame Merkmale
+      fr: Caractéristiques communes
+      ru: Общие признаки
+      it: Caratteristiche comuni
+      ar: السمات المشتركة
+      zh-Hant: 整組共用特徵
+    help: {}
+    type: string
+    default: Keep its three ingredients, blue enamel box and warm ivory surface identifiable.
+    minLength: null
+    maxLength: 320
+    multiline: false
+    scope: series
+  - name: visualStyle
+    type: string
+    required: true
+    scope: series
+    group: subject
+    maxLength: 160
+    labels:
+      en: Visual style & palette
+      zh-Hans: 视觉风格与配色
+      zh-Hant: 視覺風格與配色
+      ja: ビジュアルスタイルと配色
+      ko: 시각 스타일 및 색상
+      de: Visueller Stil & Farbpalette
+      es: Estilo visual y paleta
+      fr: Style visuel et palette
+      it: Stile visivo e palette
+      pt-BR: Estilo visual e paleta
+      ru: Визуальный стиль и палитра
+      ar: النمط البصري ولوحة الألوان
+    help:
+      en: "Shared across every page in the series: background surface, lighting, typography color, and card aesthetic."
+      zh-Hans: 全系列共享：背景纸张/底色、光线、字体颜色与整体卡片风格。
+      zh-Hant: 全系列共享：背景底色、光線、字體顏色與整體卡片風格。
+      ja: シリーズ全体で共通：背景、光、文字色、全体の雰囲気。
+      ko: "시리즈 전체 공통: 배경, 조명, 글자 색상, 전체 카드 스타일."
+      de: "Für alle Seiten der Serie: Hintergrund, Licht, Schriftfarbe und Stil."
+      es: "Compartido en toda la serie: fondo, luz, color tipográfico y estilo."
+      fr: "Partagé sur toute la série : fond, lumière, couleur du texte et style."
+      it: "Condiviso in tutta la serie: sfondo, luce, colore del testo e stile."
+      pt-BR: "Compartilhado em toda a série: fundo, luz, cor da tipografia e estilo."
+      ru: "Общий для всей серии: фон, свет, цвет типографики и стиль."
+      ar: "مشترك في كل صفحات السلسلة: الخلفية والإضاءة ولون الخط والأسلوب."
+  - name: ratio
+    type: enum
+    required: true
+    scope: series
+    group: composition
+    default: 4:5
+    labels:
+      en: Aspect ratio
+      zh-Hans: 画幅
+      es: Proporción
+      pt-BR: Proporção
+      ja: 縦横比
+      ko: 화면 비율
+      de: Seitenverhältnis
+      fr: Format
+      ru: Соотношение сторон
+      it: Proporzioni
+      ar: نسبة الأبعاد
+      zh-Hant: 長寬比
+    help: {}
+    options:
+      - value: 4:5
+        labels:
+          en: 4:5
+          zh-Hans: 4:5
+          es: 4:5
+          pt-BR: 4:5
+          ja: 4:5
+          ko: 4:5
+          de: 4:5
+          fr: 4:5
+          ru: 4:5
+          zh-Hant: 4:5
+          it: 4:5
+          ar: 4:5
+      - value: 1:1
+        labels:
+          en: 1:1
+          zh-Hans: 1:1
+          es: 1:1
+          pt-BR: 1:1
+          ja: 1:1
+          ko: 1:1
+          de: 1:1
+          fr: 1:1
+          ru: 1:1
+          zh-Hant: 1:1
+          it: 1:1
+          ar: 1:1
+      - value: 3:4
+        labels:
+          en: 3:4
+          zh-Hans: 3:4
+          es: 3:4
+          pt-BR: 3:4
+          ja: 3:4
+          ko: 3:4
+          de: 3:4
+          fr: 3:4
+          ru: 3:4
+          zh-Hant: 3:4
+          it: 3:4
+          ar: 3:4
+      - value: 16:9
+        labels:
+          en: 16:9
+          zh-Hans: 16:9
+          es: 16:9
+          pt-BR: 16:9
+          ja: 16:9
+          ko: 16:9
+          de: 16:9
+          fr: 16:9
+          ru: 16:9
+          zh-Hant: 16:9
+          it: 16:9
+          ar: 16:9
+      - value: 9:16
+        labels:
+          en: 9:16
+          zh-Hans: 9:16
+          es: 9:16
+          pt-BR: 9:16
+          ja: 9:16
+          ko: 9:16
+          de: 9:16
+          fr: 9:16
+          ru: 9:16
+          zh-Hant: 9:16
+          it: 9:16
+          ar: 9:16
+  - name: scene
+    required: true
+    group: composition
+    labels:
+      en: Page composition
+      zh-Hans: 本页构图
+      es: Composición
+      pt-BR: Composição da página
+      ja: ページの構図
+      ko: 페이지 구도
+      de: Bildaufbau
+      fr: Composition
+      ru: Композиция
+      it: Composizione
+      ar: تكوين الصفحة
+      zh-Hant: 本頁構圖
+    help: {}
+    type: string
+    default: Fill the box with the three ingredients and give it most of the frame. All food goes in the deep lower compartment of the box; show the empty lid. Leave the top fifth plain ivory. Center the headline at 24% height, supporting line at 32%, lunchbox in the lower half.
+    minLength: null
+    maxLength: 320
+    multiline: false
+    scope: item
+  - name: headline
+    required: true
+    group: text
+    labels:
+      en: Headline
+      zh-Hans: 标题
+      es: Titular
+      pt-BR: Título
+      ja: 見出し
+      ko: 제목
+      de: Überschrift
+      fr: Titre
+      ru: Заголовок
+      it: Titolo
+      ar: العنوان
+      zh-Hant: 標題
+    help: {}
+    type: string
+    default: A three-part lunch
+    minLength: null
+    maxLength: 64
+    multiline: false
+    scope: item
+  - name: detail
+    required: true
+    group: text
+    labels:
+      en: Supporting line
+      zh-Hans: 副文
+      es: Texto secundario
+      pt-BR: Linha de apoio
+      ja: 補足文
+      ko: 보조 문구
+      de: Unterzeile
+      fr: Sous-titre
+      ru: Подзаголовок
+      it: Testo di supporto
+      ar: السطر التوضيحي
+      zh-Hant: 輔助文字
+    help: {}
+    type: string
+    default: Rice, chickpeas, cucumber
+    minLength: null
+    maxLength: 128
+    multiline: false
+    scope: item

@@ -39,13 +39,14 @@ const RemovableChips = lazy(() => loadChips().then((m) => ({ default: m.Removabl
 type Term = { id: string; label: string; labelLocale?: string | null };
 
 export type FilterBarProps = {
+  categories?: readonly Term[];
   styles: readonly Term[];
   useCases: readonly Term[];
   /** Counts for the unfiltered list, from the build, until the index has loaded. */
   initialCounts: FacetCounts;
 };
 
-export function FilterBar({ styles: styleTerms, useCases, initialCounts }: FilterBarProps) {
+export function FilterBar({ categories, styles: styleTerms, useCases, initialCounts }: FilterBarProps) {
   const t = useTranslations('feed.filters');
   const e = useTranslations('explore');
   const r = useTranslations('primitives.scrollRow');
@@ -69,9 +70,11 @@ export function FilterBar({ styles: styleTerms, useCases, initialCounts }: Filte
   const set = (patch: Partial<FeedQuery>) => setQuery({ ...query, ...patch });
   const noMatch = t('noMatch');
   const n = conditionCount(query);
-  const panelCount = query.use.length + query.shape.length + query.ref.length;
+  const cats = query.cat ?? [];
+  const panelCount = cats.length + query.use.length + query.shape.length + query.ref.length;
 
   const styleLabel = (id: string) => styleTerms.find((s) => s.id === id)?.label ?? id;
+  const catLabel = (id: string) => categories?.find((c) => c.id === id)?.label ?? id;
   const labelOfUse = (id: string) => useCases.find((u) => u.id === id)?.label ?? id;
   const active = [
     ...(query.style
@@ -83,31 +86,38 @@ export function FilterBar({ styles: styleTerms, useCases, initialCounts }: Filte
           },
         ]
       : []),
+    ...cats.map((c) => ({
+      id: `cat:${c}`,
+      label: catLabel(c),
+      labelLocale: categories?.find((x) => x.id === c)?.labelLocale,
+    })),
     ...query.use.map((u) => ({
       id: `use:${u}`,
       label: labelOfUse(u),
-      labelLocale: useCases.find((s) => s.id === u)?.labelLocale,
+      labelLocale: useCases.find((x) => x.id === u)?.labelLocale,
     })),
     ...query.shape.map((s) => ({ id: `shape:${s}`, label: t(`shapes.${s}`) })),
     ...query.ref.map((r) => ({ id: `ref:${r}`, label: t(`refs.${r}`) })),
   ];
   const remove = (keys: Set<string | number>) => {
-    const next = { ...query };
+    const next = { ...query, cat: [...cats] };
     for (const key of keys) {
       const [dim, value] = String(key).split(':') as [string, string];
       if (dim === 'style') next.style = null;
+      if (dim === 'cat') next.cat = next.cat.filter((v) => v !== value);
       if (dim === 'use') next.use = next.use.filter((v) => v !== value);
       if (dim === 'shape') next.shape = next.shape.filter((v) => v !== value);
       if (dim === 'ref') next.ref = next.ref.filter((v) => v !== value);
     }
     setQuery(next);
   };
-  const clear = () => setQuery({ ...query, style: null, use: [], shape: [], ref: [] });
+  const clear = () => setQuery({ ...query, style: null, cat: [], use: [], shape: [], ref: [] });
+  const refMode = query.ref.length === 1 ? query.ref[0]! : 'all';
 
   return (
     <div className={styles.bar} onPointerEnter={warm} onFocus={warm} data-filtered={isFiltered(query) || undefined}>
       <div className={styles.row}>
-        {/* Style tabs (wide screens): one style at a time, "All" clears it (§11.1.9). */}
+        {/* Task mode + style tabs (wide screens): let users jump straight to text-only vs photo editing. */}
         <ScrollRow
           role="group"
           aria-label={t('style')}
@@ -115,8 +125,31 @@ export function FilterBar({ styles: styleTerms, useCases, initialCounts }: Filte
           scrollerClassName={styles.tabs}
           labels={{ previous: r('previous'), next: r('next') }}
         >
-          <button type="button" className={styles.tab} aria-pressed={!query.style} onClick={() => set({ style: null })}>
+          <button
+            type="button"
+            className={styles.tab}
+            aria-pressed={refMode === 'all' && !query.style}
+            onClick={() => set({ style: null, ref: [] })}
+          >
             {t('all')} <span className={styles.count}>{format.number(counts.styleAll)}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.tab}
+            aria-pressed={refMode === 'none'}
+            disabled={refMode !== 'none' && counts.ref.none === 0}
+            onClick={() => set({ ref: refMode === 'none' ? [] : ['none'] })}
+          >
+            {t('refs.none')} <span className={styles.count}>{format.number(counts.ref.none)}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.tab}
+            aria-pressed={refMode === 'required'}
+            disabled={refMode !== 'required' && counts.ref.required === 0}
+            onClick={() => set({ ref: refMode === 'required' ? [] : ['required'] })}
+          >
+            {t('refs.required')} <span className={styles.count}>{format.number(counts.ref.required)}</span>
           </button>
           {styleTerms.map((s) => {
             const count = counts.style[s.id] ?? 0;
@@ -201,6 +234,7 @@ export function FilterBar({ styles: styleTerms, useCases, initialCounts }: Filte
           <FilterPanel
             panel={panel}
             onClose={() => setPanel(null)}
+            categories={categories}
             styleTerms={styleTerms}
             useCases={useCases}
             query={query}

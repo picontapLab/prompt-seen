@@ -1,0 +1,75 @@
+fields:
+  - name: device
+    required: true
+    group: subject
+    labels:
+      en: Device
+      zh-Hans: 产品名称
+      ja: 機器
+      de: Gerät
+      pt-BR: Dispositivo
+      es: Dispositivo
+      ko: 기기
+      zh-Hant: 產品名稱
+      fr: Appareil
+      it: Dispositivo
+      ru: Устройство
+      ar: الجهاز
+    help: {}
+    type: string
+    default: an original concept hand-cranked coffee grinder
+    minLength: null
+    maxLength: 300
+    multiline: false
+  - name: structureNotes
+    required: true
+    group: text
+    labels:
+      en: Structure notes
+      zh-Hans: 核对后的结构资料
+      ja: 構造の説明
+      de: Angaben zum Aufbau
+      pt-BR: Observações sobre a estrutura
+      es: Notas de estructura
+      ko: 구조 설명
+      zh-Hant: 核對後的結構資料
+      fr: Notes de structure
+      it: Note sulla struttura
+      ru: Описание конструкции
+      ar: ملاحظات البنية
+    help: {}
+    type: string
+    default: "Fictional concept specification: removable top crank turns a vertical shaft; a conical
+      burr pair sits below a bean hopper; grounds fall into a detachable lower cup. No dimensions or
+      performance claims."
+    minLength: null
+    maxLength: 2000
+    multiline: true
+  - name: labels
+    required: true
+    group: text
+    labels:
+      en: Labels
+      zh-Hans: 准确的部件标注
+      ja: ラベル
+      de: Beschriftungen
+      pt-BR: Rótulos
+      es: Etiquetas
+      ko: 라벨
+      zh-Hant: 準確的部件標註
+      fr: Légendes
+      it: Etichette
+      ru: Подписи
+      ar: التسميات
+    help: {}
+    type: string-list
+    default:
+      - CRANK
+      - SHAFT
+      - HOPPER
+      - BURRS
+      - GROUNDS CUP
+    minItems: 1
+    maxItems: 12
+    itemMaxLength: null
+    separator: "; "

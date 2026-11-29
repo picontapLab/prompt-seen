@@ -25,7 +25,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 9:16
 notes:
   en: The invitation and capitalized JOIN are centered inside the Story safe area. The instruction explicitly directs readers to the event post.
   zh-Hans: 邀请语和大写的「JOIN」均在 Story 安全区内居中显示。文案明确告诉读者应在活动帖下留言。
@@ -39,3 +40,43 @@ notes:
   it: L’invito e la parola JOIN in maiuscolo sono centrati nella zona sicura della storia. L’istruzione chiede espressamente di commentare il post dell’evento.
   ar: تقع الدعوة وكلمة JOIN المكتوبة بأحرف كبيرة في وسط المنطقة الآمنة للقصة. يطلب النص صراحة ترك تعليق على منشور الفعالية.
   zh-Hant: 邀請語和大寫的「JOIN」都在限時動態的安全區內置中顯示。文字明確告訴讀者應在活動貼文下留言。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (936×1664) was cropped/resized from the raw 941×1672 model output; both files are linked below.
+  zh-Hans: 发布的成片（936×1664）是在模型原始输出（941×1672）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（936×1664）是在模型原始輸出（941×1672）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（936×1664）はモデルの元出力（941×1672）からトリミング／リサイズされています。
+  ko: 게시본(936×1664)은 모델 원본 출력(941×1672)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (936×1664) wurde aus der Rohausgabe (941×1672) zugeschnitten/skaliert.
+  es: La versión publicada (936×1664) se recortó/redimensionó a partir de la salida original (941×1672).
+  fr: La version publiée (936×1664) a été recadrée/redimensionnée à partir de la sortie brute (941×1672).
+  it: La versione pubblicata (936×1664) è stata ritagliata/ridimensionata dall’output grezzo (941×1672).
+  pt-BR: A versão publicada (936×1664) foi recortada/redimensionada da saída bruta (941×1672).
+  ru: Опубликованная версия (936×1664) обрезана/масштабирована из исходного вывода модели (941×1672).
+  ar: تم قص/تغيير حجم النسخة المنشورة (936×1664) من المخرج الخام للنموذج (941×1672).
+observation:
+  en: The invitation and capitalized JOIN are centered inside the Story safe area. The instruction explicitly directs readers to the event post.
+  zh-Hans: 邀请语和大写的「JOIN」均在 Story 安全区内居中显示。文案明确告诉读者应在活动帖下留言。
+  es: La invitación y JOIN en mayúsculas están centrados en la zona segura de la historia. Se indica expresamente que hay que comentar en la publicación del evento.
+  pt-BR: O convite e a palavra JOIN em maiúsculas estão centralizados na área segura do story. A instrução indica que o comentário deve ser feito na publicação do evento.
+  ja: 招待の文と大文字の「JOIN」はストーリーズの安全領域の中央にある。イベントの投稿にコメントするよう明記されている。
+  ko: 초대 문구와 대문자 JOIN이 스토리 안전 영역 가운데에 있다. 행사 게시물에 댓글을 달라는 안내가 분명하다.
+  de: Die Einladung und JOIN in Großbuchstaben stehen mittig im sicheren Bereich der Story. Der Text fordert ausdrücklich zu einem Kommentar unter dem Veranstaltungsbeitrag auf.
+  fr: L’invitation et le mot JOIN en majuscules sont centrés dans la zone sûre de la story. La consigne précise qu’il faut commenter la publication de l’événement.
+  ru: Приглашение и слово JOIN заглавными буквами находятся в центре безопасной зоны истории. Текст прямо указывает оставить комментарий под публикацией о мероприятии.
+  zh-Hant: 邀請語和大寫的「JOIN」都在限時動態的安全區內置中顯示。文字明確告訴讀者應在活動貼文下留言。
+  it: L’invito e la parola JOIN in maiuscolo sono centrati nella zona sicura della storia. L’istruzione chiede espressamente di commentare il post dell’evento.
+  ar: تقع الدعوة وكلمة JOIN المكتوبة بأحرف كبيرة في وسط المنطقة الآمنة للقصة. يطلب النص صراحة ترك تعليق على منشور الفعالية.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

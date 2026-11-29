@@ -10,6 +10,7 @@ categoryId: portrait
 styleIds: []
 useCaseIds:
   - social-post
+  - portrait-retouch
 coverAssetId: a_645
 relatedTemplateIds: []
 model:
@@ -48,6 +49,10 @@ inputRequirements:
         zh-Hant: 要修改的照片
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 同尺度比额头和邻近正常皮肤。移除痣、全脸磨皮或改变年龄感即退回。
+    en: "Check at 100% zoom: Natural skin texture is preserved, though faint pinkness may remain around
+      the faded blemish."
 showcaseExampleId: x_479
 promptProvenance: original
 inspirationSources: []

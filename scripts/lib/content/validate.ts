@@ -22,7 +22,13 @@ import { validateFeedSettings } from './validate-feed';
 import { validateHomeSettings } from './validate-home';
 import { templateContractHash, legacyTemplateContractHash } from './template-contract';
 import { resolveTemplate, validatePromptVariants } from './prompt-variants';
-import { checkPromptQuotations } from './prompt-quotes';
+import { checkPromptQuotations, emptyQuotations } from './prompt-quotes';
+
+const BATCH_SCAFFOLDING_RE = /Prompt Seen showcase image|make this one distinct image for this case|\(R\d{2}\)/i;
+const CONTRADICTORY_NO_TEXT_RE = /no readable generated text/i;
+const READABLE_TEXT_RE = /label remains readable|readable text|headline text to render/i;
+const DANGLING_LABEL_LINE_RE = /(?:^|\n)[A-Za-z][A-Za-z ]{1,24}:\s*(?:\n|$)/;
+const INTERNAL_QA_DESC_RE = /360\s*(?:px|像素|ピクセル|픽셀)/i;
 
 // Cross-file rules (design doc §14.2 steps 3–5, §14.3). Mode-independent: the same content
 // gives the same findings in every build. What a build shows is decided in build-index.ts.
@@ -217,6 +223,37 @@ export function validateContent(
     }
     const runs = [...content.examples.values()].filter((x) => x.data.promptId === d.id);
     if (!runs.length || d.model.verification === 'unknown') untested.push(d.id);
+
+    // Gate G1: optional referenceImage must have at least one recorded run with reference assets (unless pointing to an older frozen template version).
+    const effInputs = inputRequirementsOf(content, rec);
+    if (effInputs.referenceImage === 'optional' && !runs.some((r) => r.data.referenceAssetIds.length > 0)) {
+      const olderTemplateVersion =
+        d.promptSource.type === 'template' &&
+        content.templates.get(d.promptSource.templateId)?.data.currentVersion !== d.promptSource.version;
+      if (olderTemplateVersion) {
+        findings.warning(rec.file, 'optional referenceImage on an older frozen template version has no recorded run with reference images');
+      } else {
+        findings.publish(rec.file, 'optional referenceImage requires at least one recorded run with referenceAssetIds, or set referenceImage: none', {
+          field: 'inputRequirements.referenceImage',
+          fix: 'record an example run with a reference image, or change referenceImage to none',
+        });
+      }
+    }
+
+    // Gate G4: required reference prompts must have at least one useCase when taxonomy defines use cases,
+    // and composed-gif entries must explicitly disclose postProcessing: frame-compose.
+    if (effInputs.referenceImage === 'required' && content.taxonomy.useCase.size > 0 && d.useCaseIds.length === 0) {
+      findings.publish(rec.file, 'a prompt requiring reference images must declare at least one useCaseId so it stays discoverable in filters', {
+        field: 'useCaseIds',
+        fix: 'add a task use case such as photo-cleanup, portrait-retouch, product-listing, photo-restoration, or carousel-series',
+      });
+    }
+    if (d.slug.includes('composed-gif') && runs.some((r) => r.data.postProcessing !== 'frame-compose')) {
+      findings.error(rec.file, 'composed-gif entries must set postProcessing: frame-compose on their example runs', {
+        field: 'slug',
+        fix: 'add postProcessing: frame-compose to the run.yaml file(s) so the UI discloses local GIF composition',
+      });
+    }
   }
   if (untested.length) {
     untested = untested.sort();
@@ -308,6 +345,54 @@ export function validateContent(
             },
           );
       }
+
+      // Gates G1 / G2 / G3 on the template's active currentVersion (frozen historical versions stay untouched).
+      if (version.id === d.currentVersion && bodyOk) {
+        const versionRuns = [...content.examples.values()].filter(
+          (r) => r.data.template?.id === d.id && r.data.template.version === version.id,
+        );
+        if (version.inputs?.referenceImage === 'optional' && !versionRuns.some((r) => r.data.referenceAssetIds.length > 0)) {
+          findings.error(path.join(version.dir, 'inputs.yaml'), 'currentVersion declares referenceImage: optional without any recorded run using reference assets', {
+            fix: 'record an example run with reference images, or set referenceImage: none in a new version',
+          });
+        }
+        const bodiesToCheck = [
+          { file: version.bodyFile, text: version.body },
+          ...[...version.promptLocales.values()].map((v) => ({ file: v.bodyFile, text: v.body })),
+        ];
+        for (const b of bodiesToCheck) {
+          if (BATCH_SCAFFOLDING_RE.test(b.text)) {
+            findings.error(b.file, 'template body contains internal batch scaffolding text', {
+              fix: 'remove internal showcase/batch phrasing in a new template version',
+            });
+          }
+          if (CONTRADICTORY_NO_TEXT_RE.test(b.text) && READABLE_TEXT_RE.test(b.text)) {
+            findings.error(b.file, 'template body contains contradictory text instructions ("no readable generated text" alongside readable label/headline)', {
+              fix: 'resolve the contradiction in a new template version',
+            });
+          }
+        }
+        const optFields = version.fields.filter((f) => !f.required);
+        if (optFields.length > 0) {
+          const defaultSample = version.samples.get('default')?.values ?? {};
+          const cleared: Record<string, string | string[]> = { ...defaultSample };
+          for (const f of optFields) cleared[f.name] = f.type === 'string-list' ? [] : '';
+          const rendered = renderTemplate(spec, cleared);
+          if (rendered.ok && rendered.text) {
+            const quotes = emptyQuotations(rendered.text);
+            if (quotes.length > 0) {
+              findings.error(version.bodyFile, `clearing optional fields leaves empty quotation(s): "…${quotes[0]}…"`, {
+                fix: 'use renderPrefix/renderSuffix on optional fields so empty values omit surrounding quotes cleanly',
+              });
+            }
+            if (DANGLING_LABEL_LINE_RE.test(rendered.text)) {
+              findings.error(version.bodyFile, 'clearing optional fields leaves a dangling empty "Label:" line', {
+                fix: 'move the line prefix into renderPrefix on the optional field so empty values omit the entire line',
+              });
+            }
+          }
+        }
+      }
     }
   }
 
@@ -345,6 +430,7 @@ export function validateContent(
     checkKeys(d.notes, run.file, 'notes', run.lineOf(['notes']));
     checkKeys(d.observation, run.file, 'observation', run.lineOf(['observation']));
     checkKeys(d.limitation, run.file, 'limitation', run.lineOf(['limitation']));
+    if (d.postProcessingNote) checkKeys(d.postProcessingNote, run.file, 'postProcessingNote', run.lineOf(['postProcessingNote']));
     if (run.prompt === null) continue;
     if (sha256(run.prompt) !== d.promptSha256)
       findings.error(
@@ -523,6 +609,12 @@ export function validateContent(
         usedAssets.add(ref.assetId);
       }
       if (file.fm.status !== 'published') continue;
+      if ((kind === 'prompt' || kind === 'template') && INTERNAL_QA_DESC_RE.test(file.fm.description)) {
+        findings.publish(file.file, 'description contains internal QA thumbnail dimensions (e.g. "360px"); write a task-focused summary instead', {
+          field: 'description',
+          fix: 'summarize what the prompt produces and when to use it; move QA remarks to observation/limitation',
+        });
+      }
       for (const p of publishProblems({ content, kind, locale: code, file, state, ...extra }))
         findings.publish(file.file, p.message, { fix: p.fix, line: p.line, field: p.field });
     }

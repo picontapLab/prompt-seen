@@ -10,6 +10,7 @@ categoryId: product
 styleIds: []
 useCaseIds:
   - social-post
+  - photo-restoration
 coverAssetId: a_685
 relatedTemplateIds: []
 model:
@@ -48,6 +49,10 @@ inputRequirements:
         zh-Hant: 要修改的照片
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 对照笔触、纸缘及底稿线。重画线条、补画留白、裁去画内部分或改变长宽比即退回。
+    en: "Check at 100% zoom: Output saturation tends to run slightly higher than the original paper
+      drawing; do not use for color proofing."
 showcaseExampleId: x_497
 promptProvenance: original
 inspirationSources: []

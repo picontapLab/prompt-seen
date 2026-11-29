@@ -1,4 +1,4 @@
-import type { ImageRef, PromptSummary } from '@/modules/content/types';
+import type { ImageRef, PostProcessingKind, PromptSummary, ReferenceRequirement } from '@/modules/content/types';
 import type { Showcase } from '@/ui/showcase/model';
 
 // The continuous list's data (design doc §3.5, §9.4, §11.8.2): what the `feed` emitter writes to
@@ -34,6 +34,10 @@ export type FeedCard = {
   /** Published browsing text in the page language. */
   locale: string;
   description: string;
+  referenceImage?: ReferenceRequirement;
+  referenceCount?: number;
+  beforeThumb?: FeedImage | null;
+  postProcessing?: PostProcessingKind;
 };
 
 /** A template excerpt: plain text, and placeholders with their variable colour 1–6 (§11.1.1). */
@@ -98,6 +102,8 @@ export const SHAPES: readonly Shape[] = ['portrait', 'square', 'landscape', 'pan
 export type FeedFacts = {
   id: string;
   p: number;
+  /** Category term ID. */
+  c?: string;
   /** Style and use-case term IDs. */
   s: string[];
   u: string[];
@@ -121,6 +127,7 @@ export type FeedIndex = {
   items: FeedFacts[];
   /** Prompt IDs in "featured" order (§11.8.2): showcase picks, annotated, verified, the rest. */
   featured: string[];
+  categories?: { id: string; label: string; labelLocale?: string | null }[];
   styles: { id: string; label: string; labelLocale?: string | null }[];
   useCases: { id: string; label: string; labelLocale?: string | null }[];
   /** Editorial interludes in rotation order, resolved for this locale. */

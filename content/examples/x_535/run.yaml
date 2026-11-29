@@ -25,7 +25,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 16:9
 notes:
   en: At thumbnail size the question reads clearly to the left of the restorer. The face, apron and yellow lamp match the reference. The episode number and question mark are legible.
   zh-Hans: 缩成缩略图后，修复师左侧的问题仍清晰可读，包括问号和下方的集数。面容、围裙与黄灯均与底图相符。
@@ -39,3 +40,43 @@ notes:
   it: Anche in miniatura si leggono la domanda a sinistra del restauratore, il punto interrogativo e il numero della puntata. Il viso, il grembiule e la lampada gialla corrispondono al riferimento.
   ar: حتى في الصورة المصغرة يمكن قراءة السؤال إلى يسار المصلح ورؤية علامة الاستفهام ورقم الحلقة. يطابق الوجه والمئزر والمصباح الأصفر الصورة المرجعية.
   zh-Hant: 縮成縮圖後，修復師左側的問題仍清晰可讀，包括問號和下方的集數。面容、圍裙與黃燈都與參考圖片相符。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1280×720) was cropped/resized from the raw 1672×941 model output; both files are linked below.
+  zh-Hans: 发布的成片（1280×720）是在模型原始输出（1672×941）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1280×720）是在模型原始輸出（1672×941）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1280×720）はモデルの元出力（1672×941）からトリミング／リサイズされています。
+  ko: 게시본(1280×720)은 모델 원본 출력(1672×941)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1280×720) wurde aus der Rohausgabe (1672×941) zugeschnitten/skaliert.
+  es: La versión publicada (1280×720) se recortó/redimensionó a partir de la salida original (1672×941).
+  fr: La version publiée (1280×720) a été recadrée/redimensionnée à partir de la sortie brute (1672×941).
+  it: La versione pubblicata (1280×720) è stata ritagliata/ridimensionata dall’output grezzo (1672×941).
+  pt-BR: A versão publicada (1280×720) foi recortada/redimensionada da saída bruta (1672×941).
+  ru: Опубликованная версия (1280×720) обрезана/масштабирована из исходного вывода модели (1672×941).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1280×720) من المخرج الخام للنموذج (1672×941).
+observation:
+  en: At thumbnail size the question reads clearly to the left of the restorer. The face, apron and yellow lamp match the reference. The episode number and question mark are legible.
+  zh-Hans: 缩成缩略图后，修复师左侧的问题仍清晰可读，包括问号和下方的集数。面容、围裙与黄灯均与底图相符。
+  es: Incluso en miniatura se leen la pregunta a la izquierda del restaurador, el signo de interrogación y el número del episodio. La cara, el delantal y la lámpara coinciden con la referencia.
+  pt-BR: Mesmo na miniatura, a pergunta à esquerda do restaurador, o ponto de interrogação e o número do episódio ficam legíveis. O rosto, o avental e a luminária correspondem à referência.
+  ja: 縮小表示でも、職人の左にある問いかけと疑問符、その下のエピソード番号が読める。顔、エプロン、黄色いランプは参考画像と一致する。
+  ko: 작은 미리보기에서도 수리공 왼쪽의 질문과 물음표, 회차 번호를 읽을 수 있다. 얼굴과 앞치마, 노란 탁상등은 참고 이미지와 일치한다.
+  de: Auch im Vorschaubild lassen sich die Frage links neben dem Restaurator, das Fragezeichen und die Folgennummer lesen. Gesicht, Schürze und gelbe Lampe entsprechen der Vorlage.
+  fr: Même en miniature, on lit à gauche la question et son point d’interrogation, ainsi que le numéro de l’épisode. Le visage, le tablier et la lampe correspondent à la référence.
+  ru: Даже в миниатюре слева от мастера читается вопрос, видны вопросительный знак и номер выпуска. Лицо, фартук и лампа соответствуют исходному снимку.
+  zh-Hant: 縮成縮圖後，修復師左側的問題仍清晰可讀，包括問號和下方的集數。面容、圍裙與黃燈都與參考圖片相符。
+  it: Anche in miniatura si leggono la domanda a sinistra del restauratore, il punto interrogativo e il numero della puntata. Il viso, il grembiule e la lampada gialla corrispondono al riferimento.
+  ar: حتى في الصورة المصغرة يمكن قراءة السؤال إلى يسار المصلح ورؤية علامة الاستفهام ورقم الحلقة. يطابق الوجه والمئزر والمصباح الأصفر الصورة المرجعية.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

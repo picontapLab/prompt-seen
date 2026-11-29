@@ -20,10 +20,12 @@ type Term = { id: string; label: string };
  * filter bar (ExploreBody).
  */
 export function ExploreFilters({
+  categories,
   styleTerms,
   useCases,
   initialCounts,
 }: {
+  categories?: readonly Term[];
   styleTerms: readonly Term[];
   useCases: readonly Term[];
   initialCounts: FacetCounts;
@@ -59,6 +61,7 @@ export function ExploreFilters({
       />
       <FilterGroups
         withStyles
+        categories={categories}
         styleTerms={styleTerms}
         useCases={useCases}
         query={query}
@@ -67,7 +70,7 @@ export function ExploreFilters({
         className={styles.groups}
       />
       {n > 0 && (
-        <Button variant="ghost" onPress={() => set({ style: null, use: [], shape: [], ref: [] })}>
+        <Button variant="ghost" onPress={() => set({ style: null, cat: [], use: [], shape: [], ref: [] })}>
           {t('clear')} <span className={styles.count}>{format.number(n)}</span>
         </Button>
       )}

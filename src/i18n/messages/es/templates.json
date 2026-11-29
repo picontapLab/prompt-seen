@@ -9,7 +9,15 @@
     "count": "{count, plural, one {# plantilla} other {# plantillas}}",
     "fields": "{count, plural, one {# campo} other {# campos}}",
     "version": "Versión {version}",
-    "empty": "Aún no hay plantillas en este idioma."
+    "empty": "Aún no hay plantillas en este idioma.",
+    "filters": {
+      "label": "Filtrar plantillas",
+      "all": "Todas",
+      "textOnly": "Solo texto",
+      "singleEdit": "Edición de una imagen",
+      "multiSeries": "Varias imágenes y series",
+      "emptyFiltered": "Ninguna plantilla coincide con este filtro."
+    }
   },
   "editor": {
     "fields": "Campos",
@@ -58,6 +66,13 @@
       "empty-item": "El elemento {item} está vacío. Quítalo o complétalo.",
       "invalid-option": "Elige una de las opciones de {label}.",
       "wrong-type": "Este valor no se puede usar para {label}. Introdúcelo de nuevo."
+    },
+    "series": {
+      "badge": "Toda la serie",
+      "keptNotice": "Se mantuvieron tus ajustes de serie al cambiar al ejemplo {n}.",
+      "useAllValues": "Restablecer todos los campos a este ejemplo",
+      "copySeries": "Copiar serie completa ({count} páginas)",
+      "copiedSeries": "Se copiaron las {count} páginas"
     }
   },
   "tokens": {

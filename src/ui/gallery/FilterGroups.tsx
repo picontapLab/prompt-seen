@@ -17,6 +17,7 @@ type Term = { id: string; label: string; labelLocale?: string | null };
  */
 export function FilterGroups({
   withStyles,
+  categories,
   styleTerms,
   useCases,
   query,
@@ -26,6 +27,7 @@ export function FilterGroups({
 }: {
   /** Include the style chips; the list's wide bar has its own style tabs. */
   withStyles: boolean;
+  categories?: readonly Term[];
   styleTerms: readonly Term[];
   useCases: readonly Term[];
   query: FeedQuery;
@@ -39,9 +41,28 @@ export function FilterGroups({
   const noMatch = t('noMatch');
   // A selected option stays pressable to clear it, even when the other conditions leave it no results.
   const shown = (selected: boolean, count: number) => (selected && count === 0 ? undefined : count);
+  const selectedCats = query.cat ?? [];
 
   return (
     <div className={className ? `${styles.groups} ${className}` : styles.groups}>
+      {categories && categories.length > 0 && (
+        <fieldset className={styles.group}>
+          <legend>{t('category')}</legend>
+          <div className={styles.chips}>
+            {categories.map((c) => (
+              <FilterChip
+                key={c.id}
+                isSelected={selectedCats.includes(c.id)}
+                onChange={() => onChange({ cat: toggle(selectedCats, c.id) })}
+                count={shown(selectedCats.includes(c.id), counts.cat[c.id] ?? 0)}
+                disabledReason={noMatch}
+              >
+                <span {...languageAttributes(c.labelLocale)}>{c.label}</span>
+              </FilterChip>
+            ))}
+          </div>
+        </fieldset>
+      )}
       {withStyles && (
         <fieldset className={styles.group}>
           <legend>{t('style')}</legend>

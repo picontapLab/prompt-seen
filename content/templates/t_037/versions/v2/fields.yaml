@@ -1,0 +1,69 @@
+fields:
+  - name: productSubject
+    type: string
+    required: true
+    maxLength: 100
+    labels:
+      en: Product subject
+      zh-Hans: 产品主体描述
+      zh-Hant: 產品主體描述
+      ja: 商品の被写体
+      ko: 제품 피사체
+      de: Produktmotiv
+      es: Producto
+      fr: Produit
+      it: Prodotto
+      pt-BR: Produto
+      ru: Товар
+      ar: المنتج
+  - name: preservedDetails
+    type: string
+    required: true
+    maxLength: 160
+    labels:
+      en: Materials & structural details to keep
+      zh-Hans: 需严格保留的材质与结构细节
+      zh-Hant: 需嚴格保留的材質與結構細節
+      ja: 維持する素材・構造の細部
+      ko: 유지할 소재 및 구조 디테일
+      de: Zu erhaltende Materialien & Details
+      es: Materiales y detalles a conservar
+      fr: Matériaux et détails à préserver
+      it: Materiali e dettagli da preservare
+      pt-BR: Materiais e detalhes a preservar
+      ru: Материалы и детали для сохранения
+      ar: المواد والتفاصيل المطلوب الحفاظ عليها
+  - name: viewpoint
+    required: true
+    group: subject
+    labels:
+      en: Viewpoint
+      zh-Hans: 拍摄角度
+      ja: 視点
+      de: Blickwinkel
+      pt-BR: Ponto de vista
+      es: Punto de vista
+      ko: 시점
+      zh-Hant: 拍攝角度
+      fr: Point de vue
+      it: Punto di vista
+      ru: Точка обзора
+      ar: زاوية الرؤية
+    help:
+      en: Changing this value creates an untested variant. Keep related content consistent.
+      zh-Hans: 修改后属于未验证的新变体，请同时保持相关内容一致。
+      ja: この値を変更すると、未検証の別案になります。関連する内容に一貫性を持たせてください。
+      de: Eine Änderung dieses Werts erzeugt eine ungetestete Variante. Halte zusammengehörige Inhalte konsistent.
+      pt-BR: Mudar este valor cria uma variante não testada. Mantenha o conteúdo relacionado consistente.
+      es: Cambiar este valor crea una variante sin probar. Mantén coherente el contenido relacionado.
+      ko: 이 값을 바꾸면 아직 테스트하지 않은 새 변형이 됩니다. 관련 내용의 일관성을 유지하세요.
+      zh-Hant: 修改後屬於未驗證的新變體，請同時保持相關內容一致。
+      fr: Modifier cette valeur crée une variante non testée. Gardez les contenus associés cohérents.
+      it: Cambiare questo valore crea una variante non verificata. Mantieni coerenti i contenuti correlati.
+      ru: Изменение этого значения создаёт непроверенный вариант. Сохраняйте согласованность связанного содержимого.
+      ar: يؤدي تغيير هذه القيمة إلى نسخة غير مختبرة. حافظ على اتساق المحتوى المرتبط بها.
+    type: string
+    default: a distinct elevated three-quarter angle
+    minLength: 1
+    maxLength: 400
+    multiline: false

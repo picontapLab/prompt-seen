@@ -1,0 +1,95 @@
+fields:
+  - name: keepDetail
+    required: true
+    group: text
+    labels:
+      en: Detail to preserve
+      zh-Hans: 需保留的细节
+      zh-Hant: 需保留的細節
+      es: Detalle que se conserva
+      pt-BR: Detalhe a preservar
+      de: Zu erhaltendes Merkmal
+      fr: Détail à conserver
+      ru: Сохраняемая деталь
+      ja: 残す特徴
+      ko: 유지할 세부 특징
+      it: Dettaglio da conservare
+      ar: التفصيل المطلوب حفظه
+    help:
+      en: English example · the two round holes in the zipper pull and the ivory fabric edge
+      zh-Hans: 英文示例 · the two round holes in the zipper pull and the ivory fabric edge
+      zh-Hant: 英文示例 · the two round holes in the zipper pull and the ivory fabric edge
+      es: Ejemplo en inglés · the two round holes in the zipper pull and the ivory fabric edge
+      pt-BR: Exemplo em inglês · the two round holes in the zipper pull and the ivory fabric edge
+      de: Englisches Beispiel · the two round holes in the zipper pull and the ivory fabric edge
+      fr: Exemple en anglais · the two round holes in the zipper pull and the ivory fabric edge
+      ru: Пример на английском · the two round holes in the zipper pull and the ivory fabric edge
+      ja: 英語の入力例 · the two round holes in the zipper pull and the ivory fabric edge
+      ko: 영문 입력 예시 · the two round holes in the zipper pull and the ivory fabric edge
+      it: Esempio in inglese · the two round holes in the zipper pull and the ivory fabric edge
+      ar: مثال بالإنجليزية · the two round holes in the zipper pull and the ivory fabric edge
+    type: string
+    default: the FOLD 02 marking on the base and both front retaining feet
+    minLength: 1
+    maxLength: 80
+    multiline: false
+  - name: aspectRatio
+    type: enum
+    required: true
+    default: 1:1
+    labels:
+      en: Output aspect ratio
+      zh-Hans: 输出画幅比例
+      zh-Hant: 輸出畫幅比例
+      ja: 出力アスペクト比
+      ko: 출력 화면 비율
+      de: Ausgabe-Seitenverhältnis
+      es: Relación de aspecto de salida
+      fr: Format de sortie
+      it: Formato di output
+      pt-BR: Proporção de saída
+      ru: Соотношение сторон
+      ar: نسبة أبعاد المخرجات
+    options:
+      - value: 1:1
+        labels:
+          en: 1:1
+          zh-Hans: 1:1
+          es: 1:1
+          pt-BR: 1:1
+          ja: 1:1
+          ko: 1:1
+          de: 1:1
+          fr: 1:1
+          ru: 1:1
+          zh-Hant: 1:1
+          it: 1:1
+          ar: 1:1
+      - value: 4:5
+        labels:
+          en: 4:5
+          zh-Hans: 4:5
+          es: 4:5
+          pt-BR: 4:5
+          ja: 4:5
+          ko: 4:5
+          de: 4:5
+          fr: 4:5
+          ru: 4:5
+          zh-Hant: 4:5
+          it: 4:5
+          ar: 4:5
+      - value: original
+        labels:
+          en: Keep original ratio
+          zh-Hans: 保持原图比例
+          zh-Hant: 保持原圖比例
+          ja: 元画像の比率を維持
+          ko: 원본 비율 유지
+          de: Originalverhältnis beibehalten
+          es: Mantener proporción original
+          fr: Conserver le ratio d’origine
+          it: Mantieni proporzioni originali
+          pt-BR: Manter proporção original
+          ru: Сохранить исходное соотношение
+          ar: الحفاظ على النسبة الأصلية

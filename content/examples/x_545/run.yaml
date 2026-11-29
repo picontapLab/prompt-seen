@@ -25,17 +25,58 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 3:4
 notes:
-  en: "Two orange arrows lead from the red bookshop through the blue bridge to the orange market. The separate route line matches the supplied order."
-  zh-Hans: "两支橙色箭头从红砖书店指向蓝桥，再指向橙顶市集。下方路线文字列出的三站与箭头顺序相同。"
-  es: "Dos flechas naranjas llevan de la librería de ladrillo rojo al puente azul y de allí al mercado de toldos naranjas. La ruta escrita debajo mantiene el mismo orden."
-  pt-BR: "Duas setas laranja ligam a livraria de tijolos vermelhos à ponte azul e, em seguida, à feira de toldos laranja. O percurso escrito abaixo segue a mesma ordem."
-  ja: "オレンジ色の矢印が二つ、赤れんがの書店から青い橋へ、橋からオレンジ色の屋根の市場へと続く。下のルート表記も同じ順序になっている。"
-  ko: "주황색 화살표 두 개가 붉은 벽돌 서점에서 파란 다리로, 다시 주황색 천막 시장으로 이어진다. 아래의 경로 문구에도 같은 순서로 세 곳이 나온다."
-  de: "Zwei orangefarbene Pfeile führen von der roten Backsteinbuchhandlung zur blauen Brücke und weiter zum Markt mit orangefarbenen Dächern. Die darunter ausgeschriebene Route hat dieselbe Reihenfolge."
-  fr: "Deux flèches orange mènent de la librairie en brique rouge au pont bleu, puis au marché aux auvents orange. Le parcours écrit en dessous reprend le même ordre."
-  ru: "Две оранжевые стрелки ведут от книжного магазина из красного кирпича к синему мосту, а от него к рынку под оранжевыми навесами. Подпись внизу перечисляет остановки в том же порядке."
-  it: "Due frecce arancioni conducono dalla libreria in mattoni rossi al ponte blu e poi al mercato dalle tende arancioni. Il percorso scritto sotto segue lo stesso ordine."
-  ar: "يقود سهمان برتقاليان من المكتبة المبنية بالطوب الأحمر إلى الجسر الأزرق ثم إلى السوق ذي المظلات البرتقالية. ترد المحطات بالترتيب نفسه في المسار المكتوب أسفل الصورة."
-  zh-Hant: "兩支橘色箭頭從紅磚書店指向藍橋，再指向橘色棚頂的市集。下方路線文字列出的三站與箭頭順序一致。"
+  en: Two orange arrows lead from the red bookshop through the blue bridge to the orange market. The separate route line matches the supplied order.
+  zh-Hans: 两支橙色箭头从红砖书店指向蓝桥，再指向橙顶市集。下方路线文字列出的三站与箭头顺序相同。
+  es: Dos flechas naranjas llevan de la librería de ladrillo rojo al puente azul y de allí al mercado de toldos naranjas. La ruta escrita debajo mantiene el mismo orden.
+  pt-BR: Duas setas laranja ligam a livraria de tijolos vermelhos à ponte azul e, em seguida, à feira de toldos laranja. O percurso escrito abaixo segue a mesma ordem.
+  ja: オレンジ色の矢印が二つ、赤れんがの書店から青い橋へ、橋からオレンジ色の屋根の市場へと続く。下のルート表記も同じ順序になっている。
+  ko: 주황색 화살표 두 개가 붉은 벽돌 서점에서 파란 다리로, 다시 주황색 천막 시장으로 이어진다. 아래의 경로 문구에도 같은 순서로 세 곳이 나온다.
+  de: Zwei orangefarbene Pfeile führen von der roten Backsteinbuchhandlung zur blauen Brücke und weiter zum Markt mit orangefarbenen Dächern. Die darunter ausgeschriebene Route hat dieselbe Reihenfolge.
+  fr: Deux flèches orange mènent de la librairie en brique rouge au pont bleu, puis au marché aux auvents orange. Le parcours écrit en dessous reprend le même ordre.
+  ru: Две оранжевые стрелки ведут от книжного магазина из красного кирпича к синему мосту, а от него к рынку под оранжевыми навесами. Подпись внизу перечисляет остановки в том же порядке.
+  it: Due frecce arancioni conducono dalla libreria in mattoni rossi al ponte blu e poi al mercato dalle tende arancioni. Il percorso scritto sotto segue lo stesso ordine.
+  ar: يقود سهمان برتقاليان من المكتبة المبنية بالطوب الأحمر إلى الجسر الأزرق ثم إلى السوق ذي المظلات البرتقالية. ترد المحطات بالترتيب نفسه في المسار المكتوب أسفل الصورة.
+  zh-Hant: 兩支橘色箭頭從紅磚書店指向藍橋，再指向橘色棚頂的市集。下方路線文字列出的三站與箭頭順序一致。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1440) was cropped/resized from the raw 1086×1448 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1440）是在模型原始输出（1086×1448）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1440）是在模型原始輸出（1086×1448）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1440）はモデルの元出力（1086×1448）からトリミング／リサイズされています。
+  ko: 게시본(1080×1440)은 모델 원본 출력(1086×1448)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1440) wurde aus der Rohausgabe (1086×1448) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1440) se recortó/redimensionó a partir de la salida original (1086×1448).
+  fr: La version publiée (1080×1440) a été recadrée/redimensionnée à partir de la sortie brute (1086×1448).
+  it: La versione pubblicata (1080×1440) è stata ritagliata/ridimensionata dall’output grezzo (1086×1448).
+  pt-BR: A versão publicada (1080×1440) foi recortada/redimensionada da saída bruta (1086×1448).
+  ru: Опубликованная версия (1080×1440) обрезана/масштабирована из исходного вывода модели (1086×1448).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1440) من المخرج الخام للنموذج (1086×1448).
+observation:
+  en: Two orange arrows lead from the red bookshop through the blue bridge to the orange market. The separate route line matches the supplied order.
+  zh-Hans: 两支橙色箭头从红砖书店指向蓝桥，再指向橙顶市集。下方路线文字列出的三站与箭头顺序相同。
+  es: Dos flechas naranjas llevan de la librería de ladrillo rojo al puente azul y de allí al mercado de toldos naranjas. La ruta escrita debajo mantiene el mismo orden.
+  pt-BR: Duas setas laranja ligam a livraria de tijolos vermelhos à ponte azul e, em seguida, à feira de toldos laranja. O percurso escrito abaixo segue a mesma ordem.
+  ja: オレンジ色の矢印が二つ、赤れんがの書店から青い橋へ、橋からオレンジ色の屋根の市場へと続く。下のルート表記も同じ順序になっている。
+  ko: 주황색 화살표 두 개가 붉은 벽돌 서점에서 파란 다리로, 다시 주황색 천막 시장으로 이어진다. 아래의 경로 문구에도 같은 순서로 세 곳이 나온다.
+  de: Zwei orangefarbene Pfeile führen von der roten Backsteinbuchhandlung zur blauen Brücke und weiter zum Markt mit orangefarbenen Dächern. Die darunter ausgeschriebene Route hat dieselbe Reihenfolge.
+  fr: Deux flèches orange mènent de la librairie en brique rouge au pont bleu, puis au marché aux auvents orange. Le parcours écrit en dessous reprend le même ordre.
+  ru: Две оранжевые стрелки ведут от книжного магазина из красного кирпича к синему мосту, а от него к рынку под оранжевыми навесами. Подпись внизу перечисляет остановки в том же порядке.
+  zh-Hant: 兩支橘色箭頭從紅磚書店指向藍橋，再指向橘色棚頂的市集。下方路線文字列出的三站與箭頭順序一致。
+  it: Due frecce arancioni conducono dalla libreria in mattoni rossi al ponte blu e poi al mercato dalle tende arancioni. Il percorso scritto sotto segue lo stesso ordine.
+  ar: يقود سهمان برتقاليان من المكتبة المبنية بالطوب الأحمر إلى الجسر الأزرق ثم إلى السوق ذي المظلات البرتقالية. ترد المحطات بالترتيب نفسه في المسار المكتوب أسفل الصورة.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

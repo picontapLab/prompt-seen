@@ -8,7 +8,8 @@ promptSource:
   language: en
 categoryId: product
 styleIds: []
-useCaseIds: []
+useCaseIds:
+  - product-listing
 coverAssetId: a_727
 relatedTemplateIds: []
 model:
@@ -18,7 +19,8 @@ model:
 inputRequirements:
   referenceImage: required
   instructions:
-    en: Upload three separate photos of the same product, one per step in order. Check all moving parts before generation.
+    en: Upload three separate photos of the same product, one per step in order. Check all moving parts
+      before generation.
     zh-Hans: 按操作顺序上传同一商品的三张独立照片。先逐帧核对活动件和状态。
     zh-Hant: 按操作順序上傳同一商品的三張獨立照片。先逐幀核對活動件和狀態。
     es: Orden de carga · Primer estado → Segundo estado → Tercer estado.
@@ -111,7 +113,8 @@ inspirationSources:
       es: Publicación o descripción y capítulos públicos del vídeo indicados en el registro de fuentes.
       pt-BR: Publicação ou descrição e capítulos públicos do vídeo no registro de fontes.
       de: Öffentlicher Beitrag oder Videobeschreibung mit verfügbaren Kapiteln laut Quellenverzeichnis.
-      fr: Publication ou description et chapitres publics de la vidéo mentionnés dans le registre des sources.
+      fr: Publication ou description et chapitres publics de la vidéo mentionnés dans le registre des
+        sources.
       ru: Открытая публикация либо описание и главы видео, указанные в перечне источников.
       ja: 資料一覧にある公開投稿、動画の説明欄やチャプターを参照しました。
       ko: 출처 목록의 공개 게시물이나 영상 설명 및 공개 구간을 확인했습니다.

@@ -10,6 +10,8 @@ type FieldBase = {
   required: boolean;
   /** Editor grouping (content/taxonomy/field-groups.yaml); does not affect rendering. */
   group: string | null;
+  /** 'series' fields stay locked when switching pages/samples of a multi-card series. */
+  scope?: 'item' | 'series';
 };
 
 export type StringField = FieldBase & {
@@ -20,6 +22,10 @@ export type StringField = FieldBase & {
   maxLength: number | null;
   /** Shown as a multi-line text area; line breaks are kept in the prompt. */
   multiline: boolean;
+  /** Prepended only when the trimmed value is non-empty (avoids empty optional artifacts). */
+  renderPrefix?: string;
+  /** Appended only when the trimmed value is non-empty. */
+  renderSuffix?: string;
 };
 
 export type StringListField = FieldBase & {
@@ -30,6 +36,10 @@ export type StringListField = FieldBase & {
   itemMaxLength: number | null;
   /** Joins the items in the prompt (§6.3). */
   separator: string;
+  /** Prepended only when the list has at least one non-empty item. */
+  renderPrefix?: string;
+  /** Appended only when the list has at least one non-empty item. */
+  renderSuffix?: string;
 };
 
 export type EnumOption = {

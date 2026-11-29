@@ -138,5 +138,27 @@
     "observed": "確認日：{date}",
     "evidence": "根拠",
     "scope": "数値は元の投稿や動画の確認時点の記録です。リアルタイムの値や当サイトの画像の評価ではありません。"
+  },
+  "stage": {
+    "before": "編集前",
+    "after": "編集後",
+    "compare": "編集前と編集後を比較",
+    "compareValue": "編集前 {percent}%",
+    "view": "比較の表示方法",
+    "viewSlider": "スライダー",
+    "viewPair": "並べて表示"
+  },
+  "contract": {
+    "heading": "入力前提と確認ポイント",
+    "slots": "アップロードする画像",
+    "invariants": "維持する要素",
+    "checklist": "出力の確認ポイント",
+    "heroNotice": "{count, plural, other {入力画像 # 枚が必要です}} — 画像生成ツールに添付してから貼り付けてください。"
+  },
+  "postProcessing": {
+    "label": "後処理の注記",
+    "frame-compose": "この GIF は個別に生成した複数フレームを後から合成したものです。",
+    "crop-resize": "生成後に目標アスペクト比へ合わせてトリミングまたはリサイズしています。",
+    "pad-extend": "生成後に目標キャンバスへ合わせて余白補完または拡張しています。"
   }
 }

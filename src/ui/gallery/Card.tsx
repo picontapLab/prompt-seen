@@ -101,6 +101,7 @@ export function Card({
   const id = useId();
   const facts = useCardFacts(card);
   const t = useTranslations('feed.card');
+  const p = useTranslations('primitives.media');
   const f = useTranslations('favorites');
   const img = getImage(card.cover, 'card');
   const style = { '--w': card.cover.width, '--h': card.cover.height } as CSSProperties;
@@ -159,7 +160,12 @@ export function Card({
           )}
           <CropMarks mode="interactive" size={14} offset={7} />
           <span className={`${styles.badges} ${inFeed ? gifBadgeViewportHost : gifBadgeHost}`}>
-            <GifBadge image={card.cover} hasGifOutput={card.hasGifOutput} />
+            <GifBadge image={card.cover} hasGifOutput={card.hasGifOutput} postProcessing={card.postProcessing} />
+            {card.referenceImage === 'required' ? (
+              <span className={styles.refBadge} data-ref-badge="">
+                {p('refBadge', { count: Math.max(card.referenceCount ?? 0, 1) })}
+              </span>
+            ) : null}
             {card.verification === 'verified' && card.model ? (
               <span className={styles.modelBadge} data-model-badge="">
                 <IsolatedMessage format={(model) => t('byModel', { model })} value={card.model} dir="ltr" />

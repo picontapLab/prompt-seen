@@ -1,10 +1,12 @@
 // Search data (design doc §13): what the `search` emitter writes to
 // public/generated/{locale}/search/index.json and what the Worker answers. Plain, serializable.
 
+import type { PostProcessingKind, ReferenceRequirement } from '@/modules/content/types';
+
 /** Groups in the order the panel and the search page show them (§11.8.6). */
 export const SEARCH_KINDS = ['prompt', 'template', 'collection', 'topic'] as const;
-export const SEARCH_SCHEMA_VERSION = 2;
-export const SEARCH_ANALYZER_VERSION = 8;
+export const SEARCH_SCHEMA_VERSION = 3;
+export const SEARCH_ANALYZER_VERSION = 9;
 export type SearchKind = (typeof SEARCH_KINDS)[number];
 
 /** A small picture beside a result: the work's thumbnail at its original ratio. */
@@ -32,6 +34,9 @@ export type SearchStored = {
   /** Labels of the entry's terms, shown under the title. */
   tags: string[];
   tagLocales?: (string | null)[];
+  referenceMode?: ReferenceRequirement;
+  referenceCount?: number;
+  postProcessing?: PostProcessingKind;
 };
 
 /** One indexed entry. Fields are searched in the order of §13.1: title, terms, description, body. */

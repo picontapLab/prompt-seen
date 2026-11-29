@@ -1,4 +1,10 @@
-import type { Annotation, ImageRef, PromptDetail } from '@/modules/content/types';
+import type {
+  Annotation,
+  ImageRef,
+  PostProcessingKind,
+  PromptDetail,
+  ReferenceRequirement,
+} from '@/modules/content/types';
 import { fitAnnotatedExcerpt, promptExcerpt } from '@/ui/annotation/layout';
 
 /**
@@ -26,6 +32,10 @@ export type Showcase = {
   /** The full prompt, for "Copy prompt" (§11.8.1: copy copies everything). */
   prompt: string;
   annotations: Annotation[];
+  referenceImage?: ReferenceRequirement;
+  referenceCount?: number;
+  firstReference?: ImageRef | null;
+  postProcessing?: PostProcessingKind;
 };
 
 /** How much of the prompt a showcase quotes (`promptExcerpt`): display width and leading cut. */
@@ -35,6 +45,11 @@ export function toShowcase(detail: PromptDetail, { maxWidth = 320, dropLeading =
   const opening = promptExcerpt(detail.prompt.text, detail.annotations, maxWidth, { dropLeading });
   const excerpt = dropLeading ? fitAnnotatedExcerpt(opening, maxWidth) : opening;
   const model = detail.coverModel === undefined ? detail.test.model : detail.coverModel;
+  const showcaseRun =
+    detail.examples?.find((run) => run.id === (detail.facts?.exampleRunId ?? detail.showcaseExampleId)) ??
+    detail.examples?.[0];
+  const firstReference = showcaseRun?.references?.[0] ?? null;
+  const referenceCount = Math.max(detail.inputSlots?.length ?? 0, showcaseRun?.references?.length ?? 0);
   return {
     hasGifOutput: detail.hasGifOutput,
     id: detail.id,
@@ -51,5 +66,9 @@ export function toShowcase(detail: PromptDetail, { maxWidth = 320, dropLeading =
     truncatedStart: excerpt.truncatedStart,
     prompt: detail.prompt.text,
     annotations: excerpt.annotations,
+    referenceImage: detail.test.referenceImage,
+    referenceCount,
+    firstReference,
+    postProcessing: showcaseRun?.postProcessing,
   };
 }

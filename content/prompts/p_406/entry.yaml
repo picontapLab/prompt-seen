@@ -10,6 +10,7 @@ categoryId: portrait
 styleIds: []
 useCaseIds:
   - social-post
+  - portrait-retouch
 coverAssetId: a_641
 relatedTemplateIds: []
 model:
@@ -48,6 +49,10 @@ inputRequirements:
         zh-Hant: 要修改的照片
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 放大两眼、框缘和镜腿。改视线、重造虹膜、镜框融进脸颊即退回。底图眼部完全被遮挡时重做底图。
+    en: "Check at 100% zoom: Tiny specular flecks may persist next to eyeglass rims; works best when
+      pupils remain visible in the input."
 showcaseExampleId: x_477
 promptProvenance: independent-adaptation
 inspirationSources:
@@ -75,7 +80,8 @@ inspirationSources:
     cacheTimestampKnown: false
     evidenceMethod:
       en: Reviewed the source post or video description.
-      zh-Hans: 演示。作者用 Photoshop 中的 Flux Kontext Pro 和 Nano Banana 处理镜片反光。03:06 处理蒙版边缘，04:46 开始复杂样例。作者说视频内示范提示词，公开简介没有逐字文本。
+      zh-Hans: 演示。作者用 Photoshop 中的 Flux Kontext Pro 和 Nano Banana 处理镜片反光。03:06 处理蒙版边缘，04:46
+        开始复杂样例。作者说视频内示范提示词，公开简介没有逐字文本。
       es: Se consultó la publicación o la descripción del vídeo.
       pt-BR: A publicação ou a descrição do vídeo foi consultada.
       fr: La publication ou la description de la vidéo a été consultée.
@@ -85,7 +91,8 @@ inspirationSources:
       ja: 投稿または動画の説明文を確認しました。
       ko: 게시물 또는 동영상 설명을 확인했습니다.
       ar: تمت مراجعة المنشور أو وصف الفيديو.
-      zh-Hant: 演示。作者用 Photoshop 中的 Flux Kontext Pro 和 Nano Banana 處理鏡片反光。03:06 處理蒙版邊緣，04:46 開始複雜樣例。作者說視頻內示範提示詞，公開簡介沒有逐字文本。
+      zh-Hant: 演示。作者用 Photoshop 中的 Flux Kontext Pro 和 Nano Banana 處理鏡片反光。03:06 處理蒙版邊緣，04:46
+        開始複雜樣例。作者說視頻內示範提示詞，公開簡介沒有逐字文本。
     evidenceUrl: https://www.youtube.com/watch?v=87vUIoCzZns
     sourcePromptStatus:
       en: The full prompt could not be verified.

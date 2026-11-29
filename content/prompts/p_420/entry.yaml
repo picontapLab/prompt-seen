@@ -8,7 +8,8 @@ promptSource:
   language: en
 categoryId: product
 styleIds: []
-useCaseIds: []
+useCaseIds:
+  - product-listing
 coverAssetId: a_704
 relatedTemplateIds: []
 model:
@@ -18,7 +19,8 @@ model:
 inputRequirements:
   referenceImage: required
   instructions:
-    en: Upload the front for identity, then the actual rear for orientation and parts. Match the visible screws, slot or cover against the second photo.
+    en: Upload the front for identity, then the actual rear for orientation and parts. Match the visible
+      screws, slot or cover against the second photo.
     zh-Hans: 先传正面确认款式，再传同一件商品的背面。按第二张核对螺钉、槽孔或盖板及左右位置。
     zh-Hant: 先傳正面確認款式，再傳同一件商品的背面。按第二張核對螺釘、槽孔或蓋板及左右位置。
     es: Orden de carga · Vista frontal → Vista trasera.
@@ -95,7 +97,8 @@ inspirationSources:
       es: Publicación o descripción y capítulos públicos del vídeo indicados en el registro de fuentes.
       pt-BR: Publicação ou descrição e capítulos públicos do vídeo no registro de fontes.
       de: Öffentlicher Beitrag oder Videobeschreibung mit verfügbaren Kapiteln laut Quellenverzeichnis.
-      fr: Publication ou description et chapitres publics de la vidéo mentionnés dans le registre des sources.
+      fr: Publication ou description et chapitres publics de la vidéo mentionnés dans le registre des
+        sources.
       ru: Открытая публикация либо описание и главы видео, указанные в перечне источников.
       ja: 資料一覧にある公開投稿、動画の説明欄やチャプターを参照しました。
       ko: 출처 목록의 공개 게시물이나 영상 설명 및 공개 구간을 확인했습니다.

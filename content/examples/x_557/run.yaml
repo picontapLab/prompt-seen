@@ -25,7 +25,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 4:5
 notes:
   en: Rice, chickpeas and cucumber appear in the stated order, with arrows toward the box. The headline and smaller line have clear space on all sides.
   zh-Hans: 三种食材按文案顺序排列，箭头朝向餐盒。标题与副文四周都有留白。
@@ -39,3 +40,43 @@ notes:
   it: Gli ingredienti compaiono nell’ordine indicato e le frecce puntano verso il portapranzo. Il titolo e la riga più piccola hanno margini liberi su tutti i lati.
   ar: تظهر المكونات بالترتيب المحدد وتتجه الأسهم إلى العلبة. تحيط بالعنوان والسطر الأصغر مساحة خالية من جميع الجهات.
   zh-Hant: 三種食材按文字所示順序排列，箭頭朝向便當盒。標題與輔助文字四周都有留白。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1350) was cropped/resized from the raw 1122×1402 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1350）是在模型原始输出（1122×1402）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1350）是在模型原始輸出（1122×1402）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1350）はモデルの元出力（1122×1402）からトリミング／リサイズされています。
+  ko: 게시본(1080×1350)은 모델 원본 출력(1122×1402)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1350) wurde aus der Rohausgabe (1122×1402) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1350) se recortó/redimensionó a partir de la salida original (1122×1402).
+  fr: La version publiée (1080×1350) a été recadrée/redimensionnée à partir de la sortie brute (1122×1402).
+  it: La versione pubblicata (1080×1350) è stata ritagliata/ridimensionata dall’output grezzo (1122×1402).
+  pt-BR: A versão publicada (1080×1350) foi recortada/redimensionada da saída bruta (1122×1402).
+  ru: Опубликованная версия (1080×1350) обрезана/масштабирована из исходного вывода модели (1122×1402).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1350) من المخرج الخام للنموذج (1122×1402).
+observation:
+  en: Rice, chickpeas and cucumber appear in the stated order, with arrows toward the box. The headline and smaller line have clear space on all sides.
+  zh-Hans: 三种食材按文案顺序排列，箭头朝向餐盒。标题与副文四周都有留白。
+  es: Los ingredientes aparecen en el orden indicado y las flechas apuntan hacia la fiambrera. El título y la línea secundaria tienen espacio libre alrededor.
+  pt-BR: Os ingredientes aparecem na ordem indicada, com as setas apontando para a marmita. Há espaço livre em volta do título e da linha de apoio.
+  ja: 三つの食材が指定どおりの順に並び、矢印が弁当箱を指す。見出しと小さな文字の周囲には余白がある。
+  ko: 재료가 지정한 순서대로 놓였고 화살표가 통을 가리킨다. 제목과 작은 글씨 사방에 여백이 있다.
+  de: Die Zutaten erscheinen in der angegebenen Reihenfolge. Die Pfeile weisen zur Dose. Um die Überschrift und die kleinere Zeile bleibt auf allen Seiten Platz.
+  fr: Les ingrédients suivent l’ordre indiqué et les flèches pointent vers la boîte. Le titre et le sous-titre sont entourés d’espace libre.
+  ru: Ингредиенты расположены в указанном порядке, стрелки направлены к ланчбоксу. Вокруг заголовка и мелкой подписи есть свободное место.
+  zh-Hant: 三種食材按文字所示順序排列，箭頭朝向便當盒。標題與輔助文字四周都有留白。
+  it: Gli ingredienti compaiono nell’ordine indicato e le frecce puntano verso il portapranzo. Il titolo e la riga più piccola hanno margini liberi su tutti i lati.
+  ar: تظهر المكونات بالترتيب المحدد وتتجه الأسهم إلى العلبة. تحيط بالعنوان والسطر الأصغر مساحة خالية من جميع الجهات.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

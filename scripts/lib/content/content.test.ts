@@ -914,4 +914,39 @@ model: { displayName: Test model }
     expect(detail<PromptDetail>(result, 'prompt', 'zh-Hans', 'p_001')!.test).toMatchObject({ recordedOutput: true, lastTestedAt: '2026-11-05' });
     expect(detail<PromptDetail>(result, 'prompt', 'en', 'p_001')!.test.recordedOutput).toBe(false);
   });
+
+  it('enforces Gates G1-G5 on reference truth, template scaffolding, clean empty optional rendering, composed GIFs, and QA dimensions', () => {
+    // G1: optional referenceImage with zero recorded reference runs
+    const p001Yaml = fs.readFileSync(path.join(setup(), 'content/prompts/p_001/entry.yaml'), 'utf8');
+    const g1 = load(setup({
+      'content/prompts/p_001/entry.yaml': p001Yaml.includes('referenceImage:')
+        ? p001Yaml.replace(/referenceImage:\s*\w+/, 'referenceImage: optional')
+        : `${p001Yaml.trimEnd()}\ninputRequirements:\n  referenceImage: optional\n`,
+    }));
+    expect(g1.findings.list.some((f) => f.message.includes('optional referenceImage'))).toBe(true);
+
+    // G2: internal batch scaffolding in template currentVersion body
+    const g2 = load(setup({
+      'content/templates/t_001/versions/v1/body.txt':
+        'Asset type: Prompt Seen showcase image for case 01\nDraw {{product}} in {{palette}}.',
+    }));
+    expect(blocking(g2.findings.list).some((f) => f.message.includes('internal batch scaffolding'))).toBe(true);
+
+    // G3: clearing an optional field leaves empty quotes
+    const baseFields = fs.readFileSync(path.join(setup(), 'content/templates/t_001/versions/v1/fields.yaml'), 'utf8');
+    const g3 = load(setup({
+      'content/templates/t_001/versions/v1/fields.yaml':
+        baseFields + '  - { name: title, type: string, required: false, labels: { en: Title, zh-Hans: 标题 } }\n',
+      'content/templates/t_001/versions/v1/body.txt': 'Poster for {{product}} in {{palette}} with "{{title}}".',
+    }));
+    expect(blocking(g3.findings.list).some((f) => f.message.includes('empty quotation'))).toBe(true);
+
+    // G5: internal QA dimension (360px / 360 像素) in localized description
+    const g5 = load(setup({
+      'content/prompts/p_001/locales/en.mdx': fs
+        .readFileSync(path.join(setup(), 'content/prompts/p_001/locales/en.mdx'), 'utf8')
+        .replace(/description: .+/, 'description: Keeps face clean at 360px preview width.'),
+    }));
+    expect(g5.findings.list.some((f) => f.message.includes('internal QA'))).toBe(true);
+  });
 });

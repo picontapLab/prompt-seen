@@ -77,6 +77,17 @@
     gap: var(--space-8);
     pointer-events: none;
   }
+  .refBadge {
+    padding: var(--space-4) var(--space-8);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-image);
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    white-space: nowrap;
+  }
   .modelBadge {
     display: none;
     margin-inline-start: auto;

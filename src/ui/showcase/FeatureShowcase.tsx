@@ -71,8 +71,12 @@ export function FeatureShowcase({
   captionHint,
 }: FeatureShowcaseProps) {
   const t = useTranslations('detail');
+  const p = useTranslations('primitives.media');
   const format = useFormatter();
   const img = getImage(s.cover, size === 'hero' ? 'detail' : 'card');
+  const refThumb = s.firstReference ? getImage(s.firstReference, 'thumbnail') : null;
+  const needsReference = s.referenceImage === 'required';
+  const refCount = Math.max(s.referenceCount ?? 0, 1);
   const Heading = headingLevel;
   const frame = { '--w': s.cover.width, '--h': s.cover.height, background: img.placeholder } as CSSProperties;
   const imgProps = {
@@ -94,7 +98,7 @@ export function FeatureShowcase({
         <img {...imgProps} alt={imgProps.alt} />
       )}
       {!s.cover.animation && <AnnotationOverlay />}
-      <GifBadge image={s.cover} hasGifOutput={s.hasGifOutput} overlay />
+      <GifBadge image={s.cover} hasGifOutput={s.hasGifOutput} postProcessing={s.postProcessing} overlay />
     </div>
   );
 
@@ -156,6 +160,23 @@ export function FeatureShowcase({
           <AnnotationCaption hint={!s.cover.animation && s.annotations.length > 0 ? captionHint : undefined} />
           {/* Every note stays readable text, and describes its phrase (§11.1.9). */}
           <AnnotationNotes heading={t('annotations.heading')} promptLanguage={s.promptLanguage} visuallyHidden />
+          {needsReference && (
+            <div className={styles.refNotice} data-ref-badge="">
+              {refThumb && (
+                <img
+                  src={refThumb.src}
+                  width={refThumb.width}
+                  height={refThumb.height}
+                  alt=""
+                  className={styles.refThumb}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <span className={styles.refPill}>{p('refBadge', { count: refCount })}</span>
+              <span className={styles.refText}>{t('contract.heroNotice', { count: refCount })}</span>
+            </div>
+          )}
           {actions && <div className={styles.actions}>{actions}</div>}
           {!intro && footer}
         </div>

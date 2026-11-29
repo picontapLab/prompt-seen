@@ -25,17 +25,58 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 3:4
 notes:
-  en: "The chair and lamp have moved under the fixed window, with an open door-to-shelf path. The two lines above the model both identify option A."
-  zh-Hans: "绿椅和落地灯移到窗下，从门口到书架的通道保持畅通。窗的位置不变，模型上方两行文字都标明这是 A 方案。"
-  es: "El sillón verde y la lámpara están bajo la ventana, dejando libre el paso de la puerta a la estantería. La ventana sigue en su sitio y las dos líneas sobre la maqueta identifican la opción A."
-  pt-BR: "A poltrona verde e a luminária ficam sob a janela, deixando livre a passagem da porta até a estante. A janela continua no mesmo lugar e as duas linhas acima da maquete identificam a opção A."
-  ja: "緑の椅子とライトが窓の下に移り、扉から本棚までの通路が空いている。窓の位置は変わらず、模型の上の二行にはいずれも A とある。"
-  ko: "녹색 의자와 조명이 창문 아래로 옮겨져 문에서 책장까지 길이 비어 있다. 창문은 제자리에 있고 모형 위 두 줄의 문구에 모두 A가 적혀 있다."
-  de: "Der grüne Sessel und die Stehlampe stehen unter dem Fenster. Der Weg von der Tür zum Regal ist frei. Das Fenster bleibt an seinem Platz und beide Textzeilen über dem Modell nennen Variante A."
-  fr: "Le fauteuil vert et le lampadaire sont sous la fenêtre. Le passage de la porte aux étagères reste libre. La fenêtre garde sa place et les deux lignes au-dessus de la maquette indiquent l’option A."
-  ru: "Зелёное кресло и торшер перемещены под окно. От двери к полкам остаётся свободный проход. Окно осталось на месте, а обе надписи над макетом указывают на вариант A."
-  it: "La poltrona verde e la lampada sono sotto la finestra e il passaggio dalla porta allo scaffale è libero. La finestra è rimasta al suo posto ed entrambe le righe sopra il modellino indicano l’opzione A."
-  ar: "أصبح الكرسي الأخضر والمصباح تحت النافذة، وبقي الممر بين الباب والرفوف خاليا. بقيت النافذة في مكانها ويشير السطران فوق المجسم إلى الخيار A."
-  zh-Hant: "綠椅和落地燈移到窗下，門口到書架的走道保持暢通。窗戶位置不變，模型上方兩行文字都標明這是 A 方案。"
+  en: The chair and lamp have moved under the fixed window, with an open door-to-shelf path. The two lines above the model both identify option A.
+  zh-Hans: 绿椅和落地灯移到窗下，从门口到书架的通道保持畅通。窗的位置不变，模型上方两行文字都标明这是 A 方案。
+  es: El sillón verde y la lámpara están bajo la ventana, dejando libre el paso de la puerta a la estantería. La ventana sigue en su sitio y las dos líneas sobre la maqueta identifican la opción A.
+  pt-BR: A poltrona verde e a luminária ficam sob a janela, deixando livre a passagem da porta até a estante. A janela continua no mesmo lugar e as duas linhas acima da maquete identificam a opção A.
+  ja: 緑の椅子とライトが窓の下に移り、扉から本棚までの通路が空いている。窓の位置は変わらず、模型の上の二行にはいずれも A とある。
+  ko: 녹색 의자와 조명이 창문 아래로 옮겨져 문에서 책장까지 길이 비어 있다. 창문은 제자리에 있고 모형 위 두 줄의 문구에 모두 A가 적혀 있다.
+  de: Der grüne Sessel und die Stehlampe stehen unter dem Fenster. Der Weg von der Tür zum Regal ist frei. Das Fenster bleibt an seinem Platz und beide Textzeilen über dem Modell nennen Variante A.
+  fr: Le fauteuil vert et le lampadaire sont sous la fenêtre. Le passage de la porte aux étagères reste libre. La fenêtre garde sa place et les deux lignes au-dessus de la maquette indiquent l’option A.
+  ru: Зелёное кресло и торшер перемещены под окно. От двери к полкам остаётся свободный проход. Окно осталось на месте, а обе надписи над макетом указывают на вариант A.
+  it: La poltrona verde e la lampada sono sotto la finestra e il passaggio dalla porta allo scaffale è libero. La finestra è rimasta al suo posto ed entrambe le righe sopra il modellino indicano l’opzione A.
+  ar: أصبح الكرسي الأخضر والمصباح تحت النافذة، وبقي الممر بين الباب والرفوف خاليا. بقيت النافذة في مكانها ويشير السطران فوق المجسم إلى الخيار A.
+  zh-Hant: 綠椅和落地燈移到窗下，門口到書架的走道保持暢通。窗戶位置不變，模型上方兩行文字都標明這是 A 方案。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1440) was cropped/resized from the raw 1086×1448 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1440）是在模型原始输出（1086×1448）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1440）是在模型原始輸出（1086×1448）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1440）はモデルの元出力（1086×1448）からトリミング／リサイズされています。
+  ko: 게시본(1080×1440)은 모델 원본 출력(1086×1448)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1440) wurde aus der Rohausgabe (1086×1448) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1440) se recortó/redimensionó a partir de la salida original (1086×1448).
+  fr: La version publiée (1080×1440) a été recadrée/redimensionnée à partir de la sortie brute (1086×1448).
+  it: La versione pubblicata (1080×1440) è stata ritagliata/ridimensionata dall’output grezzo (1086×1448).
+  pt-BR: A versão publicada (1080×1440) foi recortada/redimensionada da saída bruta (1086×1448).
+  ru: Опубликованная версия (1080×1440) обрезана/масштабирована из исходного вывода модели (1086×1448).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1440) من المخرج الخام للنموذج (1086×1448).
+observation:
+  en: The chair and lamp have moved under the fixed window, with an open door-to-shelf path. The two lines above the model both identify option A.
+  zh-Hans: 绿椅和落地灯移到窗下，从门口到书架的通道保持畅通。窗的位置不变，模型上方两行文字都标明这是 A 方案。
+  es: El sillón verde y la lámpara están bajo la ventana, dejando libre el paso de la puerta a la estantería. La ventana sigue en su sitio y las dos líneas sobre la maqueta identifican la opción A.
+  pt-BR: A poltrona verde e a luminária ficam sob a janela, deixando livre a passagem da porta até a estante. A janela continua no mesmo lugar e as duas linhas acima da maquete identificam a opção A.
+  ja: 緑の椅子とライトが窓の下に移り、扉から本棚までの通路が空いている。窓の位置は変わらず、模型の上の二行にはいずれも A とある。
+  ko: 녹색 의자와 조명이 창문 아래로 옮겨져 문에서 책장까지 길이 비어 있다. 창문은 제자리에 있고 모형 위 두 줄의 문구에 모두 A가 적혀 있다.
+  de: Der grüne Sessel und die Stehlampe stehen unter dem Fenster. Der Weg von der Tür zum Regal ist frei. Das Fenster bleibt an seinem Platz und beide Textzeilen über dem Modell nennen Variante A.
+  fr: Le fauteuil vert et le lampadaire sont sous la fenêtre. Le passage de la porte aux étagères reste libre. La fenêtre garde sa place et les deux lignes au-dessus de la maquette indiquent l’option A.
+  ru: Зелёное кресло и торшер перемещены под окно. От двери к полкам остаётся свободный проход. Окно осталось на месте, а обе надписи над макетом указывают на вариант A.
+  zh-Hant: 綠椅和落地燈移到窗下，門口到書架的走道保持暢通。窗戶位置不變，模型上方兩行文字都標明這是 A 方案。
+  it: La poltrona verde e la lampada sono sotto la finestra e il passaggio dalla porta allo scaffale è libero. La finestra è rimasta al suo posto ed entrambe le righe sopra il modellino indicano l’opzione A.
+  ar: أصبح الكرسي الأخضر والمصباح تحت النافذة، وبقي الممر بين الباب والرفوف خاليا. بقيت النافذة في مكانها ويشير السطران فوق المجسم إلى الخيار A.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

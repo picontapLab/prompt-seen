@@ -8,7 +8,8 @@ promptSource:
   language: en
 categoryId: product
 styleIds: []
-useCaseIds: []
+useCaseIds:
+  - product-listing
 coverAssetId: a_714
 relatedTemplateIds: []
 model:
@@ -18,7 +19,8 @@ model:
 inputRequirements:
   referenceImage: required
   instructions:
-    en: Photograph the product and a reference of known length together on a flat surface. Keep both endpoints visible.
+    en: Photograph the product and a reference of known length together on a flat surface. Keep both
+      endpoints visible.
     zh-Hans: 把商品和已知长度的参照物放在同一平面拍摄，两者的端点都要完整。
     zh-Hant: 把商品和已知長度的參照物放在同一平面拍攝，兩者的端點都要完整。
     es: Orden de carga · Producto y referencia de escala.

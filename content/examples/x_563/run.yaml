@@ -25,7 +25,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 1:1
 notes:
   en: Both values appear once in the headline, with the unit min. On scanlines y=576 and y=708 the upper bar spans 1078 px and the lower 684 px; starts differ by 1 px and the short/long ratio is 0.635 (4.8% from 2/3).
   zh-Hans: 标题中的两个数值各出现一次，单位均为 min。在 y=576 和 y=708 的扫描线上，上条长 1078 像素，下条长 684 像素。起点相差 1 像素，短长比为 0.635，与 2/3 相差 4.8%。
@@ -39,3 +40,43 @@ notes:
   it: Nel titolo ogni valore compare una sola volta con l’unità min. Alle righe y=576 e y=708 la barra superiore misura 1078 px e quella inferiore 684 px. I punti iniziali differiscono di 1 px. Il rapporto corta/lunga è 0,635, con uno scarto del 4,8% rispetto a 2/3.
   ar: تظهر كل قيمة مرة واحدة في العنوان مع الوحدة min. عند خطي المسح y=576 وy=708 يبلغ طول الشريط العلوي 1078 بكسل والسفلي 684 بكسل. ويختلف موضع البداية بمقدار بكسل واحد. نسبة القصير إلى الطويل 0.635 بانحراف 4.8% عن 2/3.
   zh-Hant: 標題中的兩個數值各出現一次，單位都是 min。在 y=576 和 y=708 的掃描線上，上方橫條長 1078 像素，下方橫條長 684 像素。起點相差 1 像素，短長比為 0.635，與 2/3 相差 4.8%。
+postProcessing: pad-extend
+postProcessingNote:
+  en: Published release (1080×1080) was scaled down and edge-extended from the raw 1254×1254 model output to preserve 8% safe margins.
+  zh-Hans: 发布的成片（1080×1080）是在模型原始输出（1254×1254）基础上经轻微缩小并边缘外扩得到，以保留 8% 安全留白。
+  zh-Hant: 發布的成片（1080×1080）是在模型原始輸出（1254×1254）基礎上經輕微縮小並邊緣外擴得到，以保留 8% 安全留白。
+  ja: 公開版（1080×1080）は8%の安全余白を確保するため、元出力（1254×1254）を縮小して周囲を補完拡張しています。
+  ko: 게시본(1080×1080)은 8% 안전 여백을 확보하기 위해 원본 출력(1254×1254)을 축소하고 가장자리를 확장했습니다.
+  de: Die veröffentlichte Fassung (1080×1080) wurde aus der Rohausgabe (1254×1254) skaliert und am Rand erweitert, um 8 % Sicherheitsrand zu wahren.
+  es: La versión publicada (1080×1080) se escaló y extendió en los bordes desde la salida original (1254×1254) para preservar márgenes seguros del 8%.
+  fr: La version publiée (1080×1080) a été réduite et étendue sur les bords depuis la sortie brute (1254×1254) pour préserver 8 % de marge.
+  it: La versione pubblicata (1080×1080) è stata ridimensionata ed estesa ai bordi dall’output grezzo (1254×1254) per mantenere margini dell’8%.
+  pt-BR: A versão publicada (1080×1080) foi reduzida e estendida nas bordas a partir da saída bruta (1254×1254) para preservar 8% de margem segura.
+  ru: Опубликованная версия (1080×1080) уменьшена и дополнена по краям из исходника (1254×1254) для сохранения 8%-х безопасных полей.
+  ar: تم تصغير النسخة المنشورة (1080×1080) وتوسيع حوافها من المخرج الخام (1254×1254) للحفاظ على هوامش آمنة بنسبة 8%.
+observation:
+  en: Both values appear once in the headline, with the unit min. On scanlines y=576 and y=708 the upper bar spans 1078 px and the lower 684 px; starts differ by 1 px and the short/long ratio is 0.635 (4.8% from 2/3).
+  zh-Hans: 标题中的两个数值各出现一次，单位均为 min。在 y=576 和 y=708 的扫描线上，上条长 1078 像素，下条长 684 像素。起点相差 1 像素，短长比为 0.635，与 2/3 相差 4.8%。
+  es: Cada duración aparece una vez en el título con la unidad min. En las líneas y=576 e y=708, las barras superior e inferior miden 1078 y 684 px. Sus inicios difieren en 1 px. La razón corta/larga es de 0,635, a un 4,8 % de 2/3.
+  pt-BR: Cada valor aparece uma vez no título com a unidade min. Nas linhas y=576 e y=708, as barras superior e inferior medem 1078 e 684 px. Os pontos iniciais diferem em 1 px. A razão entre a menor e a maior é 0,635, com desvio de 4,8% em relação a 2/3.
+  ja: 二つの時間は単位 min とともに見出しに一度ずつ現れる。y=576 と y=708 の走査線で測ると、上の棒は 1078 px、下の棒は 684 px。開始位置は 1 px ずれ、短い棒と長い棒の比は 0.635 で、2/3 との差は 4.8%。
+  ko: 제목에 두 수치가 단위 min과 함께 한 번씩 나온다. y=576과 y=708에서 위쪽 막대는 1078 px, 아래쪽 막대는 684 px이다. 시작점 차이는 1 px이고 짧은 막대와 긴 막대의 길이 비는 0.635로, 2/3과의 차이는 4.8%다.
+  de: Beide Werte stehen je einmal mit der Einheit min in der Überschrift. Bei y=576 und y=708 messen die Balken oben 1078 und unten 684 Pixel. Ihre Anfangspunkte liegen 1 Pixel auseinander. Das Verhältnis kurz zu lang beträgt 0,635 und weicht um 4,8 % von 2/3 ab.
+  fr: Les deux durées figurent chacune une fois dans le titre, avec l’unité min. Aux lignes y=576 et y=708, les barres du haut et du bas mesurent 1078 et 684 px. Leurs départs diffèrent de 1 px. Le rapport courte/longue vaut 0,635, à 4,8 % de 2/3.
+  ru: Оба значения приведены в заголовке по одному разу с единицей min. На строках y=576 и y=708 верхняя полоса занимает 1078 пикселей, нижняя — 684. Начала смещены на 1 пиксель. Отношение короткой полосы к длинной равно 0,635, отклонение от 2/3 составляет 4,8 %.
+  zh-Hant: 標題中的兩個數值各出現一次，單位都是 min。在 y=576 和 y=708 的掃描線上，上方橫條長 1078 像素，下方橫條長 684 像素。起點相差 1 像素，短長比為 0.635，與 2/3 相差 4.8%。
+  it: Nel titolo ogni valore compare una sola volta con l’unità min. Alle righe y=576 e y=708 la barra superiore misura 1078 px e quella inferiore 684 px. I punti iniziali differiscono di 1 px. Il rapporto corta/lunga è 0,635, con uno scarto del 4,8% rispetto a 2/3.
+  ar: تظهر كل قيمة مرة واحدة في العنوان مع الوحدة min. عند خطي المسح y=576 وy=708 يبلغ طول الشريط العلوي 1078 بكسل والسفلي 684 بكسل. ويختلف موضع البداية بمقدار بكسل واحد. نسبة القصير إلى الطويل 0.635 بانحراف 4.8% عن 2/3.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

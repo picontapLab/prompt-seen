@@ -49,8 +49,13 @@ export function TemplateDetailBody({
     frameNumber,
     inputInstructions: detail.inputInstructions,
     inputInstructionsLocale: detail.inputInstructionsLocale,
-    // A template that edits the reader's image has recorded runs with reference images (§5.5).
-    needsInput: detail.examples.some((run) => run.references.length > 0),
+    inputSlots: detail.inputSlots,
+    invariants: detail.invariants,
+    invariantsLocale: detail.invariantsLocale,
+    inspectionChecklist: detail.inspectionChecklist,
+    inspectionChecklistLocale: detail.inspectionChecklistLocale,
+    // A template that edits the reader's image either declares referenceImage !== 'none' or has reference runs (§5.5).
+    needsInput: detail.referenceImage !== 'none' || detail.examples.some((run) => run.references.length > 0),
     examples: detail.examples.flatMap((run) =>
       run.outputs[0]
         ? [

@@ -138,5 +138,27 @@
     "observed": "Observed {date}",
     "evidence": "Evidence",
     "scope": "These figures belong to the original post or video. They are dated snapshots, not live counters or ratings of our image."
+  },
+  "stage": {
+    "before": "Before",
+    "after": "After",
+    "compare": "Compare before and after",
+    "compareValue": "{percent}% before",
+    "view": "Comparison view",
+    "viewSlider": "Slider",
+    "viewPair": "Side by side"
+  },
+  "contract": {
+    "heading": "Input requirements",
+    "slots": "Images to upload",
+    "invariants": "What stays unchanged",
+    "checklist": "What to check in the output",
+    "heroNotice": "Requires {count, plural, one {# input photo} other {# input photos}} — attach in your image generator before pasting."
+  },
+  "postProcessing": {
+    "label": "Post-processing note",
+    "frame-compose": "Multi-frame GIF assembled from separately generated frames.",
+    "crop-resize": "Output cropped or resized after generation to match the target aspect ratio.",
+    "pad-extend": "Output padded or extended after generation to fit the target canvas."
   }
 }

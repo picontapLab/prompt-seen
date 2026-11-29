@@ -8,7 +8,8 @@ promptSource:
   language: en
 categoryId: product
 styleIds: []
-useCaseIds: []
+useCaseIds:
+  - product-listing
 coverAssetId: a_738
 relatedTemplateIds: []
 model:
@@ -18,7 +19,8 @@ model:
 inputRequirements:
   referenceImage: required
   instructions:
-    en: Upload one view showing both the rim and the handle opening. Glass needs a visible background edge. Metal needs reflections that describe its shape.
+    en: Upload one view showing both the rim and the handle opening. Glass needs a visible background
+      edge. Metal needs reflections that describe its shape.
     zh-Hans: 上传一张同时看清杯口和把手孔洞的照片。让背景边线透过玻璃，用环境反射交代金属曲面。
     zh-Hant: 上傳一張同時看清杯口和把手孔洞的照片。讓背景邊線透過玻璃，用環境反射交代金屬曲面。
     es: Orden de carga · Producto completo.
@@ -79,7 +81,8 @@ inspirationSources:
       es: Publicación o descripción y capítulos públicos del vídeo indicados en el registro de fuentes.
       pt-BR: Publicação ou descrição e capítulos públicos do vídeo no registro de fontes.
       de: Öffentlicher Beitrag oder Videobeschreibung mit verfügbaren Kapiteln laut Quellenverzeichnis.
-      fr: Publication ou description et chapitres publics de la vidéo mentionnés dans le registre des sources.
+      fr: Publication ou description et chapitres publics de la vidéo mentionnés dans le registre des
+        sources.
       ru: Открытая публикация либо описание и главы видео, указанные в перечне источников.
       ja: 資料一覧にある公開投稿、動画の説明欄やチャプターを参照しました。
       ko: 출처 목록의 공개 게시물이나 영상 설명 및 공개 구간을 확인했습니다.

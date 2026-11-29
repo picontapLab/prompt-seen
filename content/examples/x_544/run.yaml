@@ -25,17 +25,58 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 3:4
 notes:
-  en: "The title and fictional-neighborhood label are exact. The brick bookshop, arched bridge and orange market appear in order."
-  zh-Hans: "微缩街道上依次排着红砖书店、蓝色拱桥和橙顶市集。标题和标明街区虚构的副文都与样值一致。"
-  es: "En la calle en miniatura se suceden una librería de ladrillo, un puente de arco azul y puestos de mercado con toldos naranjas. El título y la indicación de que el barrio es ficticio coinciden con el texto de muestra."
-  pt-BR: "Na rua em miniatura, a livraria de tijolos vem antes da ponte azul em arco e da feira com toldos laranja. O título e a indicação de que o bairro é fictício conferem com o texto fornecido."
-  ja: "ミニチュアの通りに、れんがの書店、青いアーチ橋、オレンジ色のテントの市場が順に並ぶ。見出しと架空の街であることを示す一文は指定どおり。"
-  ko: "미니어처 거리에는 벽돌 서점, 파란 아치형 다리, 주황색 천막을 친 시장이 차례로 있다. 제목과 가상의 동네라는 안내가 입력한 문구와 일치한다."
-  de: "An der Miniaturstraße stehen nacheinander eine Buchhandlung aus Backstein, eine blaue Bogenbrücke und Marktstände mit orangefarbenen Dächern. Die Überschrift und der Hinweis auf das fiktive Viertel entsprechen der Vorlage."
-  fr: "La rue miniature relie une librairie en brique, un pont bleu en arc et des étals aux auvents orange, dans cet ordre. Le titre et la mention du quartier fictif correspondent au texte fourni."
-  ru: "На миниатюрной улице друг за другом стоят кирпичный книжный магазин, синий арочный мост и рыночные прилавки под оранжевыми навесами. Заголовок и пометка о вымышленном квартале совпадают с образцом."
-  it: "La strada in miniatura collega, nell’ordine, una libreria in mattoni, un ponte ad arco blu e un mercato con tende arancioni. Il titolo e la dicitura sul quartiere immaginario corrispondono al testo fornito."
-  ar: "على امتداد الشارع المصغر تظهر مكتبة من الطوب ثم جسر أزرق مقوس ثم سوق بمظلات برتقالية. يطابق العنوان والعبارة التي توضح أن الحي خيالي النص المطلوب."
-  zh-Hant: "微縮街道上依序排著紅磚書店、藍色拱橋和橘色棚頂的市集。標題和標明街區為虛構的副標都與範例相符。"
+  en: The title and fictional-neighborhood label are exact. The brick bookshop, arched bridge and orange market appear in order.
+  zh-Hans: 微缩街道上依次排着红砖书店、蓝色拱桥和橙顶市集。标题和标明街区虚构的副文都与样值一致。
+  es: En la calle en miniatura se suceden una librería de ladrillo, un puente de arco azul y puestos de mercado con toldos naranjas. El título y la indicación de que el barrio es ficticio coinciden con el texto de muestra.
+  pt-BR: Na rua em miniatura, a livraria de tijolos vem antes da ponte azul em arco e da feira com toldos laranja. O título e a indicação de que o bairro é fictício conferem com o texto fornecido.
+  ja: ミニチュアの通りに、れんがの書店、青いアーチ橋、オレンジ色のテントの市場が順に並ぶ。見出しと架空の街であることを示す一文は指定どおり。
+  ko: 미니어처 거리에는 벽돌 서점, 파란 아치형 다리, 주황색 천막을 친 시장이 차례로 있다. 제목과 가상의 동네라는 안내가 입력한 문구와 일치한다.
+  de: An der Miniaturstraße stehen nacheinander eine Buchhandlung aus Backstein, eine blaue Bogenbrücke und Marktstände mit orangefarbenen Dächern. Die Überschrift und der Hinweis auf das fiktive Viertel entsprechen der Vorlage.
+  fr: La rue miniature relie une librairie en brique, un pont bleu en arc et des étals aux auvents orange, dans cet ordre. Le titre et la mention du quartier fictif correspondent au texte fourni.
+  ru: На миниатюрной улице друг за другом стоят кирпичный книжный магазин, синий арочный мост и рыночные прилавки под оранжевыми навесами. Заголовок и пометка о вымышленном квартале совпадают с образцом.
+  it: La strada in miniatura collega, nell’ordine, una libreria in mattoni, un ponte ad arco blu e un mercato con tende arancioni. Il titolo e la dicitura sul quartiere immaginario corrispondono al testo fornito.
+  ar: على امتداد الشارع المصغر تظهر مكتبة من الطوب ثم جسر أزرق مقوس ثم سوق بمظلات برتقالية. يطابق العنوان والعبارة التي توضح أن الحي خيالي النص المطلوب.
+  zh-Hant: 微縮街道上依序排著紅磚書店、藍色拱橋和橘色棚頂的市集。標題和標明街區為虛構的副標都與範例相符。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1440) was cropped/resized from the raw 1086×1448 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1440）是在模型原始输出（1086×1448）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1440）是在模型原始輸出（1086×1448）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1440）はモデルの元出力（1086×1448）からトリミング／リサイズされています。
+  ko: 게시본(1080×1440)은 모델 원본 출력(1086×1448)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1440) wurde aus der Rohausgabe (1086×1448) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1440) se recortó/redimensionó a partir de la salida original (1086×1448).
+  fr: La version publiée (1080×1440) a été recadrée/redimensionnée à partir de la sortie brute (1086×1448).
+  it: La versione pubblicata (1080×1440) è stata ritagliata/ridimensionata dall’output grezzo (1086×1448).
+  pt-BR: A versão publicada (1080×1440) foi recortada/redimensionada da saída bruta (1086×1448).
+  ru: Опубликованная версия (1080×1440) обрезана/масштабирована из исходного вывода модели (1086×1448).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1440) من المخرج الخام للنموذج (1086×1448).
+observation:
+  en: The title and fictional-neighborhood label are exact. The brick bookshop, arched bridge and orange market appear in order.
+  zh-Hans: 微缩街道上依次排着红砖书店、蓝色拱桥和橙顶市集。标题和标明街区虚构的副文都与样值一致。
+  es: En la calle en miniatura se suceden una librería de ladrillo, un puente de arco azul y puestos de mercado con toldos naranjas. El título y la indicación de que el barrio es ficticio coinciden con el texto de muestra.
+  pt-BR: Na rua em miniatura, a livraria de tijolos vem antes da ponte azul em arco e da feira com toldos laranja. O título e a indicação de que o bairro é fictício conferem com o texto fornecido.
+  ja: ミニチュアの通りに、れんがの書店、青いアーチ橋、オレンジ色のテントの市場が順に並ぶ。見出しと架空の街であることを示す一文は指定どおり。
+  ko: 미니어처 거리에는 벽돌 서점, 파란 아치형 다리, 주황색 천막을 친 시장이 차례로 있다. 제목과 가상의 동네라는 안내가 입력한 문구와 일치한다.
+  de: An der Miniaturstraße stehen nacheinander eine Buchhandlung aus Backstein, eine blaue Bogenbrücke und Marktstände mit orangefarbenen Dächern. Die Überschrift und der Hinweis auf das fiktive Viertel entsprechen der Vorlage.
+  fr: La rue miniature relie une librairie en brique, un pont bleu en arc et des étals aux auvents orange, dans cet ordre. Le titre et la mention du quartier fictif correspondent au texte fourni.
+  ru: На миниатюрной улице друг за другом стоят кирпичный книжный магазин, синий арочный мост и рыночные прилавки под оранжевыми навесами. Заголовок и пометка о вымышленном квартале совпадают с образцом.
+  zh-Hant: 微縮街道上依序排著紅磚書店、藍色拱橋和橘色棚頂的市集。標題和標明街區為虛構的副標都與範例相符。
+  it: La strada in miniatura collega, nell’ordine, una libreria in mattoni, un ponte ad arco blu e un mercato con tende arancioni. Il titolo e la dicitura sul quartiere immaginario corrispondono al testo fornito.
+  ar: على امتداد الشارع المصغر تظهر مكتبة من الطوب ثم جسر أزرق مقوس ثم سوق بمظلات برتقالية. يطابق العنوان والعبارة التي توضح أن الحي خيالي النص المطلوب.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

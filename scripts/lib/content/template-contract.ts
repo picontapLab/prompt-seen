@@ -26,7 +26,11 @@ export function templateContractHash(body: string, fields: unknown[], inputs: un
     }),
     inputs: parsedInputs === null ? null : {
       referenceImage: parsedInputs.referenceImage,
-      slots: parsedInputs.slots.map(({ labels, ...slot }) => { void labels; return slot; }),
+      slots: parsedInputs.slots.map(({ labels, subjectConstraints, ...slot }) => {
+        void labels;
+        void subjectConstraints;
+        return slot;
+      }),
     },
   }));
 }

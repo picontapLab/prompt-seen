@@ -1,0 +1,57 @@
+referenceImage: required
+instructions:
+  en: Use the same references for all three pages. Select a sample, replace the subject and copy, then run each page separately.
+  zh-Hans: 三页使用同一组参考图。选择样例，替换主体和文案后逐页生成。
+  es: Usa las mismas referencias en las tres páginas. Elige un ejemplo, cambia el motivo y el texto y genera cada página por separado.
+  pt-BR: Use as mesmas referências nas três páginas. Escolha um exemplo, troque o tema e o texto e gere cada página separadamente.
+  ja: 三枚とも同じ参考画像を使います。サンプルを選び、題材と文言を入れ替えて、一枚ずつ生成してください。
+  ko: 세 장 모두 같은 참고 이미지를 사용합니다. 예시를 고르고 소재와 문구를 바꾼 뒤 한 장씩 생성하세요.
+  de: Verwende für alle drei Seiten dieselben Vorlagen. Wähle ein Beispiel, ersetze Motiv und Text und erzeuge jede Seite einzeln.
+  fr: Gardez les mêmes références pour les trois pages. Choisissez un exemple, remplacez le sujet et le texte, puis générez chaque page séparément.
+  ru: Используйте одни и те же исходные изображения для трёх карточек. Выберите пример, замените тему и текст и создайте каждую карточку отдельно.
+  it: Usa gli stessi riferimenti per tutte e tre le pagine. Scegli un esempio, cambia soggetto e testo e genera una pagina alla volta.
+  ar: استخدم الصور المرجعية نفسها للصفحات الثلاث. اختر مثالا واستبدل الموضوع والنص ثم أنشئ كل صفحة على حدة.
+  zh-Hant: 三頁都使用同一組參考圖片。選擇範例，換成自己的主體和文案，再逐頁生成。
+slots:
+  - id: visual
+    labels:
+      en: Primary subject or reference photo
+      zh-Hans: 主参考图（主体/产品/场景照片）
+      zh-Hant: 主參考圖（主體／產品／場景照片）
+      ja: メインの被写体・参考画像
+      ko: 기본 피사체 또는 참조 사진
+      de: Hauptmotiv oder Referenzfoto
+      es: Foto principal del sujeto o referencia
+      fr: Photo principale du sujet ou référence
+      it: Foto principale del soggetto o riferimento
+      pt-BR: Foto principal do sujeito ou referência
+      ru: Основное фото объекта или референс
+      ar: الصورة المرجعية الأساسية للموضوع
+    min: 1
+    max: 1
+invariants:
+  en: Keep the uploaded subject identity, series palette, typography hierarchy, and generous safe margins consistent across all pages.
+  zh-Hans: 跨页保持上传主体的外观身份、统一配色与字体系、以及四周安全留白一致。
+  zh-Hant: 跨頁保持上傳主體的外觀身份、統一配色與字體系統，以及四周安全留白一致。
+  ja: 全ページで被写体の同一性、配色、書体階層、十分な余白を一定に保ちます。
+  ko: 모든 페이지에서 업로드한 피사체 정체성, 색상 팔레트, 타이포그래피 위계, 안전 여백을 일관되게 유지합니다.
+  de: Motividentität, Farbpalette, Typografie-Hierarchie und Sicherheitsränder über alle Seiten konstant halten.
+  es: Mantén consistentes la identidad del sujeto, la paleta de la serie, la tipografía y los márgenes de seguridad en todas las páginas.
+  fr: Conservez l’identité du sujet, la palette de la série, la hiérarchie typographique et les marges de sécurité sur chaque page.
+  it: Mantieni coerenti identità del soggetto, palette della serie, gerarchia tipografica e margini di sicurezza in tutte le pagine.
+  pt-BR: Mantenha identidade do sujeito, paleta da série, hierarquia tipográfica e margens de segurança consistentes em todas as páginas.
+  ru: Сохраняйте идентичность объекта, единую палитру, типографику и безопасные поля на всех карточках серии.
+  ar: حافظ على هوية الموضوع ولوحة الألوان وتسلسل الخطوط والهوامش الآمنة بشكل متسق عبر كل الصفحات.
+inspectionChecklist:
+  en: Verify every headline and detail character verbatim (no added periods or typos), confirm at least 12% margin around text, and inspect subject silhouette.
+  zh-Hans: 逐字核对标题与副文（无多字漏字或模型擅自补句号），确认文字距四边有充足安全留白，检查主体形态未漂移。
+  zh-Hant: 逐字核對標題與副文（無多字漏字或模型擅自補句號），確認文字距四邊有充足安全留白，檢查主體形態未漂移。
+  ja: 見出しと補足文を一字一句確認（余分な句読点なし）、文字周囲の十分な余白、被写体の形状維持をチェックしてください。
+  ko: 제목과 보조 문구의 철자·문장부호를 한 글자씩 확인하고, 텍스트 주변 여백(12% 이상)과 피사체 형태 유지를 점검하세요.
+  de: Überschrift und Unterzeile wortgenau prüfen (keine zusätzlichen Satzzeichen), ausreichend Randabstand und Motivtreue kontrollieren.
+  es: Verifica titular y subtítulo carácter por carácter (sin signos añadidos), revisa márgenes seguros y fidelidad del sujeto.
+  fr: Vérifiez le titre et le sous-titre caractère par caractère (sans ponctuation ajoutée), les marges de sécurité et la fidélité du sujet.
+  it: Verifica titolo e sottotitolo carattere per carattere (senza punteggiatura aggiunta), margini di sicurezza e fedeltà del soggetto.
+  pt-BR: Verifique título e linha de apoio caractere por caractere (sem pontuação extra), margens seguras e fidelidade do sujeito.
+  ru: Проверьте заголовок и подзаголовок посимвольно (без лишних точек), безопасные поля и точность объекта.
+  ar: تحقق من العنوان والسطر الفرعي حرفاً بحرف دون علامات ترقيم زائدة، وتأكد من الهوامش الآمنة وثبات شكل الموضوع.

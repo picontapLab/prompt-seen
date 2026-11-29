@@ -10,6 +10,7 @@ categoryId: portrait
 styleIds: []
 useCaseIds:
   - social-post
+  - photo-restoration
 coverAssetId: a_667
 relatedTemplateIds: []
 model:
@@ -48,6 +49,10 @@ inputRequirements:
         zh-Hant: 要修改的照片
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 窗框或袖口连续，黑白与颗粒一致。自动上色、年轻化或填入无法辨识的文字即退回。带自然上色的需求可转到 p_138。
+    en: "Check at 100% zoom: Tiny printed text and heavily torn areas remain approximations rather than
+      archival recoveries."
 showcaseExampleId: x_489
 promptProvenance: independent-adaptation
 inspirationSources:

@@ -102,16 +102,11 @@ export function PromptDetailBody({ detail, locale, siteName, heading, coverPrevi
                 {detail.description}
               </p>
               <TestInfo detail={detail} run={displayRun} locale={locale.htmlLang} />
-              {detail.inputInstructions && (
-                <p {...languageAttributes(detail.inputInstructionsLocale)} className={styles.summary}>
-                  {detail.inputInstructions}
-                </p>
-              )}
             </header>
           </div>
           <RecordedShowcase
             runs={detail.examples.map(
-              ({ id, outputs, references, referenceLabels, referenceLabelLocales, prompt, promptLanguage, model }) => ({
+              ({
                 id,
                 outputs,
                 references,
@@ -120,6 +115,17 @@ export function PromptDetailBody({ detail, locale, siteName, heading, coverPrevi
                 prompt,
                 promptLanguage,
                 model,
+                template,
+              }) => ({
+                id,
+                outputs,
+                references,
+                referenceLabels,
+                referenceLabelLocales,
+                prompt,
+                promptLanguage,
+                model,
+                template,
               }),
             )}
             defaultId={exampleId}
@@ -132,6 +138,68 @@ export function PromptDetailBody({ detail, locale, siteName, heading, coverPrevi
           />
 
           <div className={styles.info}>
+            {(detail.inputInstructions ||
+              (detail.inputSlots && detail.inputSlots.length > 0) ||
+              detail.invariants ||
+              detail.inspectionChecklist) && (
+              <section className={styles.contractBox} aria-label={t('contract.heading')} data-input-contract="">
+                <h2 className={styles.sectionHeading}>{t('contract.heading')}</h2>
+                {detail.inputInstructions && (
+                  <p {...languageAttributes(detail.inputInstructionsLocale)} className={styles.contractNote}>
+                    {detail.inputInstructions}
+                  </p>
+                )}
+                {detail.inputSlots && detail.inputSlots.length > 0 && (
+                  <div className={styles.contractGroup}>
+                    <h3 className={styles.contractTitle}>{t('contract.slots')}</h3>
+                    <ol className={styles.contractList}>
+                      {detail.inputSlots.map((slot) => (
+                        <li key={slot.id} {...languageAttributes(slot.labelLocale)}>
+                          {slot.label}
+                          {slot.subjectConstraints ? (
+                            <>
+                              {' — '}
+                              <span {...languageAttributes(slot.subjectConstraintsLocale)}>
+                                {slot.subjectConstraints}
+                              </span>
+                            </>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+                {detail.invariants && (
+                  <div className={styles.contractGroup}>
+                    <h3 className={styles.contractTitle}>{t('contract.invariants')}</h3>
+                    <p {...languageAttributes(detail.invariantsLocale)} className={styles.contractNote}>
+                      {detail.invariants}
+                    </p>
+                  </div>
+                )}
+                {detail.inspectionChecklist && (
+                  <div className={styles.contractGroup}>
+                    <h3 className={styles.contractTitle}>{t('contract.checklist')}</h3>
+                    <p {...languageAttributes(detail.inspectionChecklistLocale)} className={styles.contractNote}>
+                      {detail.inspectionChecklist}
+                    </p>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {displayRun?.postProcessing && displayRun.postProcessing !== 'none' && (
+              <aside className={styles.postProcessBox} data-post-processing={displayRun.postProcessing}>
+                <h2 className={styles.sectionHeading}>{t('postProcessing.label')}</h2>
+                <p className={styles.contractNote}>{t(`postProcessing.${displayRun.postProcessing}`)}</p>
+                {displayRun.postProcessingNote && (
+                  <p {...languageAttributes(displayRun.postProcessingNoteLocale)} className={styles.contractNote}>
+                    {displayRun.postProcessingNote}
+                  </p>
+                )}
+              </aside>
+            )}
+
             <PromptSheet
               copyText={detail.prompt.text}
               language={detail.prompt.language}

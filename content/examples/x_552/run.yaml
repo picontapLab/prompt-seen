@@ -25,17 +25,58 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 4:5
 notes:
-  en: "The blue tip protrudes from the closed book. The fox still has the white left ear and blue scarf, and 待ってる retains the small っ."
-  zh-Hans: "蓝书签从合上的书中露出一角，旁边的纸狐狸仍系着蓝围巾，左耳尖是白色。「待ってる」保留了小写的「っ」。"
-  es: "La punta del marcapáginas azul sobresale del libro cerrado junto al zorro, que conserva el pañuelo azul y la punta blanca de la oreja izquierda. 待ってる mantiene la っ pequeña."
-  pt-BR: "A ponta do marcador azul sai do livro fechado. Ao lado, a raposa continua com o lenço azul e a ponta da orelha esquerda branca. 待ってる conserva o pequeno っ."
-  ja: "閉じた本から青いしおりの先が出ている。隣の紙のキツネは青いスカーフを着け、左耳の先は白い。「待ってる」の小さい「っ」も指定どおり。"
-  ko: "덮인 책 밖으로 파란 책갈피 끝이 나와 있다. 옆에 앉은 종이 여우는 파란 스카프를 두르고 왼쪽 귀 끝이 희다. 「待ってる」의 작은 「っ」도 그대로다."
-  de: "Das blaue Lesezeichen ragt aus dem geschlossenen Buch. Daneben sitzt der Papierfuchs mit blauem Schal und weißer Spitze am linken Ohr. In 待ってる ist das kleine っ erhalten."
-  fr: "Le marque-page bleu dépasse du livre fermé à côté du renard, qui garde son foulard bleu et la pointe blanche de l’oreille gauche. Le petit っ de 待ってる est présent."
-  ru: "Синяя закладка выглядывает из закрытой книги. Рядом сидит бумажный лис в синем шарфе, с белым кончиком левого уха. В надписи 待ってる сохранён маленький знак っ."
-  it: "Il segnalibro blu sporge dal libro chiuso. Accanto siede la volpe con la sciarpa blu e la punta dell’orecchio sinistro bianca. In 待ってる compare ancora il piccolo っ."
-  ar: "يبرز طرف علامة القراءة الزرقاء من الكتاب المغلق. وبجواره الثعلب الورقي بوشاحه الأزرق وطرف أذنه اليسرى الأبيض. احتفظت كلمة 待ってる بالعلامة الصغيرة っ."
-  zh-Hant: "藍色書籤從闔上的書中露出一角，旁邊的紙狐狸仍繫著藍圍巾，左耳尖是白色。「待ってる」保留了小寫的「っ」。"
+  en: The blue tip protrudes from the closed book. The fox still has the white left ear and blue scarf, and 待ってる retains the small っ.
+  zh-Hans: 蓝书签从合上的书中露出一角，旁边的纸狐狸仍系着蓝围巾，左耳尖是白色。「待ってる」保留了小写的「っ」。
+  es: La punta del marcapáginas azul sobresale del libro cerrado junto al zorro, que conserva el pañuelo azul y la punta blanca de la oreja izquierda. 待ってる mantiene la っ pequeña.
+  pt-BR: A ponta do marcador azul sai do livro fechado. Ao lado, a raposa continua com o lenço azul e a ponta da orelha esquerda branca. 待ってる conserva o pequeno っ.
+  ja: 閉じた本から青いしおりの先が出ている。隣の紙のキツネは青いスカーフを着け、左耳の先は白い。「待ってる」の小さい「っ」も指定どおり。
+  ko: 덮인 책 밖으로 파란 책갈피 끝이 나와 있다. 옆에 앉은 종이 여우는 파란 스카프를 두르고 왼쪽 귀 끝이 희다. 「待ってる」의 작은 「っ」도 그대로다.
+  de: Das blaue Lesezeichen ragt aus dem geschlossenen Buch. Daneben sitzt der Papierfuchs mit blauem Schal und weißer Spitze am linken Ohr. In 待ってる ist das kleine っ erhalten.
+  fr: Le marque-page bleu dépasse du livre fermé à côté du renard, qui garde son foulard bleu et la pointe blanche de l’oreille gauche. Le petit っ de 待ってる est présent.
+  ru: Синяя закладка выглядывает из закрытой книги. Рядом сидит бумажный лис в синем шарфе, с белым кончиком левого уха. В надписи 待ってる сохранён маленький знак っ.
+  it: Il segnalibro blu sporge dal libro chiuso. Accanto siede la volpe con la sciarpa blu e la punta dell’orecchio sinistro bianca. In 待ってる compare ancora il piccolo っ.
+  ar: يبرز طرف علامة القراءة الزرقاء من الكتاب المغلق. وبجواره الثعلب الورقي بوشاحه الأزرق وطرف أذنه اليسرى الأبيض. احتفظت كلمة 待ってる بالعلامة الصغيرة っ.
+  zh-Hant: 藍色書籤從闔上的書中露出一角，旁邊的紙狐狸仍繫著藍圍巾，左耳尖是白色。「待ってる」保留了小寫的「っ」。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1350) was cropped/resized from the raw 1122×1402 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1350）是在模型原始输出（1122×1402）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1350）是在模型原始輸出（1122×1402）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1350）はモデルの元出力（1122×1402）からトリミング／リサイズされています。
+  ko: 게시본(1080×1350)은 모델 원본 출력(1122×1402)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1350) wurde aus der Rohausgabe (1122×1402) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1350) se recortó/redimensionó a partir de la salida original (1122×1402).
+  fr: La version publiée (1080×1350) a été recadrée/redimensionnée à partir de la sortie brute (1122×1402).
+  it: La versione pubblicata (1080×1350) è stata ritagliata/ridimensionata dall’output grezzo (1122×1402).
+  pt-BR: A versão publicada (1080×1350) foi recortada/redimensionada da saída bruta (1122×1402).
+  ru: Опубликованная версия (1080×1350) обрезана/масштабирована из исходного вывода модели (1122×1402).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1350) من المخرج الخام للنموذج (1122×1402).
+observation:
+  en: The blue tip protrudes from the closed book. The fox still has the white left ear and blue scarf, and 待ってる retains the small っ.
+  zh-Hans: 蓝书签从合上的书中露出一角，旁边的纸狐狸仍系着蓝围巾，左耳尖是白色。「待ってる」保留了小写的「っ」。
+  es: La punta del marcapáginas azul sobresale del libro cerrado junto al zorro, que conserva el pañuelo azul y la punta blanca de la oreja izquierda. 待ってる mantiene la っ pequeña.
+  pt-BR: A ponta do marcador azul sai do livro fechado. Ao lado, a raposa continua com o lenço azul e a ponta da orelha esquerda branca. 待ってる conserva o pequeno っ.
+  ja: 閉じた本から青いしおりの先が出ている。隣の紙のキツネは青いスカーフを着け、左耳の先は白い。「待ってる」の小さい「っ」も指定どおり。
+  ko: 덮인 책 밖으로 파란 책갈피 끝이 나와 있다. 옆에 앉은 종이 여우는 파란 스카프를 두르고 왼쪽 귀 끝이 희다. 「待ってる」의 작은 「っ」도 그대로다.
+  de: Das blaue Lesezeichen ragt aus dem geschlossenen Buch. Daneben sitzt der Papierfuchs mit blauem Schal und weißer Spitze am linken Ohr. In 待ってる ist das kleine っ erhalten.
+  fr: Le marque-page bleu dépasse du livre fermé à côté du renard, qui garde son foulard bleu et la pointe blanche de l’oreille gauche. Le petit っ de 待ってる est présent.
+  ru: Синяя закладка выглядывает из закрытой книги. Рядом сидит бумажный лис в синем шарфе, с белым кончиком левого уха. В надписи 待ってる сохранён маленький знак っ.
+  zh-Hant: 藍色書籤從闔上的書中露出一角，旁邊的紙狐狸仍繫著藍圍巾，左耳尖是白色。「待ってる」保留了小寫的「っ」。
+  it: Il segnalibro blu sporge dal libro chiuso. Accanto siede la volpe con la sciarpa blu e la punta dell’orecchio sinistro bianca. In 待ってる compare ancora il piccolo っ.
+  ar: يبرز طرف علامة القراءة الزرقاء من الكتاب المغلق. وبجواره الثعلب الورقي بوشاحه الأزرق وطرف أذنه اليسرى الأبيض. احتفظت كلمة 待ってる بالعلامة الصغيرة っ.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

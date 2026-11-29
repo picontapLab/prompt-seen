@@ -44,12 +44,22 @@ export async function ExploreBody({ locale }: { locale: LocaleEntry }) {
           <PopupHost key={locale.code} locale={popupLocale(locale)} siteName={config.siteName}>
             <div className={styles.layout}>
               <aside className={styles.aside}>
-                <ExploreFilters styleTerms={index.styles} useCases={index.useCases} initialCounts={initialCounts} />
+                <ExploreFilters
+                  categories={index.categories}
+                  styleTerms={index.styles}
+                  useCases={index.useCases}
+                  initialCounts={initialCounts}
+                />
               </aside>
               <div className={styles.results}>
                 {/* Below 1024 px the list's own bar: style tabs, the panel and the active chips. */}
                 <div className={styles.bar}>
-                  <FilterBar styles={index.styles} useCases={index.useCases} initialCounts={initialCounts} />
+                  <FilterBar
+                    categories={index.categories}
+                    styles={index.styles}
+                    useCases={index.useCases}
+                    initialCounts={initialCounts}
+                  />
                 </div>
                 <Feed initial={data} />
               </div>

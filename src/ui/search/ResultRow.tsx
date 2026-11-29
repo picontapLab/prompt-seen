@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { languageAttributes } from '@/ui/prompt-detail/language';
 import type { CSSProperties } from 'react';
 import type { SearchHit } from '@/modules/search/types';
@@ -13,6 +14,7 @@ import styles from './Search.module.css';
  * number and terms. `description` adds the summary, on the search page.
  */
 export function ResultRow({ hit, locale, description }: { hit: SearchHit; locale: string; description?: boolean }) {
+  const p = useTranslations('primitives.media');
   const thumb = hit.thumb;
   return (
     <span className={styles.row}>
@@ -39,7 +41,12 @@ export function ResultRow({ hit, locale, description }: { hit: SearchHit; locale
       <span className={styles.text}>
         <span {...languageAttributes(hit.contentLocale)} className={styles.title}>
           <Highlight text={hit.title} locale={locale} terms={hit.matched} />{' '}
-          <GifBadge image={thumb} hasGifOutput={hit.hasGifOutput} />
+          <GifBadge image={thumb} hasGifOutput={hit.hasGifOutput} postProcessing={hit.postProcessing} />
+          {hit.referenceMode === 'required' && (
+            <span className={styles.refBadge} data-ref-badge="">
+              {p('refBadge', { count: Math.max(hit.referenceCount ?? 0, 1) })}
+            </span>
+          )}
         </span>
         {description && hit.description && (
           <span {...languageAttributes(hit.contentLocale)} className={styles.description}>

@@ -56,6 +56,7 @@ export async function PromptList({ locale, page }: { locale: LocaleEntry; page: 
               </HideWhenFiltered>
             )}
             <FilterBar
+              categories={index.categories}
               styles={index.styles}
               useCases={index.useCases}
               initialCounts={facetCounts(index, EMPTY_QUERY)}

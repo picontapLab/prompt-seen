@@ -86,12 +86,17 @@ export function serializeValue(field: FieldSpec, value: string | string[] | unde
     if (option?.renderText !== undefined) return option.renderText;
   }
   if (field.type === 'string-list') {
-    return (Array.isArray(value) ? value : [value])
+    const inner = (Array.isArray(value) ? value : [value])
       .map((item) => toLf(item).trim())
       .filter(Boolean)
       .join(field.separator);
+    return inner ? `${field.renderPrefix ?? ''}${inner}${field.renderSuffix ?? ''}` : '';
   }
-  return toLf(Array.isArray(value) ? value.join(' ') : value).trim();
+  const inner = toLf(Array.isArray(value) ? value.join(' ') : value).trim();
+  if (field.type === 'string') {
+    return inner ? `${field.renderPrefix ?? ''}${inner}${field.renderSuffix ?? ''}` : '';
+  }
+  return inner;
 }
 
 /**

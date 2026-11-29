@@ -17,6 +17,7 @@ type Term = { id: string; label: string };
 export default function FilterPanel({
   panel,
   onClose,
+  categories,
   styleTerms,
   useCases,
   query,
@@ -26,6 +27,7 @@ export default function FilterPanel({
 }: {
   panel: 'panel' | 'all' | null;
   onClose: () => void;
+  categories?: readonly Term[];
   styleTerms: readonly Term[];
   useCases: readonly Term[];
   query: FeedQuery;
@@ -57,6 +59,7 @@ export default function FilterPanel({
     >
       <FilterGroups
         withStyles={panel === 'all'}
+        categories={categories}
         styleTerms={styleTerms}
         useCases={useCases}
         query={query}

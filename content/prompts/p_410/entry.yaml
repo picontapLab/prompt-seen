@@ -10,6 +10,7 @@ categoryId: portrait
 styleIds: []
 useCaseIds:
   - social-post
+  - portrait-retouch
 coverAssetId: a_657
 relatedTemplateIds: []
 model:
@@ -64,6 +65,10 @@ inputRequirements:
         zh-Hant: 同一人的睜眼相鄰幀
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 顺序显示两帧和结果。分别核对第二帧的眼部与第一帧里所有人的嘴角。错人、换整张脸或第二帧覆盖底图即退回。
+    en: "Check at 100% zoom: Verify that the mouth, glasses, and collar still match the primary group
+      frame after eye swap."
 showcaseExampleId: x_485
 promptProvenance: independent-adaptation
 inspirationSources:

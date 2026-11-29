@@ -90,6 +90,9 @@ function workspace() {
     const entryFile = path.join(root, `content/prompts/p_${suffix}/entry.yaml`);
     const entry = YAML.parseDocument(fs.readFileSync(entryFile, 'utf8'));
     entry.set('coverAssetId', `a_${suffix}`);
+    if (entry.getIn(['inputRequirements', 'referenceImage']) === 'optional') {
+      entry.setIn(['inputRequirements', 'referenceImage'], 'none');
+    }
     fs.writeFileSync(entryFile, entry.toString());
     const snapshot = path.resolve(`migrations/gpt-image-v1/archive/revisions/1/jobs/a_${suffix}/prompt.txt`);
     if (entry.getIn(['promptSource', 'type']) === 'literal' && fs.existsSync(snapshot))

@@ -9,7 +9,15 @@
     "count": "{count, plural, one {# template} other {# templates}}",
     "fields": "{count, plural, one {# field} other {# fields}}",
     "version": "Version {version}",
-    "empty": "There are no templates in this language yet."
+    "empty": "There are no templates in this language yet.",
+    "filters": {
+      "label": "Filter templates",
+      "all": "All",
+      "textOnly": "Text only",
+      "singleEdit": "Single-image edit",
+      "multiSeries": "Multi-image & series",
+      "emptyFiltered": "No templates match this filter."
+    }
   },
   "editor": {
     "fields": "Fields",
@@ -58,6 +66,13 @@
       "empty-item": "Item {item} is empty. Remove it or fill it in.",
       "invalid-option": "Choose one of the options for {label}.",
       "wrong-type": "This value can't be used for {label}. Enter it again."
+    },
+    "series": {
+      "badge": "Series-wide",
+      "keptNotice": "Kept your series-wide settings when switching to sample {n}.",
+      "useAllValues": "Reset all fields to this sample",
+      "copySeries": "Copy full series ({count} pages)",
+      "copiedSeries": "Copied all {count} pages"
     }
   },
   "tokens": {

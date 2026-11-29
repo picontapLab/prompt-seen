@@ -9,7 +9,15 @@
     "count": "{count, plural, one {# modello} many {# modelli} other {# modelli}}",
     "fields": "{count, plural, one {# campo} many {# campi} other {# campi}}",
     "version": "Versione {version}",
-    "empty": "Non ci sono ancora modelli in questa lingua."
+    "empty": "Non ci sono ancora modelli in questa lingua.",
+    "filters": {
+      "label": "Filtra modelli",
+      "all": "Tutti",
+      "textOnly": "Solo testo",
+      "singleEdit": "Modifica immagine singola",
+      "multiSeries": "Più immagini e serie",
+      "emptyFiltered": "Nessun modello corrisponde a questo filtro."
+    }
   },
   "editor": {
     "fields": "Campi",
@@ -58,6 +66,13 @@
       "empty-item": "L’elemento {item} è vuoto. Rimuovilo o compilalo.",
       "invalid-option": "Scegli una delle opzioni per il campo «{label}».",
       "wrong-type": "Questo valore non è valido per il campo «{label}». Inseriscilo di nuovo."
+    },
+    "series": {
+      "badge": "Intera serie",
+      "keptNotice": "Le impostazioni di serie sono state mantenute passando all’esempio {n}.",
+      "useAllValues": "Ripristina tutti i campi da questo esempio",
+      "copySeries": "Copia l’intera serie ({count} pagine)",
+      "copiedSeries": "Copiate tutte le {count} pagine"
     }
   },
   "tokens": {

@@ -114,7 +114,7 @@ it.each([0, 1, 2])(
       candidateId: definition.candidateId,
       slug: 'ceramic-sculpture',
       categoryId: 'product',
-      useCaseIds: [],
+      useCaseIds: count ? ['photo-cleanup'] : [],
       body: definition.prompt,
       fields: [],
       values: {},

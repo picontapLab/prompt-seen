@@ -9,7 +9,15 @@
     "count": "{count, plural, one {# modèle} other {# modèles}}",
     "fields": "{count, plural, one {# champ} other {# champs}}",
     "version": "Version {version}",
-    "empty": "Il n’y a pas encore de modèles dans cette langue."
+    "empty": "Il n’y a pas encore de modèles dans cette langue.",
+    "filters": {
+      "label": "Filtrer les modèles",
+      "all": "Tous",
+      "textOnly": "Texte seul",
+      "singleEdit": "Édition d’une image",
+      "multiSeries": "Multi-images et séries",
+      "emptyFiltered": "Aucun modèle ne correspond à ce filtre."
+    }
   },
   "editor": {
     "fields": "Champs",
@@ -58,6 +66,13 @@
       "empty-item": "L’élément {item} est vide. Supprimez-le ou remplissez-le.",
       "invalid-option": "Choisissez une des options pour « {label} ».",
       "wrong-type": "Cette valeur ne peut pas être utilisée pour « {label} ». Saisissez-la à nouveau."
+    },
+    "series": {
+      "badge": "Toute la série",
+      "keptNotice": "Vos réglages de série ont été conservés lors du passage à l’exemple {n}.",
+      "useAllValues": "Réinitialiser tous les champs avec cet exemple",
+      "copySeries": "Copier toute la série ({count} pages)",
+      "copiedSeries": "Les {count} pages ont été copiées"
     }
   },
   "tokens": {

@@ -1,0 +1,51 @@
+fields:
+  - name: styleAndBackdrop
+    type: string
+    required: false
+    maxLength: 120
+    renderPrefix: " "
+    labels:
+      en: Outfit & backdrop notes
+      zh-Hans: 服装与背景风格（可选）
+      zh-Hant: 服裝與背景風格（可選）
+      ja: 服装と背景の指定（任意）
+      ko: 의상 및 배경 스타일(선택)
+      de: Outfit- & Hintergrundhinweise
+      es: Notas de vestuario y fondo
+      fr: Tenue et arrière-plan
+      it: Note su abbigliamento e sfondo
+      pt-BR: Notas de roupa e fundo
+      ru: Одежда и фон
+      ar: ملاحظات الملابس والخلفية
+  - name: greetings
+    required: true
+    group: text
+    labels:
+      en: Greetings
+      zh-Hans: 九条短祝福
+      ja: 挨拶の言葉
+      de: Grüße
+      pt-BR: Saudações
+      es: Saludos
+      ko: 인사말
+      zh-Hant: 九條短祝福
+      fr: Vœux
+      it: Auguri
+      ru: Поздравления
+      ar: التحيات
+    help: {}
+    type: string-list
+    default:
+      - 喜悦
+      - 平安
+      - 热爱
+      - 干杯
+      - 希望
+      - 微笑
+      - 心愿
+      - 温暖
+      - 快乐
+    minItems: 9
+    maxItems: 9
+    itemMaxLength: null
+    separator: "; "

@@ -1,6 +1,6 @@
 'use client';
 
-import { Download, Link2, RotateCcw } from 'lucide-react';
+import { Copy, Download, Link2, RotateCcw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import {
   lazy,
@@ -15,7 +15,13 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import type { ExampleRunView, ImageRef, LocalizedField, TemplateSample } from '@/modules/content/types';
+import type {
+  ExampleRunView,
+  ImageRef,
+  InputSlotView,
+  LocalizedField,
+  TemplateSample,
+} from '@/modules/content/types';
 import { matchingExample } from '@/modules/template/examples';
 import { graphemeLength, renderTemplate, type FieldError, type FieldValues } from '@/modules/template';
 import { absoluteUrl } from '@/modules/url';
@@ -68,6 +74,11 @@ export type EditorModel = {
   /** How to use the prompt, e.g. which photo to upload first (§11.8.4 使用步骤). */
   inputInstructions?: string | null;
   inputInstructionsLocale?: string | null;
+  inputSlots?: InputSlotView[];
+  invariants?: string | null;
+  invariantsLocale?: string | null;
+  inspectionChecklist?: string | null;
+  inspectionChecklistLocale?: string | null;
   /** True when the prompt works on an image of the reader's own: the steps start with it. */
   needsInput?: boolean;
   examples?: (Pick<ExampleRunView, 'id' | 'prompt' | 'promptLanguage' | 'template' | 'notes' | 'notesLocale'> & {
@@ -149,6 +160,8 @@ export function TemplateEditor({ model, languageName, showLanguageNote, barFavor
   const key = draftKey(model.templateId, version.id);
   const marker = necessityMarker(fields);
   const groups = useMemo(() => groupFields(fields), [fields]);
+  const seriesFields = useMemo(() => fields.filter((f) => f.scope === 'series').map((f) => f.name), [fields]);
+  const hasSeries = seriesFields.length > 0 && version.samples.length > 1;
 
   const [state, dispatch] = useReducer(editorReducer, defaults, initialEditorState);
   const [active, setActive] = useState<string | null>(null);
@@ -301,14 +314,55 @@ export function TemplateEditor({ model, languageName, showLanguageNote, barFavor
     load(defaults, 0, t('resetDone'));
     removeDraft(browserStorage(), key);
   };
-  const loadSample = (index: number) => {
+  const loadSample = (index: number, preserveSeries = false) => {
     setPicked(null);
-    load(
-      sampleValues(fields, version.samples, index),
-      index,
-      t('sampleDone', { n: index + 1, total: version.samples.length }),
-    );
+    const nextValues = sampleValues(fields, version.samples, index);
+    if (preserveSeries && seriesFields.length > 0) {
+      const previous: EditorState = latest.current;
+      const merged: FieldValues = { ...nextValues };
+      for (const name of seriesFields) {
+        if (previous.values[name] !== undefined) merged[name] = previous.values[name];
+      }
+      dispatch({
+        type: 'loadSample',
+        values: nextValues,
+        sample: index,
+        preserveFields: seriesFields,
+        notice: { kind: 'seriesKept', sample: index + 1 },
+      });
+      setAnnouncement(t('series.keptNotice', { n: index + 1 }));
+      return;
+    }
+    load(nextValues, index, t('sampleDone', { n: index + 1, total: version.samples.length }));
   };
+
+  async function copyFullSeries() {
+    if (!hasSeries) return;
+    const currentValues = latest.current.values;
+    const pages: string[] = [];
+    for (let i = 0; i < version.samples.length; i++) {
+      const values = sampleValues(fields, version.samples, i);
+      for (const name of seriesFields) {
+        if (currentValues[name] !== undefined) values[name] = currentValues[name];
+      }
+      const rendered = renderTemplate(spec, values);
+      if (!rendered.ok || !rendered.text) {
+        onBlocked();
+        return;
+      }
+      pages.push(`[${i + 1}/${version.samples.length}]\n${rendered.text}`);
+    }
+    const payload = pages.join('\n\n---\n\n');
+    try {
+      await navigator.clipboard.writeText(payload);
+      const done = t('series.copiedSeries', { count: pages.length });
+      setCopied(true);
+      showToast({ title: done });
+      setAnnouncement(done);
+    } catch {
+      showToast({ title: d('copy.failed') });
+    }
+  }
 
   function download() {
     const text = currentPrompt();
@@ -355,9 +409,11 @@ export function TemplateEditor({ model, languageName, showLanguageNote, barFavor
       ? t('restored')
       : notice?.kind === 'shared'
         ? t('shared')
-        : notice?.kind === 'mismatch'
-          ? t('mismatch', { version: notice.version, current: version.id })
-          : '';
+        : notice?.kind === 'seriesKept'
+          ? t('series.keptNotice', { n: notice.sample })
+          : notice?.kind === 'mismatch'
+            ? t('mismatch', { version: notice.version, current: version.id })
+            : '';
 
   // --- The example stage (§11.8.4 案例舞台). Each sample has the run recorded for it, if any.
   // While the form holds a sample's values, that sample is on show and its image is their
@@ -383,7 +439,12 @@ export function TemplateEditor({ model, languageName, showLanguageNote, barFavor
   const runIndex = run ? examples.findIndex((x) => x.id === run.id) : -1;
   const frameNumber = model.frameNumber ?? model.templateId;
 
+  const seriesEdited =
+    seriesFields.length > 0 &&
+    seriesFields.some((name) => !sameValues({ v: state.values[name] ?? '' }, { v: defaults[name] ?? '' }));
+
   const selectSample = (index: number) => {
+    if (hasSeries && seriesEdited) return loadSample(index, true);
     if (!edited) return loadSample(index);
     setPicked(index);
     setAnnouncement(t('sampleDone', { n: index + 1, total: version.samples.length }));
@@ -433,14 +494,21 @@ export function TemplateEditor({ model, languageName, showLanguageNote, barFavor
                   dispatch({ type: 'touch', field: field.name });
                 }}
               >
-                <FieldControl
-                  field={field}
-                  value={value}
-                  necessity={field.required === (marker === 'required') ? marker : undefined}
-                  errorMessage={message}
-                  invalidItems={errors.flatMap((e) => (e.item !== undefined ? [e.item] : []))}
-                  onChange={(next) => dispatch({ type: 'edit', field: field.name, value: next })}
-                />
+                <div className={styles.fieldWrap}>
+                  {field.scope === 'series' && (
+                    <span className={styles.seriesBadge} data-series-field="">
+                      {t('series.badge')}
+                    </span>
+                  )}
+                  <FieldControl
+                    field={field}
+                    value={value}
+                    necessity={field.required === (marker === 'required') ? marker : undefined}
+                    errorMessage={message}
+                    invalidItems={errors.flatMap((e) => (e.item !== undefined ? [e.item] : []))}
+                    onChange={(next) => dispatch({ type: 'edit', field: field.name, value: next })}
+                  />
+                </div>
               </div>
             );
           })}
@@ -471,15 +539,49 @@ export function TemplateEditor({ model, languageName, showLanguageNote, barFavor
             {noticeText}
           </p>
           <ol className={styles.steps} aria-label={t('steps.label')}>
-            {model.inputInstructions && model.needsInput && (
-              <li className={styles.step} data-step="prepare">
-                <h2 className={styles.stepTitle}>{t('steps.prepare')}</h2>
-                <p {...languageAttributes(model.inputInstructionsLocale)} className={styles.stepText}>
-                  {model.inputInstructions}
-                </p>
-                <p className={styles.hint}>{t('steps.prepareNote')}</p>
-              </li>
-            )}
+            {model.needsInput &&
+              (model.inputInstructions ||
+                (model.inputSlots && model.inputSlots.length > 0) ||
+                model.invariants ||
+                model.inspectionChecklist) && (
+                <li className={styles.step} data-step="prepare">
+                  <h2 className={styles.stepTitle}>{t('steps.prepare')}</h2>
+                  {model.inputInstructions && (
+                    <p {...languageAttributes(model.inputInstructionsLocale)} className={styles.stepText}>
+                      {model.inputInstructions}
+                    </p>
+                  )}
+                  {model.inputSlots && model.inputSlots.length > 0 && (
+                    <div className={styles.contractGroup}>
+                      <h3 className={styles.contractTitle}>{d('contract.slots')}</h3>
+                      <ol className={styles.contractList}>
+                        {model.inputSlots.map((slot) => (
+                          <li key={slot.id} {...languageAttributes(slot.labelLocale)}>
+                            {slot.label}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                  {model.invariants && (
+                    <div className={styles.contractGroup}>
+                      <h3 className={styles.contractTitle}>{d('contract.invariants')}</h3>
+                      <p {...languageAttributes(model.invariantsLocale)} className={styles.stepText}>
+                        {model.invariants}
+                      </p>
+                    </div>
+                  )}
+                  {model.inspectionChecklist && (
+                    <div className={styles.contractGroup}>
+                      <h3 className={styles.contractTitle}>{d('contract.checklist')}</h3>
+                      <p {...languageAttributes(model.inspectionChecklistLocale)} className={styles.stepText}>
+                        {model.inspectionChecklist}
+                      </p>
+                    </div>
+                  )}
+                  <p className={styles.hint}>{t('steps.prepareNote')}</p>
+                </li>
+              )}
             <li className={styles.step} data-step="fill">
               <h2 className={styles.stepTitle}>{t('steps.fill')}</h2>
               {form}
@@ -537,6 +639,15 @@ export function TemplateEditor({ model, languageName, showLanguageNote, barFavor
                 </p>
 
                 <div className={styles.actions}>
+                  {hasSeries && (
+                    <Button
+                      icon={<Copy aria-hidden="true" />}
+                      onPress={() => void copyFullSeries()}
+                      data-action="copy-series"
+                    >
+                      {t('series.copySeries', { count: version.samples.length })}
+                    </Button>
+                  )}
                   <Button icon={<Download aria-hidden="true" />} onPress={download} data-action="download">
                     {t('download')}
                   </Button>

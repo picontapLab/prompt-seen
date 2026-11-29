@@ -11,6 +11,7 @@ import type {
   ExampleRunView,
   ImageRef,
   ImageVariant,
+  InputSlotView,
   LocaleIndex,
   LocalizedField,
   PageDetail,
@@ -385,6 +386,26 @@ export function buildIndex(content: Content, config: ResolvedConfig, url: Url, s
     return runs;
   };
 
+  const inputSlotsView = (
+    inputs: ReturnType<typeof inputRequirementsOf> | null | undefined,
+    code: string,
+    source?: string,
+  ): InputSlotView[] =>
+    (inputs?.slots ?? []).map((slot) => ({
+      id: slot.id,
+      label: localizedText(slot.labels, code, source) ?? slot.id,
+      labelLocale: textLocale(slot.labels, code, source),
+      min: slot.min,
+      max: slot.max,
+      ...(slot.acceptedRatios?.length ? { acceptedRatios: slot.acceptedRatios } : {}),
+      ...(slot.subjectConstraints
+        ? {
+            subjectConstraints: localizedText(slot.subjectConstraints, code, source),
+            subjectConstraintsLocale: textLocale(slot.subjectConstraints, code, source),
+          }
+        : {}),
+    }));
+
   const promptSummary = (r: PromptRecord, code: string): PromptSummary => {
     const v = vis(r.data.id, code)!;
     const selected = resolvePrompt(content, r, code);
@@ -394,6 +415,19 @@ export function buildIndex(content: Content, config: ResolvedConfig, url: Url, s
     const isSource = language === sourcePromptLanguage(content, r);
     const runs = runsOfPrompt(r.data.id);
     const coverRun = runs.find((run) => run.data.outputAssetIds.includes(r.data.coverAssetId!));
+    const showcaseRun =
+      (r.data.showcaseExampleId ? runs.find((run) => run.data.id === r.data.showcaseExampleId) : null) ??
+      coverRun ??
+      runs[0];
+    const req = inputRequirementsOf(content, r);
+    const refCount = Math.max(
+      showcaseRun?.data.referenceAssetIds.length ?? 0,
+      req.slots.reduce((sum, s) => sum + s.min, 0),
+    );
+    const firstRefId = showcaseRun?.data.referenceAssetIds[0];
+    const postProcessing =
+      showcaseRun?.data.postProcessing ??
+      runs.find((run) => run.data.postProcessing && run.data.postProcessing !== 'none')?.data.postProcessing;
     return {
       kind: 'prompt',
       id: r.data.id,
@@ -421,6 +455,10 @@ export function buildIndex(content: Content, config: ResolvedConfig, url: Url, s
       promptLanguage: language,
       promptOpening: openingOf(text),
       annotated: r.data.annotations.length > 0,
+      referenceImage: req.referenceImage,
+      referenceCount: refCount,
+      beforeThumb: firstRefId && content.media.has(firstRefId) ? imageRef(firstRefId, code, false, v.file.locale) : null,
+      ...(postProcessing && postProcessing !== 'none' ? { postProcessing } : {}),
     };
   };
 
@@ -430,6 +468,12 @@ export function buildIndex(content: Content, config: ResolvedConfig, url: Url, s
     const selected = resolveTemplate(r, version, code);
     const runs = runsOfTemplate(r);
     const cover = runs[0]?.data.outputAssetIds[0];
+    const inputs = version.inputs;
+    const refCount = Math.max(
+      runs[0]?.data.referenceAssetIds.length ?? 0,
+      (inputs?.slots ?? []).reduce((sum, s) => sum + s.min, 0),
+    );
+    const postProcessing = runs.find((run) => run.data.postProcessing && run.data.postProcessing !== 'none')?.data.postProcessing;
     return {
       kind: 'template',
       id: r.data.id,
@@ -448,6 +492,11 @@ export function buildIndex(content: Content, config: ResolvedConfig, url: Url, s
       fieldCount: version.fields.length,
       promptLanguage: selected.language,
       bodyExcerpt: openingOf(selected.spec.body, 200),
+      referenceImage: inputs?.referenceImage ?? 'none',
+      referenceCount: refCount,
+      categoryId: r.data.categoryId,
+      useCaseIds: r.data.useCaseIds,
+      ...(postProcessing && postProcessing !== 'none' ? { postProcessing } : {}),
     };
   };
 
@@ -585,6 +634,19 @@ export function buildIndex(content: Content, config: ResolvedConfig, url: Url, s
         })),
         inputInstructions: localizedText(inputRequirementsOf(content, r).instructions, code, v.file.locale),
         inputInstructionsLocale: textLocale(inputRequirementsOf(content, r).instructions, code, v.file.locale),
+        inputSlots: inputSlotsView(inputRequirementsOf(content, r), code, v.file.locale),
+        invariants: inputRequirementsOf(content, r).invariants
+          ? localizedText(inputRequirementsOf(content, r).invariants!, code, v.file.locale)
+          : null,
+        invariantsLocale: inputRequirementsOf(content, r).invariants
+          ? textLocale(inputRequirementsOf(content, r).invariants!, code, v.file.locale)
+          : null,
+        inspectionChecklist: inputRequirementsOf(content, r).inspectionChecklist
+          ? localizedText(inputRequirementsOf(content, r).inspectionChecklist!, code, v.file.locale)
+          : null,
+        inspectionChecklistLocale: inputRequirementsOf(content, r).inspectionChecklist
+          ? textLocale(inputRequirementsOf(content, r).inspectionChecklist!, code, v.file.locale)
+          : null,
         showcaseExampleId: r.data.showcaseExampleId,
         template:
           source.type === 'template' ? { id: source.templateId, version: source.version, values: selected.values! } : null,
@@ -662,6 +724,15 @@ export function buildIndex(content: Content, config: ResolvedConfig, url: Url, s
         ...richBody(v.file, code),
         inputInstructions: localizedText(version.inputs?.instructions ?? {}, code, v.file.locale),
         inputInstructionsLocale: textLocale(version.inputs?.instructions ?? {}, code, v.file.locale),
+        inputSlots: inputSlotsView(version.inputs, code, v.file.locale),
+        invariants: version.inputs?.invariants ? localizedText(version.inputs.invariants, code, v.file.locale) : null,
+        invariantsLocale: version.inputs?.invariants ? textLocale(version.inputs.invariants, code, v.file.locale) : null,
+        inspectionChecklist: version.inputs?.inspectionChecklist
+          ? localizedText(version.inputs.inspectionChecklist, code, v.file.locale)
+          : null,
+        inspectionChecklistLocale: version.inputs?.inspectionChecklist
+          ? textLocale(version.inputs.inspectionChecklist, code, v.file.locale)
+          : null,
         version: {
           id: version.id,
           body: spec.body,
@@ -824,6 +895,17 @@ export function buildIndex(content: Content, config: ResolvedConfig, url: Url, s
       })),
       notes: localizedText(d.notes, code),
       notesLocale: textLocale(d.notes, code),
+      observation: localizedText(d.observation, code),
+      observationLocale: textLocale(d.observation, code),
+      limitation: localizedText(d.limitation, code),
+      limitationLocale: textLocale(d.limitation, code),
+      ...(d.postProcessing && d.postProcessing !== 'none' ? { postProcessing: d.postProcessing } : {}),
+      ...(d.postProcessingNote
+        ? {
+            postProcessingNote: localizedText(d.postProcessingNote, code),
+            postProcessingNoteLocale: textLocale(d.postProcessingNote, code),
+          }
+        : {}),
     };
   }
 

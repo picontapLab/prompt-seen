@@ -10,6 +10,7 @@ categoryId: portrait
 styleIds: []
 useCaseIds:
   - social-post
+  - photo-restoration
 coverAssetId: a_671
 relatedTemplateIds: []
 model:
@@ -64,6 +65,9 @@ inputRequirements:
         zh-Hant: 同一物件的色彩參照
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 对照参照物色相，核对第一张的脸和物件位置。把参照图的人物或机位移入结果即退回。标注为参考校色示范。
+    en: "Check at 100% zoom: Colors outside the shared reference object remain estimates."
 showcaseExampleId: x_491
 promptProvenance: independent-adaptation
 inspirationSources:

@@ -10,6 +10,7 @@ categoryId: architecture
 styleIds: []
 useCaseIds:
   - social-post
+  - photo-restoration
 coverAssetId: a_653
 relatedTemplateIds: []
 model:
@@ -48,6 +49,10 @@ inputRequirements:
         zh-Hant: 要修改的照片
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 选两根真实竖边检查垂直方向，核对横梁、窗格或层板数量。把空间压平或增减格数即退回。
+    en: "Check at 100% zoom: Small spine or signage lettering can become unreliable after strong
+      perspective straightening."
 showcaseExampleId: x_483
 promptProvenance: original
 inspirationSources: []

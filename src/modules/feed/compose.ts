@@ -92,6 +92,10 @@ export function toCard(p: PromptSummary, ratioLabel: ComposeInput['ratioLabel'])
     promptLanguage: p.promptLanguage,
     locale: p.locale,
     description: p.description,
+    referenceImage: p.referenceImage,
+    referenceCount: p.referenceCount,
+    beforeThumb: p.beforeThumb ? slimImage(p.beforeThumb) : null,
+    ...(p.postProcessing && p.postProcessing !== 'none' ? { postProcessing: p.postProcessing } : {}),
   };
 }
 
@@ -283,6 +287,7 @@ export function composeFeed(input: ComposeInput): ComposedFeed {
       return {
         id: p.id,
         p: pageOf.get(p.id)!,
+        c: p.categoryId,
         s: p.styleIds,
         u: p.useCaseIds,
         r: shapeOf(p.cover.width, p.cover.height),
@@ -291,6 +296,7 @@ export function composeFeed(input: ComposeInput): ComposedFeed {
       };
     }),
     featured,
+    categories: terms('category'),
     styles: terms('style'),
     useCases: terms('useCase'),
     editorial,

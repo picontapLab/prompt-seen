@@ -25,7 +25,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 1:1
 notes:
   en: Repair Café retains the accent. The venue line reads Saturday · 2 pm · Elm Hall and the pink paper and sewing kit carry over.
   zh-Hans: 「Repair Café」的重音符号保留正确。场地信息为「Saturday · 2 pm · Elm Hall」，粉色纸面和针线包也延续了底图。
@@ -39,3 +40,43 @@ notes:
   it: «Repair Café» mantiene l’accento. La riga con luogo e orario recita «Saturday · 2 pm · Elm Hall». La carta rosa e l’astuccio riprendono il riferimento.
   ar: بقيت علامة النبرة على الحرف الأخير من «Repair Café». وسطر الموعد والمكان هو «Saturday · 2 pm · Elm Hall». تستعيد الصورة الورق الوردي وعدة الخياطة من المرجع.
   zh-Hant: 「Repair Café」的重音符號正確。場地資訊為「Saturday · 2 pm · Elm Hall」，粉色紙面和針線包也延續了參考圖片。
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1080) was cropped/resized from the raw 1254×1254 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1080）是在模型原始输出（1254×1254）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1080）是在模型原始輸出（1254×1254）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1080）はモデルの元出力（1254×1254）からトリミング／リサイズされています。
+  ko: 게시본(1080×1080)은 모델 원본 출력(1254×1254)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1080) wurde aus der Rohausgabe (1254×1254) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1080) se recortó/redimensionó a partir de la salida original (1254×1254).
+  fr: La version publiée (1080×1080) a été recadrée/redimensionnée à partir de la sortie brute (1254×1254).
+  it: La versione pubblicata (1080×1080) è stata ritagliata/ridimensionata dall’output grezzo (1254×1254).
+  pt-BR: A versão publicada (1080×1080) foi recortada/redimensionada da saída bruta (1254×1254).
+  ru: Опубликованная версия (1080×1080) обрезана/масштабирована из исходного вывода модели (1254×1254).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1080) من المخرج الخام للنموذج (1254×1254).
+observation:
+  en: Repair Café retains the accent. The venue line reads Saturday · 2 pm · Elm Hall and the pink paper and sewing kit carry over.
+  zh-Hans: 「Repair Café」的重音符号保留正确。场地信息为「Saturday · 2 pm · Elm Hall」，粉色纸面和针线包也延续了底图。
+  es: «Repair Café» conserva el acento. La línea del lugar dice «Saturday · 2 pm · Elm Hall» y se mantienen el papel rosa y el costurero de la referencia.
+  pt-BR: “Repair Café” mantém o acento. A linha do local diz “Saturday · 2 pm · Elm Hall”. O papel rosa e o estojo de costura retomam a referência.
+  ja: 「Repair Café」のアクセント記号が残っている。会場案内は「Saturday · 2 pm · Elm Hall」で、ピンクの紙と裁縫セットも参考画像と共通する。
+  ko: “Repair Café”의 악센트가 유지됐다. 장소와 시간은 “Saturday · 2 pm · Elm Hall”로 표시되고 분홍 종이와 반짇고리도 참고 이미지에서 그대로 이어진다.
+  de: „Repair Café“ behält den Akzent. Die Orts- und Zeitangabe lautet „Saturday · 2 pm · Elm Hall“. Rosa Papier und Nähset sind aus der Vorlage übernommen.
+  fr: « Repair Café » conserve son accent. La ligne indique « Saturday · 2 pm · Elm Hall ». Le papier rose et la trousse reprennent la référence.
+  ru: В надписи «Repair Café» сохранён знак ударения. Строка места и времени гласит «Saturday · 2 pm · Elm Hall». Розовая бумага и швейный набор такие же, как на исходном снимке.
+  zh-Hant: 「Repair Café」的重音符號正確。場地資訊為「Saturday · 2 pm · Elm Hall」，粉色紙面和針線包也延續了參考圖片。
+  it: «Repair Café» mantiene l’accento. La riga con luogo e orario recita «Saturday · 2 pm · Elm Hall». La carta rosa e l’astuccio riprendono il riferimento.
+  ar: بقيت علامة النبرة على الحرف الأخير من «Repair Café». وسطر الموعد والمكان هو «Saturday · 2 pm · Elm Hall». تستعيد الصورة الورق الوردي وعدة الخياطة من المرجع.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

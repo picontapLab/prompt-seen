@@ -28,7 +28,8 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 4:5
 notes:
   en: Only the two-buckle olive messenger and a notebook occupy the product panel. The 5 L label is below the photo.
   zh-Hans: 商品画面里只有双扣橄榄绿邮差包和笔记本。照片下方标明 5 L。
@@ -42,3 +43,43 @@ notes:
   it: Nel riquadro del prodotto compaiono solo la tracolla oliva con due fibbie e il taccuino. Sotto la foto si legge 5 L.
   ar: لا تتضمن صورة المنتج سوى الحقيبة الزيتونية ذات الإبزيمين والدفتر. ويظهر بيان السعة 5 L تحت الصورة.
   zh-Hant: 商品畫面裡只有雙扣橄欖綠郵差包和筆記本。照片下方標明 5 L。
+postProcessing: pad-extend
+postProcessingNote:
+  en: Published release (1080×1350) was scaled down and edge-extended from the raw 1122×1402 model output to preserve 8% safe margins.
+  zh-Hans: 发布的成片（1080×1350）是在模型原始输出（1122×1402）基础上经轻微缩小并边缘外扩得到，以保留 8% 安全留白。
+  zh-Hant: 發布的成片（1080×1350）是在模型原始輸出（1122×1402）基礎上經輕微縮小並邊緣外擴得到，以保留 8% 安全留白。
+  ja: 公開版（1080×1350）は8%の安全余白を確保するため、元出力（1122×1402）を縮小して周囲を補完拡張しています。
+  ko: 게시본(1080×1350)은 8% 안전 여백을 확보하기 위해 원본 출력(1122×1402)을 축소하고 가장자리를 확장했습니다.
+  de: Die veröffentlichte Fassung (1080×1350) wurde aus der Rohausgabe (1122×1402) skaliert und am Rand erweitert, um 8 % Sicherheitsrand zu wahren.
+  es: La versión publicada (1080×1350) se escaló y extendió en los bordes desde la salida original (1122×1402) para preservar márgenes seguros del 8%.
+  fr: La version publiée (1080×1350) a été réduite et étendue sur les bords depuis la sortie brute (1122×1402) pour préserver 8 % de marge.
+  it: La versione pubblicata (1080×1350) è stata ridimensionata ed estesa ai bordi dall’output grezzo (1122×1402) per mantenere margini dell’8%.
+  pt-BR: A versão publicada (1080×1350) foi reduzida e estendida nas bordas a partir da saída bruta (1122×1402) para preservar 8% de margem segura.
+  ru: Опубликованная версия (1080×1350) уменьшена и дополнена по краям из исходника (1122×1402) для сохранения 8%-х безопасных полей.
+  ar: تم تصغير النسخة المنشورة (1080×1350) وتوسيع حوافها من المخرج الخام (1122×1402) للحفاظ على هوامش آمنة بنسبة 8%.
+observation:
+  en: Only the two-buckle olive messenger and a notebook occupy the product panel. The 5 L label is below the photo.
+  zh-Hans: 商品画面里只有双扣橄榄绿邮差包和笔记本。照片下方标明 5 L。
+  es: En la foto del producto solo están la bandolera verde oliva con dos hebillas y el cuaderno. La etiqueta de 5 L aparece debajo.
+  pt-BR: A foto do produto contém apenas a bolsa verde-oliva com duas fivelas e o caderno. A indicação de 5 L aparece embaixo.
+  ja: 商品写真に写るのは二つの留め具のあるオリーブ色のバッグとノートだけ。写真の下に 5 L とある。
+  ko: 상품 사진에는 버클 두 개가 달린 올리브색 메신저백과 공책만 있다. 사진 아래에 5 L가 표시돼 있다.
+  de: Das Produktfoto zeigt nur die olivgrüne Tasche mit zwei Schnallen und das Notizbuch. Die Angabe 5 L steht unter dem Foto.
+  fr: Seuls la besace olive à deux boucles et le carnet occupent la photo du produit. La capacité de 5 L figure en dessous.
+  ru: На предметном снимке только оливковая сумка с двумя пряжками и блокнот. Под фотографией указан объём 5 L.
+  zh-Hant: 商品畫面裡只有雙扣橄欖綠郵差包和筆記本。照片下方標明 5 L。
+  it: Nel riquadro del prodotto compaiono solo la tracolla oliva con due fibbie e il taccuino. Sotto la foto si legge 5 L.
+  ar: لا تتضمن صورة المنتج سوى الحقيبة الزيتونية ذات الإبزيمين والدفتر. ويظهر بيان السعة 5 L تحت الصورة.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

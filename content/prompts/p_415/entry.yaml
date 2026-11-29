@@ -10,6 +10,7 @@ categoryId: landscape
 styleIds: []
 useCaseIds:
   - social-post
+  - photo-cleanup
 coverAssetId: a_681
 relatedTemplateIds: []
 model:
@@ -48,6 +49,10 @@ inputRequirements:
         zh-Hant: 要修改的照片
       min: 1
       max: 1
+  inspectionChecklist:
+    zh-Hans: 放大灯带与电塔、座椅与桅杆交叉处。消除真实桅杆、虚构严重遮挡的远景或换天即退回。
+    en: "Check at 100% zoom: A faint reflection may persist over high-contrast specular areas of the
+      window."
 showcaseExampleId: x_495
 promptProvenance: independent-adaptation
 inspirationSources:

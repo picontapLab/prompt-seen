@@ -1,0 +1,57 @@
+referenceImage: required
+instructions:
+  en: Upload the photo to edit first.
+  zh-Hans: 先上传要修改的照片。
+  es: Sube primero la foto que quieres editar.
+  pt-BR: Envie primeiro a foto que deseja editar.
+  fr: Importez d’abord la photo à retoucher.
+  it: Carica prima la foto da modificare.
+  de: Lade zuerst das zu bearbeitende Foto hoch.
+  ru: Сначала загрузите фотографию для редактирования.
+  ja: 最初に編集する写真をアップロードしてください。
+  ko: 편집할 사진을 먼저 올리세요.
+  ar: ارفع أولا الصورة المراد تعديلها.
+  zh-Hant: 先上傳要修改的照片。
+slots:
+  - id: photo
+    labels:
+      en: Photo to edit
+      zh-Hans: 要修改的照片
+      es: Foto que se va a editar
+      pt-BR: Foto a editar
+      fr: Photo à retoucher
+      it: Foto da modificare
+      de: Zu bearbeitendes Foto
+      ru: Фото для редактирования
+      ja: 編集する写真
+      ko: 편집할 사진
+      ar: الصورة المطلوب تعديلها
+      zh-Hant: 要修改的照片
+    min: 1
+    max: 1
+inspectionChecklist:
+  en: Check that both the removed object and its cast shadow are gone, background lines stay straight, and foreground edges show no smudging.
+  zh-Hans: 核查被移除物体及其影子是否清除干净、补齐的线条透视是否连贯、前景边缘发丝无涂抹残影。
+  zh-Hant: 核查被移除物體及其影子是否清除乾淨、補齊的線條透視是否連貫、前景邊緣髮絲無塗抹殘影。
+  ja: 除去対象と影が完全に消え、背景の線が自然につながり、前景の境界ににじみがないか確認してください。
+  ko: 제거 대상과 그림자가 완전히 사라졌는지, 배경 선이 자연스러운지, 전경 경계에 번짐이 없는지 확인하세요.
+  de: Prüfen, ob Objekt und Schatten restlos entfernt sind, Hintergrundlinien gerade bleiben und Vordergrundkanten sauber sind.
+  es: Verifica que el objeto y su sombra hayan desaparecido sin manchas ni distorsión en las líneas de fondo.
+  fr: Vérifiez que l’objet et son ombre ont disparu sans bavure et que les lignes de fond restent cohérentes.
+  it: Controlla che oggetto e ombra siano spariti senza sbavature e che le linee dello sfondo restino coerenti.
+  pt-BR: Verifique se o objeto e sua sombra desapareceram sem borrões e se as linhas do fundo continuam coerentes.
+  ru: Проверьте, что объект и его тень полностью удалены, линии фона ровные, а края переднего плана чистые.
+  ar: تحقق من إزالة العنصر وظله بالكامل واستقامة خطوط الخلفية ونظافة حواف المقدمة.
+invariants:
+  en: Keep foreground subjects, faces, hair strands, their shadows, framing, and lighting identical to the original photo.
+  zh-Hans: 保持前景人物五官、发丝、前景自身影子、构图画幅与光线与原图完全一致。
+  zh-Hant: 保持前景人物五官、髮絲、前景自身影子、構圖畫幅與光線與原圖完全一致。
+  ja: 前景の人物・髪・影・構図・光を元写真と完全に一致させます。
+  ko: 전경 인물, 머리카락, 그림자, 구도 및 조명을 원본 사진과 동일하게 유지합니다.
+  de: Vordergrundpersonen, Haare, Schatten, Ausschnitt und Licht identisch zum Original halten.
+  es: Mantén sujetos del primer plano, cabello, sombras, encuadre e iluminación idénticos a la foto original.
+  fr: Conservez les sujets au premier plan, les cheveux, leurs ombres, le cadrage et la lumière identiques à l’original.
+  it: Mantieni soggetti in primo piano, capelli, ombre, inquadratura e luce identici alla foto originale.
+  pt-BR: Mantenha sujeitos do primeiro plano, cabelo, sombras, enquadramento e luz idênticos à foto original.
+  ru: Сохраните объекты переднего плана, волосы, их тени, кадрирование и свет идентичными оригиналу.
+  ar: حافظ على عناصر المقدمة والشعر والظلال والإطار والإضاءة مطابقة للصورة الأصلية.

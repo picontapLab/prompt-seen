@@ -1,0 +1,67 @@
+fields:
+  - name: name
+    required: true
+    group: text
+    labels:
+      en: Name
+      zh-Hans: 品牌名称
+      ja: 名前
+      de: Name
+      pt-BR: Nome
+      es: Nombre
+      ko: 이름
+      zh-Hant: 品牌名稱
+      fr: Nom
+      it: Nome
+      ru: Название
+      ar: الاسم
+    help: {}
+    type: string
+    default: Moss & Mug
+    minLength: null
+    maxLength: 300
+    multiline: false
+  - name: palette
+    required: true
+    group: style
+    labels:
+      en: Palette
+      zh-Hans: 品牌配色
+      ja: 配色
+      de: Farbpalette
+      pt-BR: Paleta
+      es: Paleta
+      ko: 팔레트
+      zh-Hant: 品牌配色
+      fr: Palette
+      it: Palette
+      ru: Палитра
+      ar: لوحة الألوان
+    help: {}
+    type: string
+    default: sage green, cream and terracotta
+    minLength: null
+    maxLength: 300
+    multiline: false
+  - name: mood
+    required: true
+    group: style
+    labels:
+      en: Mood
+      zh-Hans: 品牌调性
+      ja: ムード
+      de: Stimmung
+      pt-BR: Atmosfera
+      es: Ambiente
+      ko: 분위기
+      zh-Hant: 品牌調性
+      fr: Ambiance
+      it: Atmosfera
+      ru: Настроение
+      ar: الأجواء
+    help: {}
+    type: string
+    default: warm, calm and practical
+    minLength: null
+    maxLength: 300
+    multiline: false

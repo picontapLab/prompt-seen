@@ -9,7 +9,15 @@
     "count": "{count, plural, one {# Vorlage} other {# Vorlagen}}",
     "fields": "{count, plural, one {# Feld} other {# Felder}}",
     "version": "Version {version}",
-    "empty": "Es gibt noch keine Vorlagen in dieser Sprache."
+    "empty": "Es gibt noch keine Vorlagen in dieser Sprache.",
+    "filters": {
+      "label": "Vorlagen filtern",
+      "all": "Alle",
+      "textOnly": "Nur Text",
+      "singleEdit": "Einzelbild-Bearbeitung",
+      "multiSeries": "Mehrbild & Serie",
+      "emptyFiltered": "Keine Vorlagen entsprechen diesem Filter."
+    }
   },
   "editor": {
     "fields": "Felder",
@@ -58,6 +66,13 @@
       "empty-item": "Eintrag {item} ist leer. Entferne ihn oder fülle ihn aus.",
       "invalid-option": "Wähle eine der Optionen für {label}.",
       "wrong-type": "Dieser Wert ist für {label} nicht zulässig. Gib ihn erneut ein."
+    },
+    "series": {
+      "badge": "Serienweit",
+      "keptNotice": "Ihre serienweiten Einstellungen wurden beim Wechsel zu Beispiel {n} beibehalten.",
+      "useAllValues": "Alle Felder auf dieses Beispiel zurücksetzen",
+      "copySeries": "Gesamte Serie kopieren ({count} Seiten)",
+      "copiedSeries": "Alle {count} Seiten kopiert"
     }
   },
   "tokens": {

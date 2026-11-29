@@ -79,7 +79,7 @@ export function TestInfo({ detail, run, locale }: { detail: PromptDetail; run?: 
                     · <bdi dir="ltr">{image.mimeType}</bdi>
                   </>
                 )}
-                <GifBadge image={image} />
+                <GifBadge image={image} postProcessing={run.postProcessing} />
                 {animation && (
                   <>
                     {' '}
@@ -97,16 +97,32 @@ export function TestInfo({ detail, run, locale }: { detail: PromptDetail; run?: 
             );
           })}
         </ul>
-        {facts?.observation && (
+        {(facts?.observation || run.observation || run.notes) && (
           <p>
             <strong>{t('observation')}</strong> ·{' '}
-            <span {...languageAttributes(detail.localization.contentLocale)}>{facts.observation}</span>
+            <span
+              {...languageAttributes(
+                facts?.observation
+                  ? detail.localization.contentLocale
+                  : run.observation
+                    ? run.observationLocale
+                    : run.notesLocale,
+              )}
+            >
+              {facts?.observation || run.observation || run.notes}
+            </span>
           </p>
         )}
-        {facts?.limitation && (
+        {(facts?.limitation || run.limitation) && (
           <p>
             <strong>{t('limitation')}</strong> ·{' '}
-            <span {...languageAttributes(detail.localization.contentLocale)}>{facts.limitation}</span>
+            <span
+              {...languageAttributes(
+                facts?.limitation ? detail.localization.contentLocale : run.limitationLocale,
+              )}
+            >
+              {facts?.limitation || run.limitation}
+            </span>
           </p>
         )}
       </div>

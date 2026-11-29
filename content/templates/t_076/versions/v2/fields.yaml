@@ -1,0 +1,97 @@
+fields:
+  - name: target
+    required: true
+    group: text
+    labels:
+      en: Person to remove
+      zh-Hans: 要移除的人
+      es: Persona que se quiere eliminar
+      pt-BR: Pessoa a remover
+      fr: Personne à effacer
+      it: Persona da rimuovere
+      de: Zu entfernende Person
+      ru: Человек для удаления
+      ja: 消したい人物
+      ko: 지울 사람
+      ar: الشخص المراد إزالته
+      zh-Hant: 要移除的人
+    help:
+      en: Describe the part of your photo to change.
+      zh-Hans: 简要描述照片中要修改的部分。
+      es: Describe brevemente la parte que quieres cambiar.
+      pt-BR: Descreva brevemente a parte que deseja alterar.
+      fr: Décrivez brièvement la partie à modifier.
+      it: Descrivi brevemente la parte da modificare.
+      de: Beschreibe kurz den zu ändernden Bildbereich.
+      ru: Кратко опишите область фотографии, которую хотите изменить.
+      ja: 変更したい部分を短く記入してください。
+      ko: 사진에서 바꿀 부분을 짧게 적으세요.
+      ar: صف بإيجاز الجزء الذي تريد تعديله.
+      zh-Hant: 簡要描述照片中要修改的部分。
+    type: string
+    default: 画面右后方穿红衣的路人
+    minLength: null
+    maxLength: null
+    multiline: false
+  - name: backgroundTexture
+    type: string
+    required: false
+    maxLength: 80
+    renderPrefix: " — "
+    labels:
+      en: Surrounding background texture
+      zh-Hans: 周边背景纹理（可选）
+      zh-Hant: 周邊背景紋理（可選）
+      ja: 周囲の背景テクスチャ（任意）
+      ko: 주변 배경 질감(선택)
+      de: Umgebende Hintergrundstruktur
+      es: Textura del fondo circundante
+      fr: Texture de l’arrière-plan environnant
+      it: Texture dello sfondo circostante
+      pt-BR: Textura do fundo ao redor
+      ru: Текстура окружающего фона
+      ar: ملمس الخلفية المحيطة
+    help:
+      en: Optional. Describe nearby lines or textures to reconstruct (e.g. brick joints, beach sand, foliage).
+      zh-Hans: 可选。描述需要顺势补齐的周边纹理（如砖缝栏杆、沙滩、草地），留空则由模型自动衔接。
+      zh-Hant: 可選。描述需要順勢補齊的周邊紋理（如磚縫欄杆、沙灘、草地），留空則自動銜接。
+      ja: 任意。周囲の質感（レンガ、砂浜、芝生など）を指定できます。
+      ko: 선택 사항. 복원할 주변 질감(벽돌, 모래, 잔디 등)을 적으세요.
+      de: Optional. Beschreibe angrenzende Linien oder Strukturen (z. B. Ziegel, Sand, Laub).
+      es: Opcional. Describe líneas o texturas cercanas a reconstruir.
+      fr: Facultatif. Décrivez les textures voisines à reconstruire.
+      it: Facoltativo. Descrivi le texture vicine da ricostruire.
+      pt-BR: Opcional. Descreva texturas próximas para reconstruir.
+      ru: Необязательно. Опишите соседние текстуры для восстановления.
+      ar: اختياري. صف الملمس المحيط المطلوب استكماله.
+  - name: keepForeground
+    type: string
+    required: false
+    maxLength: 80
+    renderPrefix: " — "
+    labels:
+      en: Foreground details to protect
+      zh-Hans: 重点保留的前景细节（可选）
+      zh-Hant: 重點保留的前景細節（可選）
+      ja: 保護する前景の細部（任意）
+      ko: 보존할 전경 디테일(선택)
+      de: Zu schützende Vordergrunddetails
+      es: Detalles del primer plano a conservar
+      fr: Détails du premier plan à préserver
+      it: Dettagli in primo piano da preservare
+      pt-BR: Detalhes do primeiro plano a preservar
+      ru: Детали переднего плана для сохранения
+      ar: تفاصيل المقدمة المطلوب الحفاظ عليها
+    help:
+      en: Optional. Name foreground subjects, hair strands, or shadows that must not shift.
+      zh-Hans: 可选。指出绝不能变动的前景主体、发丝或阴影。
+      zh-Hant: 可選。指出絕不能變動的前景主體、髮絲或陰影。
+      ja: 任意。動かしてはいけない前景の人物や髪、影などを指定します。
+      ko: 선택 사항. 유지해야 할 전경 인물, 머리카락, 그림자를 적으세요.
+      de: Optional. Nenne Vordergrundmotive, Haare oder Schatten, die unverändert bleiben müssen.
+      es: Opcional. Indica sujetos, cabello o sombras del primer plano que no deben cambiar.
+      fr: Facultatif. Indiquez les sujets, mèches de cheveux ou ombres à conserver.
+      it: Facoltativo. Indica soggetti, capelli o ombre in primo piano da non alterare.
+      pt-BR: Opcional. Indique sujeitos, fios de cabelo ou sombras que não devem mudar.
+      ru: Необязательно. Укажите объекты, волосы или тени, которые нельзя менять.
+      ar: اختياري. حدد العناصر أو خصلات الشعر أو الظلال التي يجب عدم تغييرها.

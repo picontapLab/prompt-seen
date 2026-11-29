@@ -25,17 +25,58 @@ model:
   displayName: GPT Image 2.6
   providerModelId: null
 recordedAt: 2026-11-27
-parameters: {}
+parameters:
+  aspectRatio: 4:5
 notes:
-  en: "The single close-up shows blue thread around the rim and the woven strips below. Both lines sit below the photograph; the supporting copy ends at 行."
-  zh-Hans: "一张特写展示缠绕篮口的蓝线和正下方的编带，两行文字都在照片下方。副文最后一个字是“行”。"
-  zh-Hant: "一張特寫呈現纏繞籃口的藍線和正下方的編帶，兩行文字都在照片下方。輔助文字的最後一字是「行」。"
-  ja: "一枚の接写に、かごの縁に巻かれた青い糸とすぐ下の編み材が写っている。文字は二行とも写真の下にある。補足文の末字は「行」。"
-  ko: "한 장의 근접 사진에 바구니 테두리를 감싼 파란 실과 바로 아래의 짜임이 보인다. 두 줄의 문구는 모두 사진 아래에 있다. 보조 문구의 마지막 글자는 ‘行’이다."
-  es: "Un único primer plano muestra el hilo azul que envuelve el borde y las tiras tejidas justo debajo. Las dos líneas van bajo la fotografía. La segunda termina en 行."
-  pt-BR: "Uma única foto em detalhe mostra o fio azul enrolado na borda e as tiras trançadas logo abaixo. As duas linhas ficam sob a foto. A linha de apoio termina em 行."
-  de: "Eine einzelne Nahaufnahme zeigt den blauen Faden am Korbrand und die geflochtenen Streifen direkt darunter. Beide Textzeilen stehen unter dem Foto. Die Unterzeile endet mit 行."
-  fr: "Un seul gros plan montre le fil bleu enroulé sur le bord du panier et les brins tressés juste en dessous. Les deux lignes sont placées sous la photo. La seconde se termine par 行."
-  it: "Un solo primo piano mostra il filo blu avvolto sul bordo e le strisce intrecciate appena sotto. Entrambe le righe sono sotto la foto. La seconda termina con 行."
-  ru: "На одном крупном плане видны синяя нить вокруг края корзины и переплетённые полосы сразу под ней. Обе надписи находятся под фотографией. Подзаголовок заканчивается знаком 行."
-  ar: "تظهر في لقطة مقربة واحدة خيوط زرقاء ملفوفة حول حافة السلة وشرائط منسوجة تحتها مباشرة. يوجد سطرا النص أسفل الصورة. ينتهي السطر التوضيحي بالحرف 行."
+  en: The single close-up shows blue thread around the rim and the woven strips below. Both lines sit below the photograph; the supporting copy ends at 行.
+  zh-Hans: 一张特写展示缠绕篮口的蓝线和正下方的编带，两行文字都在照片下方。副文最后一个字是“行”。
+  zh-Hant: 一張特寫呈現纏繞籃口的藍線和正下方的編帶，兩行文字都在照片下方。輔助文字的最後一字是「行」。
+  ja: 一枚の接写に、かごの縁に巻かれた青い糸とすぐ下の編み材が写っている。文字は二行とも写真の下にある。補足文の末字は「行」。
+  ko: 한 장의 근접 사진에 바구니 테두리를 감싼 파란 실과 바로 아래의 짜임이 보인다. 두 줄의 문구는 모두 사진 아래에 있다. 보조 문구의 마지막 글자는 ‘行’이다.
+  es: Un único primer plano muestra el hilo azul que envuelve el borde y las tiras tejidas justo debajo. Las dos líneas van bajo la fotografía. La segunda termina en 行.
+  pt-BR: Uma única foto em detalhe mostra o fio azul enrolado na borda e as tiras trançadas logo abaixo. As duas linhas ficam sob a foto. A linha de apoio termina em 行.
+  de: Eine einzelne Nahaufnahme zeigt den blauen Faden am Korbrand und die geflochtenen Streifen direkt darunter. Beide Textzeilen stehen unter dem Foto. Die Unterzeile endet mit 行.
+  fr: Un seul gros plan montre le fil bleu enroulé sur le bord du panier et les brins tressés juste en dessous. Les deux lignes sont placées sous la photo. La seconde se termine par 行.
+  it: Un solo primo piano mostra il filo blu avvolto sul bordo e le strisce intrecciate appena sotto. Entrambe le righe sono sotto la foto. La seconda termina con 行.
+  ru: На одном крупном плане видны синяя нить вокруг края корзины и переплетённые полосы сразу под ней. Обе надписи находятся под фотографией. Подзаголовок заканчивается знаком 行.
+  ar: تظهر في لقطة مقربة واحدة خيوط زرقاء ملفوفة حول حافة السلة وشرائط منسوجة تحتها مباشرة. يوجد سطرا النص أسفل الصورة. ينتهي السطر التوضيحي بالحرف 行.
+postProcessing: crop-resize
+postProcessingNote:
+  en: Published release (1080×1350) was cropped/resized from the raw 1122×1402 model output; both files are linked below.
+  zh-Hans: 发布的成片（1080×1350）是在模型原始输出（1122×1402）基础上经裁切/缩放得到，两者原文件均保留可查。
+  zh-Hant: 發布的成片（1080×1350）是在模型原始輸出（1122×1402）基礎上經裁切／縮放得到，兩者原檔均保留可查。
+  ja: 公開版（1080×1350）はモデルの元出力（1122×1402）からトリミング／リサイズされています。
+  ko: 게시본(1080×1350)은 모델 원본 출력(1122×1402)에서 크롭/리사이즈되었습니다.
+  de: Die veröffentlichte Fassung (1080×1350) wurde aus der Rohausgabe (1122×1402) zugeschnitten/skaliert.
+  es: La versión publicada (1080×1350) se recortó/redimensionó a partir de la salida original (1122×1402).
+  fr: La version publiée (1080×1350) a été recadrée/redimensionnée à partir de la sortie brute (1122×1402).
+  it: La versione pubblicata (1080×1350) è stata ritagliata/ridimensionata dall’output grezzo (1122×1402).
+  pt-BR: A versão publicada (1080×1350) foi recortada/redimensionada da saída bruta (1122×1402).
+  ru: Опубликованная версия (1080×1350) обрезана/масштабирована из исходного вывода модели (1122×1402).
+  ar: تم قص/تغيير حجم النسخة المنشورة (1080×1350) من المخرج الخام للنموذج (1122×1402).
+observation:
+  en: The single close-up shows blue thread around the rim and the woven strips below. Both lines sit below the photograph; the supporting copy ends at 行.
+  zh-Hans: 一张特写展示缠绕篮口的蓝线和正下方的编带，两行文字都在照片下方。副文最后一个字是“行”。
+  es: Un único primer plano muestra el hilo azul que envuelve el borde y las tiras tejidas justo debajo. Las dos líneas van bajo la fotografía. La segunda termina en 行.
+  pt-BR: Uma única foto em detalhe mostra o fio azul enrolado na borda e as tiras trançadas logo abaixo. As duas linhas ficam sob a foto. A linha de apoio termina em 行.
+  ja: 一枚の接写に、かごの縁に巻かれた青い糸とすぐ下の編み材が写っている。文字は二行とも写真の下にある。補足文の末字は「行」。
+  ko: 한 장의 근접 사진에 바구니 테두리를 감싼 파란 실과 바로 아래의 짜임이 보인다. 두 줄의 문구는 모두 사진 아래에 있다. 보조 문구의 마지막 글자는 ‘行’이다.
+  de: Eine einzelne Nahaufnahme zeigt den blauen Faden am Korbrand und die geflochtenen Streifen direkt darunter. Beide Textzeilen stehen unter dem Foto. Die Unterzeile endet mit 行.
+  fr: Un seul gros plan montre le fil bleu enroulé sur le bord du panier et les brins tressés juste en dessous. Les deux lignes sont placées sous la photo. La seconde se termine par 行.
+  ru: На одном крупном плане видны синяя нить вокруг края корзины и переплетённые полосы сразу под ней. Обе надписи находятся под фотографией. Подзаголовок заканчивается знаком 行.
+  zh-Hant: 一張特寫呈現纏繞籃口的藍線和正下方的編帶，兩行文字都在照片下方。輔助文字的最後一字是「行」。
+  it: Un solo primo piano mostra il filo blu avvolto sul bordo e le strisce intrecciate appena sotto. Entrambe le righe sono sotto la foto. La seconda termina con 行.
+  ar: تظهر في لقطة مقربة واحدة خيوط زرقاء ملفوفة حول حافة السلة وشرائط منسوجة تحتها مباشرة. يوجد سطرا النص أسفل الصورة. ينتهي السطر التوضيحي بالحرف 行.
+limitation:
+  en: Typography can drift into top/bottom 8% margins or append extra punctuation across seeds; inspect margins and exact wording before posting.
+  zh-Hans: 不同随机种子下文字可能贴近上下 8% 边缘或被模型擅自补句号，发布前务必核查安全留白与逐字文案。
+  zh-Hant: 不同隨機種子下文字可能貼近上下 8% 邊緣或被模型擅自補句號，發布前務必核查安全留白與逐字文案。
+  ja: シードによっては文字が上下8%の余白にはみ出したり余分な句読点が付くことがあります。投稿前に余白と文言を確認してください。
+  ko: 시드에 따라 글자가 상하 8% 여백으로 밀리거나 여분의 문장부호가 붙을 수 있으므로 게시 전 여백과 문구를 확인하세요.
+  de: Je nach Seed kann Text in den oberen/unteren 8-%-Rand rutschen oder zusätzliche Satzzeichen erhalten; vor dem Posten prüfen.
+  es: Según la semilla, el texto puede acercarse al margen del 8% o añadir puntuación extra; revisa márgenes y texto antes de publicar.
+  fr: Selon la graine, le texte peut dériver vers les marges de 8 % ou ajouter une ponctuation ; vérifiez marges et texte avant publication.
+  it: A seconda del seed il testo può scivolare nei margini dell’8% o aggiungere punteggiatura extra; controlla prima di pubblicare.
+  pt-BR: Conforme a semente, o texto pode invadir margens de 8% ou ganhar pontuação extra; revise margens e texto antes de postar.
+  ru: В зависимости от сида текст может смещаться в 8%-е поля или получать лишнюю пунктуацию; проверяйте перед публикацией.
+  ar: قد ينزاح النص إلى هوامش 8% العلوية/السفلية أو تُضاف علامات ترقيم زائدة حسب البذرة؛ راجع الهوامش والنص قبل النشر.

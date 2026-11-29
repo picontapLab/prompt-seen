@@ -1,0 +1,57 @@
+referenceImage: required
+instructions:
+  en: Upload a full view of the item with the marking and vulnerable edges in focus. Enter the visible detail to preserve.
+  zh-Hans: 上传一张能看清完整商品、原有标记和边缘的照片，填写必须保留的细节。
+  zh-Hant: 上傳一張能看清完整商品、原有標記和邊緣的照片，填寫必須保留的細節。
+  es: Orden de carga · Producto completo.
+  pt-BR: Ordem de envio · Produto inteiro.
+  de: Reihenfolge der Bilder · Gesamtes Produkt.
+  fr: Ordre d’envoi · Produit entier.
+  ru: Порядок загрузки · Товар целиком.
+  ja: アップロード順 · 商品全体.
+  ko: 업로드 순서 · 상품 전체.
+  it: Ordine di caricamento · Prodotto intero.
+  ar: ترتيب رفع الصور · المنتج كاملاً.
+slots:
+  - id: product
+    labels:
+      en: Whole product
+      zh-Hans: 商品全貌
+      zh-Hant: 商品全貌
+      es: Producto completo
+      pt-BR: Produto inteiro
+      de: Gesamtes Produkt
+      fr: Produit entier
+      ru: Товар целиком
+      ja: 商品全体
+      ko: 상품 전체
+      it: Prodotto intero
+      ar: المنتج كاملاً
+    min: 1
+    max: 1
+invariants:
+  en: Preserve the exact product geometry, markings/logos, color, material texture, and original camera angle.
+  zh-Hans: 严格保留商品原始几何结构、印刷标识、材质颜色与原机位视角，不篡改外观。
+  zh-Hant: 嚴格保留商品原始幾何結構、印刷標識、材質顏色與原機位視角，不篡改外觀。
+  ja: 商品の形状、印字・ロゴ、色味、質感、撮影角度をそのまま維持します。
+  ko: 제품의 형태, 인쇄 로고, 색상, 질감, 원래 촬영 각도를 그대로 유지합니다.
+  de: Produktgeometrie, Aufdrucke, Farben, Materialstruktur und Kamerawinkel unverändert lassen.
+  es: Conserva geometría, marcas/logos, color, textura y ángulo original del producto.
+  fr: Conservez géométrie, marquages, couleur, texture et angle d’origine du produit.
+  it: Preserva geometria, marchi, colore, texture e angolazione originale del prodotto.
+  pt-BR: Preserve geometria, marcações, cor, textura e ângulo original do produto.
+  ru: Сохраните геометрию, маркировку, цвет, текстуру и исходный ракурс товара.
+  ar: حافظ على شكل المنتج وعلاماته ولونه وملمسه وزاوية التصوير الأصلية.
+inspectionChecklist:
+  en: "Inspect printed markings and seams for accuracy. Note: AI models often output near-white corners around RGB 253–255; clip to #FFFFFF in post if your marketplace enforces strict pure white."
+  zh-Hans: "检查商品字样、接缝与轮廓是否失真。注：AI 模型输出的纯白背景边缘常见 RGB 253–255 近白灰，若电商平台严审 #FFFFFF 需后期提白。"
+  zh-Hant: "檢查商品字樣、接縫與輪廓是否失真。註：AI 模型輸出的純白背景邊緣常見 RGB 253–255 近白灰，若電商平台嚴審 #FFFFFF 需後期提白。"
+  ja: "印字や輪郭の崩れを確認してください。注：生成画像の背景は RGB 253–255 程度のわずかなオフホワイトになる場合があり、厳密な #FFFFFF が必要なモールでは後処理が必要です。"
+  ko: "인쇄 문구와 윤곽 왜곡을 확인하세요. 참고: AI 출력 배경은 RGB 253–255 수준일 수 있어 엄격한 #FFFFFF 규정 마켓에서는 후처리 보정이 필요합니다."
+  de: "Aufdrucke und Kanten prüfen. Hinweis: KI-Hintergründe liegen oft bei RGB 253–255; für striktes #FFFFFF ggf. nachbearbeiten."
+  es: "Revisa marcas y contornos. Nota: el fondo suele rondar RGB 253–255; ajusta a #FFFFFF si tu marketplace exige blanco puro."
+  fr: "Vérifiez marquages et contours. Remarque : le fond est souvent autour de RGB 253–255 ; ajustez à #FFFFFF si nécessaire."
+  it: "Controlla marchi e contorni. Nota: lo sfondo può risultare intorno a RGB 253–255; correggi a #FFFFFF se richiesto."
+  pt-BR: "Confira marcações e contornos. Nota: o fundo costuma ficar em RGB 253–255; ajuste para #FFFFFF se o marketplace exigir."
+  ru: "Проверьте надписи и контуры. Примечание: фон обычно около RGB 253–255; при строгом требовании #FFFFFF доведите в постобработке."
+  ar: "افحص العلامات والحواف. ملاحظة: قد تكون الخلفية قريبة من RGB 253–255، لذا اضبطها إلى #FFFFFF إذا تطلب المتجر ذلك."

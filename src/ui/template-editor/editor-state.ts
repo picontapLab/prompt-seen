@@ -9,6 +9,7 @@ import { sameValues } from './values';
 export type Notice =
   | { kind: 'restored' }
   | { kind: 'shared' }
+  | { kind: 'seriesKept'; sample: number }
   /** A shared link for another template version: its values are not applied. */
   | { kind: 'mismatch'; version: string };
 
@@ -30,7 +31,15 @@ export type EditorAction =
   | { type: 'touch'; field: string }
   | { type: 'reveal' }
   /** Values from a sample, a reset, a draft, a shared link or an undo. */
-  | { type: 'load'; values: FieldValues; sample?: number; notice?: Notice | null };
+  | { type: 'load'; values: FieldValues; sample?: number; notice?: Notice | null }
+  /** Load a sample while optionally keeping specified series-wide fields from the current state. */
+  | {
+      type: 'loadSample';
+      values: FieldValues;
+      sample: number;
+      preserveFields?: readonly string[];
+      notice?: Notice | null;
+    };
 
 export function initialEditorState(values: FieldValues): EditorState {
   return { values, sample: 0, touched: [], reveal: false, pulses: {}, notice: null };
@@ -67,6 +76,21 @@ export function editorReducer(state: EditorState, action: EditorAction): EditorS
         pulses: pulse(state.pulses, state.values, action.values),
         notice: action.notice ?? null,
       };
+    case 'loadSample': {
+      const merged: FieldValues = { ...action.values };
+      for (const field of action.preserveFields ?? []) {
+        const existing = state.values[field];
+        if (existing !== undefined) merged[field] = existing;
+      }
+      return {
+        values: merged,
+        sample: action.sample,
+        touched: [],
+        reveal: false,
+        pulses: pulse(state.pulses, state.values, merged),
+        notice: action.notice ?? null,
+      };
+    }
   }
 }
 

@@ -9,7 +9,15 @@
     "count": "{count, plural, zero {لا قوالب} one {قالب واحد} two {قالبان} few {# قوالب} many {# قالبًا} other {# قالب}}",
     "fields": "{count, plural, zero {لا حقول} one {حقل واحد} two {حقلان} few {# حقول} many {# حقلًا} other {# حقل}}",
     "version": "الإصدار {version}",
-    "empty": "لا توجد قوالب بهذه اللغة بعد."
+    "empty": "لا توجد قوالب بهذه اللغة بعد.",
+    "filters": {
+      "label": "تصفية القوالب",
+      "all": "الكل",
+      "textOnly": "نص فقط",
+      "singleEdit": "تعديل صورة واحدة",
+      "multiSeries": "صور متعددة وسلاسل",
+      "emptyFiltered": "لا توجد قوالب تطابق هذا الفلتر."
+    }
   },
   "editor": {
     "fields": "الحقول",
@@ -58,6 +66,13 @@
       "empty-item": "العنصر {item} فارغ. احذفه أو املأه.",
       "invalid-option": "اختر أحد خيارات «{label}».",
       "wrong-type": "لا يمكن استخدام هذه القيمة في «{label}». أدخلها من جديد."
+    },
+    "series": {
+      "badge": "على مستوى السلسلة",
+      "keptNotice": "تم الاحتفاظ بإعدادات السلسلة عند التبديل إلى المثال {n}.",
+      "useAllValues": "إعادة ضبط جميع الحقول لهذا المثال",
+      "copySeries": "نسخ السلسلة الكاملة ({count} صفحات)",
+      "copiedSeries": "تم نسخ جميع الصفحات ({count})"
     }
   },
   "tokens": {
