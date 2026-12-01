@@ -7,6 +7,7 @@ import { localeIndex, promptDetail, templateDetail } from './support/content';
 import { layoutProblems } from './support/layout';
 import { seriousViolations, scrollToTop } from './support/a11y';
 import { cancelledFetch } from './support/errors';
+import { searchAnswered } from './support/search';
 
 const german = BUILD.locales.find((locale) => locale.code === 'de');
 const searchCases: { query: string; expectedKeys: string[]; topK: number }[] = JSON.parse(
@@ -19,6 +20,7 @@ test.describe('frozen German search scenarios in the real Worker', () => {
     test(example.query, async ({ page }) => {
       const index = localeIndex('de');
       await page.goto(`${BASE}/${german!.pathPrefix}/search/?q=${encodeURIComponent(example.query)}`);
+      await searchAnswered(page, example.query);
       for (const key of example.expectedKeys) {
         const [kind, id] = key.split('/');
         const records = kind === 'prompt' ? index.prompts : index.templates;

@@ -7,6 +7,7 @@ import { arabic, expectArabicState, hydrated } from './support/arabic';
 import { localeIndex, promptDetail, templateDetail } from './support/content';
 import { layoutProblems } from './support/layout';
 import { seriousViolations } from './support/a11y';
+import { searchAnswered } from './support/search';
 
 const cases: LocalizationSearchCase[] = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'production/localization/ar/search-cases.json'), 'utf8'),
@@ -22,6 +23,7 @@ test.describe('frozen Arabic search scenarios in the real Worker', () => {
       const worker = page.waitForEvent('worker');
       await page.goto(`${BASE}/ar/search/?q=${encodeURIComponent(example.query)}`);
       await worker;
+      await searchAnswered(page, example.query);
       for (const [keys, included] of [
         [example.expectedKeys, true],
         [example.excludedKeys ?? [], false],

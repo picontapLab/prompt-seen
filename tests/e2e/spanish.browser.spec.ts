@@ -8,6 +8,7 @@ import { BASE, BUILD, ROOT, message } from './support/artifact';
 import { layoutProblems } from './support/layout';
 import { seriousViolations, scrollToTop, settle } from './support/a11y';
 import { cancelledFetch } from './support/errors';
+import { searchAnswered } from './support/search';
 
 const spanish = BUILD.locales.find((locale) => locale.code === 'es');
 
@@ -283,6 +284,7 @@ test.describe('frozen Spanish search scenarios in the real Worker', () => {
   for (const example of searchCases) {
     test(example.query, async ({ page }) => {
       await page.goto(`${BASE}/${spanish!.pathPrefix}/search/?q=${encodeURIComponent(example.query)}`);
+      await searchAnswered(page, example.query);
       for (const key of example.expectedKeys) {
         const kind = key.split('/')[0]!;
         const record = searchRecord(spanishIndex!, key);

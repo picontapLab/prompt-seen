@@ -7,6 +7,7 @@ import { localeIndex, promptDetail, templateDetail } from './support/content';
 import { layoutProblems } from './support/layout';
 import { seriousViolations, scrollToTop } from './support/a11y';
 import { cancelledFetch } from './support/errors';
+import { COLD_SEARCH_MS } from './support/search';
 
 const portuguese = BUILD.locales.find((locale) => locale.code === 'pt-BR');
 const searchCases: {
@@ -52,7 +53,9 @@ test.describe('frozen Portuguese search scenarios in the real Worker', () => {
       await workerStarted;
       await expect(page.locator('#search-field')).toHaveValue(example.query);
       // Waiting for the completed query avoids passing exclusions against a still-empty page.
-      await expect(page.locator('[data-search-status]')).toContainText(`“${example.query}”`);
+      await expect(page.locator('[data-search-status]')).toContainText(`“${example.query}”`, {
+        timeout: COLD_SEARCH_MS,
+      });
       if (example.expectedKeys.length === 0) {
         await expect(page.locator('[data-no-results]')).toBeVisible();
         await expect(page.locator('[data-no-results] h2')).toHaveText(

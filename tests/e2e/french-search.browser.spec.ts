@@ -6,6 +6,7 @@ import { searchRecord, type LocalizationSearchCase } from '../support/localizati
 import { BASE, BUILD, ROOT } from './support/artifact';
 import { localeIndex } from './support/content';
 import { expectFrenchState, french } from './support/french';
+import { searchAnswered } from './support/search';
 
 const cases: LocalizationSearchCase[] = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'production/localization/fr/search-cases.json'), 'utf8'),
@@ -89,6 +90,7 @@ if (french) {
   for (const example of cases.filter((c) => c.expectedKeys.length || c.expectedTotal === 0)) {
     test(`fr search UI: ${example.query}`, async ({ page }) => {
       await page.goto(`${BASE}/fr/search/?q=${encodeURIComponent(example.query)}`);
+      await searchAnswered(page, example.query);
       for (const key of example.expectedKeys) {
         const record = searchRecord(localeIndex('fr'), key)!;
         const kind = key.split('/')[0];

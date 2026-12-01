@@ -7,6 +7,7 @@ import { localeIndex, promptDetail, templateDetail } from './support/content';
 import { layoutProblems } from './support/layout';
 import { seriousViolations, scrollToTop } from './support/a11y';
 import { cancelledFetch } from './support/errors';
+import { COLD_SEARCH_MS, searchAnswered } from './support/search';
 
 import { expectItalianState, italian } from './support/italian';
 import { searchRecord, type LocalizationSearchCase } from '../support/localization-search';
@@ -23,6 +24,7 @@ test.describe('frozen Italian search scenarios in the real Worker', () => {
     test(example.query, async ({ page }) => {
       const index = localeIndex('it');
       await page.goto(`${BASE}/${italian!.pathPrefix}/search/?q=${encodeURIComponent(example.query)}`);
+      await searchAnswered(page, example.query);
       for (const key of example.expectedKeys) {
         const [kind, id] = key.split('/');
         const record = searchRecord(index, key)!;
@@ -78,14 +80,17 @@ test.describe('frozen Italian search scenarios in the real Worker', () => {
       const panel = page.locator('[data-quick-search]');
       const field = panel.getByRole('textbox');
       await field.fill(example.query);
-      for (const key of example.expectedKeys) {
+      // The home page starts a Worker of its own: the panel's first answer loads the index again.
+      for (const [n, key] of example.expectedKeys.entries()) {
         const record = searchRecord(index, key)!;
-        await expect(panel.locator(`a[href="${BASE}${record.path}"]`)).toBeVisible();
+        await expect(panel.locator(`a[href="${BASE}${record.path}"]`)).toBeVisible(
+          n === 0 ? { timeout: COLD_SEARCH_MS } : undefined,
+        );
       }
       if (!example.expectedKeys.length && !example.excludedKeys?.length)
         await expect(
           panel.getByText(message('it', 'search.noResults.title', { query: example.query }), { exact: true }),
-        ).toBeVisible();
+        ).toBeVisible({ timeout: COLD_SEARCH_MS });
       await field.press('Escape');
       await expect(page.locator('[data-search-launcher]')).toBeFocused();
     });
