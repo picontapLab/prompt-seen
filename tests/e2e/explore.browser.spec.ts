@@ -14,6 +14,16 @@ const index = feedIndex(code);
 const exploreUrl = `${BASE}/${locale.pathPrefix}/explore/`;
 const listUrl = `${BASE}/${locale.pathPrefix}/prompts/`;
 const filters = (page: Page) => page.locator('[data-explore-filters]');
+/**
+ * A filter option within its dimension. A category, a use and a shape can share a label
+ * ("Portrait"), and one label can begin another ("Portrait retouch"), so the option is found in
+ * its own group by its whole label.
+ */
+const chip = (page: Page, dimension: 'style' | 'use' | 'shape', label: string) =>
+  filters(page)
+    .getByRole('group', { name: message(code, `feed.filters.${dimension}`), exact: true })
+    .getByRole('button')
+    .filter({ has: page.getByText(label, { exact: true }) });
 const shownIds = (page: Page) =>
   page
     .locator('[role="feed"] > article')
@@ -45,9 +55,7 @@ test.describe('desktop', () => {
       (a, b) =>
         index.items.filter((f) => f.u.includes(b.id)).length - index.items.filter((f) => f.u.includes(a.id)).length,
     )[0]!;
-    await filters(page)
-      .getByRole('button', { name: new RegExp(`^${use.label}`) })
-      .click();
+    await chip(page, 'use', use.label).click();
     await expect(page).toHaveURL(new RegExp(`/explore/#use=${use.id}$`));
     let query: FeedQuery = { ...EMPTY_QUERY, use: [use.id] };
     await expect(filters(page).locator('[data-results]')).toHaveText(
@@ -66,15 +74,13 @@ test.describe('desktop', () => {
     // Every option with no results under the other conditions is disabled; the others are not.
     const counts = facetCounts(index, query);
     for (const s of index.styles) {
-      const chip = filters(page).getByRole('button', { name: new RegExp(`^${s.label}`) });
-      if ((counts.style[s.id] ?? 0) === 0) await expect(chip).toBeDisabled();
-      else await expect(chip).toBeEnabled();
+      const option = chip(page, 'style', s.label);
+      if ((counts.style[s.id] ?? 0) === 0) await expect(option).toBeDisabled();
+      else await expect(option).toBeEnabled();
     }
 
     const shape = (['portrait', 'square', 'landscape', 'panorama'] as const).find((s) => counts.shape[s] > 0)!;
-    await filters(page)
-      .getByRole('button', { name: new RegExp(`^${message(code, `feed.filters.shapes.${shape}`)}`) })
-      .click();
+    await chip(page, 'shape', message(code, `feed.filters.shapes.${shape}`)).click();
     query = { ...query, shape: [shape] };
     await expect(page).toHaveURL(new RegExp(`/explore/#use=${use.id}&shape=${shape}$`));
     await expect
@@ -88,10 +94,7 @@ test.describe('desktop', () => {
     // Shared or reloaded, the same conditions come back; the path stays the explore page.
     await page.reload();
     await hydrated(page);
-    await expect(filters(page).getByRole('button', { name: new RegExp(`^${use.label}`) })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    await expect(chip(page, 'use', use.label)).toHaveAttribute('aria-pressed', 'true');
     await page.mouse.wheel(0, 3000);
     await page.waitForTimeout(400);
     expect(new URL(page.url()).pathname).toBe(exploreUrl);
@@ -115,10 +118,7 @@ test.describe('desktop', () => {
     await page.locator('[data-explore-link]').click();
     await expect(page).toHaveURL(`${exploreUrl}#style=${style.id}`);
     await hydrated(page);
-    await expect(filters(page).getByRole('button', { name: new RegExp(`^${style.label}`) })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    await expect(chip(page, 'style', style.label)).toHaveAttribute('aria-pressed', 'true');
     const card = page.locator('[role="feed"] > article[data-entry]:not([data-interlude])').first();
     await card.locator('a').first().click();
     await expect(page.locator('dialog[open]')).toBeVisible();

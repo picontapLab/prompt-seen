@@ -118,6 +118,12 @@ describe('editing & reference-image intent search recall', () => {
     expect(p418?.referenceCount).toBeGreaterThanOrEqual(1);
   });
 
+  it('does not rescue an unspaced CJK query whose word in another script matches nothing', () => {
+    // The fallback recovers where CJK text was split; it does not drop a word typed whole.
+    expect(topIds(zhEngine, '移除背景里的路人').length).toBeGreaterThan(0);
+    expect(topIds(zhEngine, 'zyxqv987654321移除背景里的路人')).toEqual([]);
+  });
+
   it('provides broader CJK sub-phrase recovery suggestions when an unspaced Chinese query hits zero results', () => {
     const help = noResultHelp(zhEngine, [], '去路人外星飞碟激光炮');
     expect(help.broader.length).toBeGreaterThan(0);

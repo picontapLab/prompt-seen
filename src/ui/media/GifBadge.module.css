@@ -34,6 +34,13 @@
   .short {
     display: none;
   }
+  /* A mark and a number (RefBadge): the mark at the size of the text beside it. */
+  .count svg {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+  }
   @container gif-host (max-width: 14.99rem) {
     .host .full {
       position: absolute;

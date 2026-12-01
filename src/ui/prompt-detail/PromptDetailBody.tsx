@@ -138,6 +138,57 @@ export function PromptDetailBody({ detail, locale, siteName, heading, coverPrevi
           />
 
           <div className={styles.info}>
+            <PromptSheet
+              copyText={detail.prompt.text}
+              language={detail.prompt.language}
+              languageName={languageName(detail.prompt.language, locale.htmlLang)}
+              showLanguageNote={detail.prompt.language.split('-')[0] !== locale.htmlLang.split('-')[0]}
+              characters={detail.prompt.characters}
+              lines={detail.prompt.lines}
+              textId={textId}
+              copyButtonId={copyId}
+              copyShortcut={{ key: 'C', hint: k('withKey', { action: t('copy.label'), key: 'C' }) }}
+            >
+              <AnnotatedText text={detail.prompt.text} />
+            </PromptSheet>
+
+            <div className={styles.actions}>
+              {/* Saving (§11.5) and `S` (§11.10); the mobile bar repeats it as an icon. */}
+              <FavoriteButton
+                id={detail.id}
+                kind="prompt"
+                title={detail.title}
+                variant="labelled"
+                shortcut
+                labels={{ save: f('save'), saved: f('saved') }}
+              />
+              {template && (
+                <ButtonLink
+                  href={
+                    // The editor opens filled in with this prompt's values while the template still
+                    // has their version; for an older version it opens on its default sample (§11.8.4).
+                    detail.template!.version === template.currentVersion
+                      ? paths.templateFilled(
+                          prefix,
+                          template.slug,
+                          encodeShare(detail.template!.version, detail.template!.values),
+                        )
+                      : paths.template(prefix, template.slug)
+                  }
+                  icon={<SlidersHorizontal aria-hidden="true" />}
+                >
+                  {t('customize')}
+                </ButtonLink>
+              )}
+              <ShareButton
+                url={absoluteUrl(detail.path)}
+                title={detail.title}
+                labels={{ share: t('share.label'), copied: t('share.copied'), failed: t('share.failed') }}
+              />
+            </div>
+
+            {/* After the sheet and its actions: the first screen keeps the prompt opening and copy
+                (§11.8.3 首屏要求); what to upload and what to check reads as how to use it. */}
             {(detail.inputInstructions ||
               (detail.inputSlots && detail.inputSlots.length > 0) ||
               detail.invariants ||
@@ -199,55 +250,6 @@ export function PromptDetailBody({ detail, locale, siteName, heading, coverPrevi
                 )}
               </aside>
             )}
-
-            <PromptSheet
-              copyText={detail.prompt.text}
-              language={detail.prompt.language}
-              languageName={languageName(detail.prompt.language, locale.htmlLang)}
-              showLanguageNote={detail.prompt.language.split('-')[0] !== locale.htmlLang.split('-')[0]}
-              characters={detail.prompt.characters}
-              lines={detail.prompt.lines}
-              textId={textId}
-              copyButtonId={copyId}
-              copyShortcut={{ key: 'C', hint: k('withKey', { action: t('copy.label'), key: 'C' }) }}
-            >
-              <AnnotatedText text={detail.prompt.text} />
-            </PromptSheet>
-
-            <div className={styles.actions}>
-              {/* Saving (§11.5) and `S` (§11.10); the mobile bar repeats it as an icon. */}
-              <FavoriteButton
-                id={detail.id}
-                kind="prompt"
-                title={detail.title}
-                variant="labelled"
-                shortcut
-                labels={{ save: f('save'), saved: f('saved') }}
-              />
-              {template && (
-                <ButtonLink
-                  href={
-                    // The editor opens filled in with this prompt's values while the template still
-                    // has their version; for an older version it opens on its default sample (§11.8.4).
-                    detail.template!.version === template.currentVersion
-                      ? paths.templateFilled(
-                          prefix,
-                          template.slug,
-                          encodeShare(detail.template!.version, detail.template!.values),
-                        )
-                      : paths.template(prefix, template.slug)
-                  }
-                  icon={<SlidersHorizontal aria-hidden="true" />}
-                >
-                  {t('customize')}
-                </ButtonLink>
-              )}
-              <ShareButton
-                url={absoluteUrl(detail.path)}
-                title={detail.title}
-                labels={{ share: t('share.label'), copied: t('share.copied'), failed: t('share.failed') }}
-              />
-            </div>
 
             <AnnotationNotes heading={t('annotations.heading')} promptLanguage={detail.prompt.language} />
 

@@ -186,14 +186,19 @@ function run(engine: Engine, query: string): SearchResult[] {
     const minNeeded = isCjk
       ? Math.max(2, Math.ceil(units.filter((u) => [...u].length === 1 || !isCjkTerm(u)).length * 0.55))
       : Math.max(2, Math.ceil(units.length * 0.6));
+    const otherScript = units.filter((u) => !isCjkTerm(u));
     const extra: SearchResult[] = [];
     for (const r of relaxed) {
       if (seen.has(String(r.id))) continue;
       const matched = new Set(r.queryTerms);
       const bigramHits = units.filter((u) => isCjkTerm(u) && [...u].length === 2 && matched.has(u)).length;
       const charOrWordHits = units.filter((u) => (!isCjkTerm(u) || [...u].length === 1) && matched.has(u)).length;
+      // The fallback makes up for where unspaced CJK text was split. A word in another script
+      // inside such a query (a name, a model, an invented string) was typed whole: a hit has to
+      // contain it, or a query that matches nothing would list whatever shares two characters.
       const qualified = isCjk
-        ? bigramHits >= 2 || (bigramHits >= 1 && charOrWordHits >= minNeeded)
+        ? otherScript.every((u) => matched.has(u)) &&
+          (bigramHits >= 2 || (bigramHits >= 1 && charOrWordHits >= minNeeded))
         : charOrWordHits >= minNeeded;
       if (qualified) {
         seen.add(String(r.id));

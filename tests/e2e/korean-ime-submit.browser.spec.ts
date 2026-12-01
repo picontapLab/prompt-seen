@@ -13,7 +13,8 @@ test('Safari-style 229 Enter after compositionend does not submit, but the next 
   await page.goto(`${BASE}/${korean!.pathPrefix}/search/?q=ink`);
   const input = page.locator('#search-field');
   await expect(input).toHaveValue('ink');
-  await expect(page.locator('[data-search-status]')).toContainText('ink');
+  // Wait for the cold Worker index before exercising the composition events.
+  await expect(page.locator('[data-search-status]')).toContainText('ink', { timeout: 15_000 });
   await input.focus();
   await input.dispatchEvent('compositionstart');
   await composingText(input, rawQuery);

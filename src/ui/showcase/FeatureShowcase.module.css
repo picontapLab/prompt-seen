@@ -178,26 +178,33 @@
       font-size: var(--text-xl);
     }
   }
-  .refNotice {
+  /* "Prompt · English" and, when the prompt works on the reader's own picture, how many it needs.
+     The pill and the thumbnail are taller than the label's line; the negative margin keeps the
+     row at that line's height, so the first screen holds what it held without them (§16.5). */
+  .promptHead {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: var(--space-4) var(--space-12);
+    min-inline-size: 0;
+  }
+  .refNotice {
+    display: flex;
+    align-items: center;
     gap: var(--space-8);
-    padding: var(--space-8) var(--space-12);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control);
-    background: var(--surface-sunken);
+    min-inline-size: 0;
+    margin: -3px 0;
     font-size: var(--text-xs);
     line-height: var(--leading-xs);
   }
   .refThumb {
-    inline-size: 32px;
-    block-size: 32px;
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
     object-fit: cover;
     border-radius: var(--radius-image);
     outline: 1px solid var(--image-hairline);
     outline-offset: -1px;
-    flex: none;
   }
   .refPill {
     padding: 2px var(--space-8);
@@ -208,9 +215,6 @@
     font-family: var(--font-mono);
     font-weight: var(--weight-medium);
     white-space: nowrap;
-  }
-  .refText {
-    color: var(--text-secondary);
   }
   .actions {
     display: flex;

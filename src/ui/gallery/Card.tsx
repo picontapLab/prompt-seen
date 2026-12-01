@@ -10,6 +10,7 @@ import { CropMarks } from '@/ui/brand/CropMarks';
 import { FrameNumber } from '@/ui/brand/FrameNumber';
 import { FavoriteButton } from '@/ui/favorites/FavoriteButton';
 import { GifBadge, gifBadgeHost, gifBadgeViewportHost } from '@/ui/media/GifBadge';
+import { RefBadge } from '@/ui/media/RefBadge';
 import { isoDate } from '@/ui/prompt-detail/TestInfo';
 import { textDirection } from '@/ui/prompt-detail/language';
 import { IsolatedMessage } from '@/ui/rich-text/IsolatedMessage';
@@ -101,7 +102,6 @@ export function Card({
   const id = useId();
   const facts = useCardFacts(card);
   const t = useTranslations('feed.card');
-  const p = useTranslations('primitives.media');
   const f = useTranslations('favorites');
   const img = getImage(card.cover, 'card');
   const style = { '--w': card.cover.width, '--h': card.cover.height } as CSSProperties;
@@ -162,9 +162,7 @@ export function Card({
           <span className={`${styles.badges} ${inFeed ? gifBadgeViewportHost : gifBadgeHost}`}>
             <GifBadge image={card.cover} hasGifOutput={card.hasGifOutput} postProcessing={card.postProcessing} />
             {card.referenceImage === 'required' ? (
-              <span className={styles.refBadge} data-ref-badge="">
-                {p('refBadge', { count: Math.max(card.referenceCount ?? 0, 1) })}
-              </span>
+              <RefBadge className={styles.refBadge} count={Math.max(card.referenceCount ?? 0, 1)} />
             ) : null}
             {card.verification === 'verified' && card.model ? (
               <span className={styles.modelBadge} data-model-badge="">

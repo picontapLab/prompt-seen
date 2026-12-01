@@ -1,9 +1,9 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useCallback, useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ExampleRunView, ImageRef } from '@/modules/content/types';
-import { AnnotationProvider } from '@/ui/annotation/AnnotationProvider';
+import { AnnotationProvider, useAnnotations } from '@/ui/annotation/AnnotationProvider';
 import { FilmStrip } from '@/ui/brand/FilmStrip';
 import { CopyButton } from '@/ui/feedback/CopyButton';
 import { SegmentedControl } from '@/ui/primitives/SegmentedControl';
@@ -49,6 +49,10 @@ export function RecordedShowcase({
   const id = useId();
   const [selected, setSelected] = useState(defaultId);
   const [compareView, setCompareView] = useState<'slider' | 'pair'>('slider');
+  // The run whose slider could not load a picture: it is shown side by side, where the stage
+  // says so and offers a retry (§11.8.3 图片加载失败显示重试).
+  const [sliderFailed, setSliderFailed] = useState<string | null>(null);
+  const annotations = useAnnotations();
   const run = runs.find((item) => item.id === selected);
   const isDefault = selected === defaultId;
   const images = run?.outputs.length ? run.outputs : [cover];
@@ -61,8 +65,18 @@ export function RecordedShowcase({
     captionLocale: run?.referenceLabels?.[index] ? run?.referenceLabelLocales?.[index] : image.captionLocale,
   }));
   const mode = stageMode(primaryOutput, labelledReferences);
-  const canSlider = mode === 'compare' && images.length === 1 && labelledReferences.length === 1;
+  // The lettered regions are drawn on the image stage (§11.1.9). The slider has no place for them,
+  // so an annotated work is shown side by side, where pointing at a phrase still frames its region.
+  const annotated = showsCover && !primaryOutput.animation && (annotations?.annotations.length ?? 0) > 0;
+  const sliderKey = selected ?? 'default';
+  const canSlider =
+    mode === 'compare' &&
+    images.length === 1 &&
+    labelledReferences.length === 1 &&
+    !annotated &&
+    sliderFailed !== sliderKey;
   const beforeImage = labelledReferences[0];
+  const onSliderError = useCallback(() => setSliderFailed(sliderKey), [sliderKey]);
 
   const outputStage = (
     <ImageStage
@@ -144,6 +158,7 @@ export function RecordedShowcase({
                 slider: t('stage.compare'),
                 value: (percent) => t('stage.compareValue', { percent }),
               }}
+              onLoadError={onSliderError}
             />
           </FilmStrip>
         </div>

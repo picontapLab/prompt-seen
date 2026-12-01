@@ -208,7 +208,8 @@ test.describe('Korean interaction acceptance', () => {
       await input.fill(rawQuery);
       await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe(rawQuery);
       releaseIndex();
-      await expect(page.locator('[data-search-status]')).toContainText(rawQuery);
+      // The Worker only now downloads and loads the cold index: slower than a warm answer.
+      await expect(page.locator('[data-search-status]')).toContainText(rawQuery, { timeout: 15_000 });
       await expect(
         page.locator(`[data-group="prompt"] a[href="${BASE}${promptDetail('ko', 'p_151').path}"]`),
       ).toBeVisible();

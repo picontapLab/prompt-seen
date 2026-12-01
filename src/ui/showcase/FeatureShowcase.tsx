@@ -77,6 +77,7 @@ export function FeatureShowcase({
   const refThumb = s.firstReference ? getImage(s.firstReference, 'thumbnail') : null;
   const needsReference = s.referenceImage === 'required';
   const refCount = Math.max(s.referenceCount ?? 0, 1);
+  const refNotice = needsReference ? t('contract.heroNotice', { count: refCount }) : undefined;
   const Heading = headingLevel;
   const frame = { '--w': s.cover.width, '--h': s.cover.height, background: img.placeholder } as CSSProperties;
   const imgProps = {
@@ -149,9 +150,33 @@ export function FeatureShowcase({
           </figcaption>
         </div>
         <div className={styles.text}>
-          <p className={styles.promptLabel} data-prompt-language={s.promptLanguage}>
-            {t('sheet.label', { language: languageName(s.promptLanguage, locale) })}
-          </p>
+          {/* One line: a requirement placed between the quote and its actions would push "Copy
+              prompt" off the first screen (§11.8.1, §16.5 首屏吸引力). */}
+          <div className={styles.promptHead}>
+            <p className={styles.promptLabel} data-prompt-language={s.promptLanguage}>
+              {t('sheet.label', { language: languageName(s.promptLanguage, locale) })}
+            </p>
+            {needsReference && (
+              <p className={styles.refNotice} data-ref-badge="" title={refNotice}>
+                {refThumb && (
+                  <img
+                    src={refThumb.src}
+                    width={refThumb.width}
+                    height={refThumb.height}
+                    alt=""
+                    className={styles.refThumb}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <span className={styles.refPill} aria-hidden="true">
+                  {p('refBadge', { count: refCount })}
+                </span>
+                {/* The whole sentence for assistive technology; the detail page spells it out. */}
+                <span className="visually-hidden">{refNotice}</span>
+              </p>
+            )}
+          </div>
           <blockquote className={styles.quote} lang={s.promptLanguage} dir={textDirection(s.promptLanguage)}>
             {s.truncatedStart && '…'}
             <AnnotatedText text={s.quote} />
@@ -160,23 +185,6 @@ export function FeatureShowcase({
           <AnnotationCaption hint={!s.cover.animation && s.annotations.length > 0 ? captionHint : undefined} />
           {/* Every note stays readable text, and describes its phrase (§11.1.9). */}
           <AnnotationNotes heading={t('annotations.heading')} promptLanguage={s.promptLanguage} visuallyHidden />
-          {needsReference && (
-            <div className={styles.refNotice} data-ref-badge="">
-              {refThumb && (
-                <img
-                  src={refThumb.src}
-                  width={refThumb.width}
-                  height={refThumb.height}
-                  alt=""
-                  className={styles.refThumb}
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              <span className={styles.refPill}>{p('refBadge', { count: refCount })}</span>
-              <span className={styles.refText}>{t('contract.heroNotice', { count: refCount })}</span>
-            </div>
-          )}
           {actions && <div className={styles.actions}>{actions}</div>}
           {!intro && footer}
         </div>

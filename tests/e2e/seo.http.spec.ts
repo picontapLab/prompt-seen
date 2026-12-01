@@ -539,7 +539,8 @@ for (const code of ['en', 'zh-Hans']) {
         expect(f.outputAssetIds).toEqual(['a_372']);
       }
       if (id === 'p_053') {
-        expect(d.test.referenceImage).toBe('optional');
+        // No recorded run used a reference image, so the entry declares none (content gate G1).
+        expect(d.test.referenceImage).toBe('none');
         expect(f.referenceAssetIds).toEqual([]);
       }
       if (['p_123', 'p_218', 'p_053'].includes(id))

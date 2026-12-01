@@ -19,6 +19,8 @@ export type CompareFrameProps = {
     value: (percent: number) => string;
   };
   sizes: string;
+  /** Either picture failed to load: the caller can show a stage that offers a retry instead. */
+  onLoadError?: () => void;
 };
 
 /** Where the divider rests: both halves in view. */
@@ -42,7 +44,7 @@ const reducedMotion = () =>
  * hide a change that lies wholly on one side, so the first time the frame is seen it sweeps once
  * across the picture and returns; never under reduced motion, and never after it has been touched.
  */
-export function CompareFrame({ before, after, labels, sizes }: CompareFrameProps) {
+export function CompareFrame({ before, after, labels, sizes, onLoadError }: CompareFrameProps) {
   const frame = useRef<HTMLDivElement>(null);
   const range = useRef<HTMLInputElement>(null);
   const touched = useRef(false);
@@ -69,6 +71,16 @@ export function CompareFrame({ before, after, labels, sizes }: CompareFrameProps
     if (!el) return;
     show(dividerPosition(event.clientX, el.getBoundingClientRect(), getComputedStyle(el).direction === 'rtl'));
   }
+
+  // A picture can fail before the page takes over, when React has not attached onError yet: look
+  // at both once mounted (as ImageStage does, §12.8-7).
+  useEffect(() => {
+    if (!onLoadError) return;
+    const broken = [...(frame.current?.querySelectorAll('img') ?? [])].some(
+      (img) => img.complete && img.naturalWidth === 0,
+    );
+    if (broken) onLoadError();
+  }, [onLoadError]);
 
   useEffect(() => {
     const el = frame.current;
@@ -127,6 +139,7 @@ export function CompareFrame({ before, after, labels, sizes }: CompareFrameProps
         fetchPriority="high"
         draggable={false}
         data-stage-output=""
+        onError={onLoadError}
       />
       <div className={styles.compareBefore}>
         <img
@@ -139,6 +152,8 @@ export function CompareFrame({ before, after, labels, sizes }: CompareFrameProps
           alt={b.alt}
           lang={b.lang}
           draggable={false}
+          data-stage-input=""
+          onError={onLoadError}
         />
       </div>
       <span className={`${styles.tag} ${styles.tagBefore}`} aria-hidden="true">

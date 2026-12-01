@@ -1,15 +1,19 @@
 import { expect, test } from '@playwright/test';
 import { BASE, message } from './support/artifact';
+import { promptDetail } from './support/content';
+
+// Both recorded runs of this prompt edit one photo in its own frame, so the page opens on the
+// before-and-after slider; neither is annotated.
+const FIGURE = `${BASE}/en/prompts/custom-collectible-figure/`;
 
 test('record selection switches outputs and reference identities together', async ({ page }) => {
-  await page.goto(`${BASE}/en/prompts/custom-collectible-figure/`);
+  await page.goto(FIGURE);
   const stage = page.locator('[data-recorded-showcase]');
   const select = stage.getByRole('combobox');
   await expect(select).toBeVisible();
-  const images = stage.locator(
-    '[data-stage-picture] > img:not([aria-hidden]), [data-reference-picture] > img:not([aria-hidden])',
-  );
-  const before = await images.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src')));
+  const output = stage.locator('[data-compare] img[data-stage-output]');
+  const input = stage.locator('[data-compare] img[data-stage-input]');
+  const before = [await output.getAttribute('src'), await input.getAttribute('src')];
   const current = await select.inputValue();
   const other = await select
     .locator('option')
@@ -19,11 +23,35 @@ test('record selection switches outputs and reference identities together', asyn
       current,
     );
   await select.selectOption(other!);
-  await expect
-    .poll(async () => images.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src'))))
-    .not.toEqual(before);
-  expect(await images.count()).toBe(2);
-  expect(await images.nth(1).getAttribute('src')).not.toBe(before[1]);
+  await expect(output).not.toHaveAttribute('src', before[0]!);
+  await expect(input).not.toHaveAttribute('src', before[1]!);
+
+  // Side by side shows the same two pictures: the input first, then the result.
+  await stage.getByRole('radio', { name: message('en', 'detail.stage.viewPair') }).click();
+  await expect(stage.locator('[data-compare]')).toHaveCount(0);
+  const pictures = stage.locator(
+    '[data-reference-picture] > img:not([aria-hidden]), [data-stage-picture] > img:not([aria-hidden])',
+  );
+  await expect(pictures).toHaveCount(2);
+  expect(await pictures.nth(0).evaluate((img) => !!img.closest('[data-reference-picture]'))).toBe(true);
+  expect(await pictures.nth(1).evaluate((img) => !!img.closest('[data-stage-picture]'))).toBe(true);
+});
+
+test('a comparison picture that fails to load gives way to the stage, which offers a retry', async ({ page }) => {
+  const { cover } = promptDetail('en', 'p_133');
+  let fail = true;
+  // Every variant of the result: the browser picks one from srcset.
+  await page.route(new RegExp(`/media/${cover.assetId}/`), (route) => (fail ? route.abort() : route.continue()));
+  await page.goto(FIGURE);
+  const stage = page.locator('[data-recorded-showcase]');
+  const alert = stage.locator('[role="alert"]').filter({ hasText: message('en', 'detail.image.failed') });
+  await expect(alert).toBeVisible();
+  await expect(stage.locator('[data-compare]')).toHaveCount(0);
+  fail = false;
+  await alert.getByRole('button', { name: message('en', 'detail.image.retry') }).click();
+  const result = stage.locator('[data-stage-picture] > img:not([aria-hidden])');
+  await expect(result).toHaveJSProperty('complete', true);
+  expect(await result.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('template sample previews follow the sample and custom values remain untested', async ({ page }) => {
@@ -45,7 +73,9 @@ test('template sample previews follow the sample and custom values remain untest
 });
 
 test('an edit in the same frame is shown before and after under one divider', async ({ page }) => {
-  await page.goto(`${BASE}/en/templates/remove-a-passerby-from-a-travel-photo/`);
+  // A template whose current version has a recorded run: an image is shown as the result of the
+  // exact recipe that made it, so a version without a run of its own has no comparison (§5.5).
+  await page.goto(`${BASE}/en/templates/remove-clutter-from-a-caf-or-dinner-table/`);
   const stage = page.locator('[data-editor] [data-template-stage]');
   await expect(stage).toHaveAttribute('data-mode', 'compare');
   const frame = stage.locator('[data-compare]');

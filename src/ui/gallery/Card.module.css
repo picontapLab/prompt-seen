@@ -87,6 +87,10 @@
     font-size: var(--text-xs);
     line-height: var(--leading-xs);
     white-space: nowrap;
+    /* Never wider than the frame: a badge past the last card of a row scrolls the page sideways. */
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .modelBadge {
     display: none;
