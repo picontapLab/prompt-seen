@@ -6,6 +6,12 @@
 // Both read the sitemaps of the canonical site (SITE_ORIGIN + base path), so the list is the
 // content difference the deploy made: new, changed (lastmod) and removed addresses. `--dry-run`
 // prints the list without submitting. Without INDEXNOW_KEY, `submit` reports a notice and exits 0.
+//
+// By hand, for addresses published before the key existed (the IndexNow workflow):
+//
+//   npm run indexnow -- submit --all                              every address of the live sitemaps
+//
+// It was asked for, so without INDEXNOW_KEY it fails instead of skipping.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -62,7 +68,12 @@ async function snapshot(opts: { tolerant: boolean }): Promise<UrlSnapshot> {
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { out: { type: 'string' }, before: { type: 'string' }, 'dry-run': { type: 'boolean' } },
+    options: {
+      out: { type: 'string' },
+      before: { type: 'string' },
+      all: { type: 'boolean' },
+      'dry-run': { type: 'boolean' },
+    },
   });
   const command = positionals[0];
   if (config.buildMode !== 'production' && !values['dry-run'])
@@ -79,14 +90,24 @@ async function main() {
     return;
   }
 
-  if (command !== 'submit') fail('usage: indexnow snapshot --out <file> | indexnow submit --before <file> [--dry-run]');
+  if (command !== 'submit')
+    fail('usage: indexnow snapshot --out <file> | indexnow submit (--before <file> | --all) [--dry-run]');
+  if (values.all && values.before) fail('submit takes --before <file> or --all, not both');
   const key = readIndexNowKey(process.env);
   if (!key && !values['dry-run']) {
+    if (values.all) fail('submit --all needs INDEXNOW_KEY (docs/operations.md)');
     console.log('::notice::IndexNow skipped: set INDEXNOW_KEY to submit changed addresses (docs/operations.md).');
     return;
   }
-  if (!values.before || !fs.existsSync(values.before)) fail('submit needs --before <file> from `indexnow snapshot`');
-  const before = JSON.parse(fs.readFileSync(values.before, 'utf8')) as UrlSnapshot;
+  let before: UrlSnapshot;
+  if (values.all) {
+    // Nothing before: every live address counts as new, as on a first deploy.
+    before = { sitemap: '', found: false, urls: {} };
+  } else {
+    if (!values.before || !fs.existsSync(values.before))
+      fail('submit needs --before <file> from `indexnow snapshot`, or --all');
+    before = JSON.parse(fs.readFileSync(values.before, 'utf8')) as UrlSnapshot;
+  }
   const after = await snapshot({ tolerant: false });
   if (!after.found) fail(`${after.sitemap} is missing after the deploy`);
   const changes = diffSnapshots(before, after);

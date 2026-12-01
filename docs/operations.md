@@ -69,7 +69,10 @@ These steps need accounts and credentials. Nothing in the repository creates the
      to serve local media. Rolling back to the previous deployment restores its media settings.
 7. **Optional: IndexNow.** Generate a key (`openssl rand -hex 16`) and add it as the secret
    `INDEXNOW_KEY`. Each root build then publishes `/<key>.txt`, and each deploy submits
-   the addresses it added, changed or removed.
+   the addresses it added, changed or removed. Addresses that were already live before the key
+   existed are not part of any later difference: after the first deploy built with the key, run
+   _Actions › IndexNow › Run workflow_ once to submit every address of the live sitemaps
+   (tick _dry run_ to only list them).
 8. **Webmaster tools.** See [Search engines](#search-engines).
 9. **Analytics.** See [Analytics and real-user performance](#analytics-and-real-user-performance).
 
@@ -86,7 +89,7 @@ workflow reports a notice and does nothing.
 | `CLOUDFLARE_PAGES_PROJECT` | variable (optional) | default `prompt-seen` |
 | `MEDIA_BASE_URL` | variable (optional) | CDN address of the bucket |
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | secret (optional) | `media:sync` in Deploy |
-| `INDEXNOW_KEY` | secret (optional) | key file in the build, submission after the deploy |
+| `INDEXNOW_KEY` | secret (optional) | key file in the build, submission after the deploy, the IndexNow workflow |
 | `PRODUCTION_DEPLOY_HOOK` | secret in the `production` environment (optional) | private artifact customization after Pages preparation, before upload |
 
 Verification tags and shared analytics settings can live in `content/site.yaml`
@@ -291,7 +294,9 @@ Security › Bots / AI Crawl Control; host logs elsewhere) for 200 answers to ve
 
 The tags are rendered on every page of production and preview builds; only the values in
 `site.yaml` decide which appear. IndexNow submissions reach Bing, Naver, Yandex and the other
-participating engines; Google does not use IndexNow and reads the sitemap.
+participating engines; Google does not use IndexNow and reads the sitemap. A deploy submits only
+its own difference; the **IndexNow** workflow (`.github/workflows/indexnow.yml`) submits every
+live address by hand, for a site that was live before `INDEXNOW_KEY` was set.
 
 ## Analytics and real-user performance
 

@@ -1,0 +1,56 @@
+# Submit every live address to IndexNow, by hand (design doc §9.9). The Deploy workflow only
+# submits what a deploy added, changed or removed, so addresses published before INDEXNOW_KEY
+# existed are never sent. Run this once after the first deploy that was built with the key: it
+# reads the live sitemaps, checks that the site serves the key file, and submits every address.
+# It changes nothing on the site. Same production settings as Deploy (docs/operations.md):
+#   secrets  INDEXNOW_KEY
+#   vars     SITE_ORIGIN, BASE_PATH (optional)
+name: IndexNow
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: List the addresses without submitting them
+        type: boolean
+        default: false
+
+# Its own group: queueing behind Deploy in `production` could cancel a pending deploy.
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Production configuration
+        env:
+          V_ORIGIN: ${{ vars.SITE_ORIGIN }}
+          V_BASE_PATH: ${{ vars.BASE_PATH }}
+        run: |
+          {
+            echo "BUILD_MODE=production"
+            if [ -n "$V_ORIGIN" ]; then echo "SITE_ORIGIN=$V_ORIGIN"; fi
+            if [ "$V_BASE_PATH" = "/" ]; then echo "BASE_PATH="; elif [ -n "$V_BASE_PATH" ]; then echo "BASE_PATH=$V_BASE_PATH"; fi
+          } >> "$GITHUB_ENV"
+      - name: Submit every live address
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then set -- --dry-run; else set --; fi
+          npm run indexnow -- submit --all "$@"
