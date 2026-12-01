@@ -41,7 +41,9 @@ describe('template decoupling & clean optional rendering', () => {
       expect(rendered.ok, `${id}/${tpl.version} failed to render with optional fields cleared`).toBe(true);
       const text = rendered.text!;
       expect(text, `${id}/${tpl.version} has empty quotes`).not.toMatch(/""|“”|「」|«»/);
-      expect(text, `${id}/${tpl.version} has dangling label`).not.toMatch(/(?:^|\n)[A-Za-z][A-Za-z ]{1,24}:\s*(?:\n|$)/);
+      expect(text, `${id}/${tpl.version} has dangling label`).not.toMatch(
+        /(?:^|\n)[A-Za-z][A-Za-z ]{1,24}:\s*(?:\n|$)/,
+      );
     }
   });
 

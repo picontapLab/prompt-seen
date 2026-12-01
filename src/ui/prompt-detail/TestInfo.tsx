@@ -116,11 +116,7 @@ export function TestInfo({ detail, run, locale }: { detail: PromptDetail; run?: 
         {(facts?.limitation || run.limitation) && (
           <p>
             <strong>{t('limitation')}</strong> ·{' '}
-            <span
-              {...languageAttributes(
-                facts?.limitation ? detail.localization.contentLocale : run.limitationLocale,
-              )}
-            >
+            <span {...languageAttributes(facts?.limitation ? detail.localization.contentLocale : run.limitationLocale)}>
               {facts?.limitation || run.limitation}
             </span>
           </p>

@@ -69,11 +69,7 @@ export function RecordedShowcase({
       images={images}
       startPrint={frameNumber}
       endPrint={`${siteName.toUpperCase()} 400`}
-      sizes={
-        references.length > 0
-          ? '(min-width: 1024px) 36vw, 100vw'
-          : '(min-width: 1024px) 58vw, 100vw'
-      }
+      sizes={references.length > 0 ? '(min-width: 1024px) 36vw, 100vw' : '(min-width: 1024px) 58vw, 100vw'}
       preview={showsCover ? preview : undefined}
       annotationsEnabled={showsCover}
     />

@@ -15,13 +15,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import type {
-  ExampleRunView,
-  ImageRef,
-  InputSlotView,
-  LocalizedField,
-  TemplateSample,
-} from '@/modules/content/types';
+import type { ExampleRunView, ImageRef, InputSlotView, LocalizedField, TemplateSample } from '@/modules/content/types';
 import { matchingExample } from '@/modules/template/examples';
 import { graphemeLength, renderTemplate, type FieldError, type FieldValues } from '@/modules/template';
 import { absoluteUrl } from '@/modules/url';

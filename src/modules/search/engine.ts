@@ -102,9 +102,49 @@ export function loadEngine(file: SearchIndexFile): Engine {
 }
 
 const EN_STOPWORDS = new Set([
-  'a', 'an', 'the', 'to', 'from', 'in', 'on', 'of', 'for', 'with', 'into', 'by', 'at', 'as', 'and', 'or', 'my', 'your', 'this', 'that', 'photo', 'image', 'picture',
+  'a',
+  'an',
+  'the',
+  'to',
+  'from',
+  'in',
+  'on',
+  'of',
+  'for',
+  'with',
+  'into',
+  'by',
+  'at',
+  'as',
+  'and',
+  'or',
+  'my',
+  'your',
+  'this',
+  'that',
+  'photo',
+  'image',
+  'picture',
 ]);
-const ZH_FILLER_CHARS = new Set(['的', '了', '把', '在', '将', '一', '张', '个', '中', '里', '上', '下', '转', '成', '做', '用', '给']);
+const ZH_FILLER_CHARS = new Set([
+  '的',
+  '了',
+  '把',
+  '在',
+  '将',
+  '一',
+  '张',
+  '个',
+  '中',
+  '里',
+  '上',
+  '下',
+  '转',
+  '成',
+  '做',
+  '用',
+  '给',
+]);
 
 /** Overlapping CJK bigrams + alphabetic content words for fallback recall when strict AND misses. */
 function fallbackUnits(query: string, locale: string): { terms: string[]; isCjk: boolean } {
@@ -153,7 +193,7 @@ function run(engine: Engine, query: string): SearchResult[] {
       const bigramHits = units.filter((u) => isCjkTerm(u) && [...u].length === 2 && matched.has(u)).length;
       const charOrWordHits = units.filter((u) => (!isCjkTerm(u) || [...u].length === 1) && matched.has(u)).length;
       const qualified = isCjk
-        ? (bigramHits >= 2 || (bigramHits >= 1 && charOrWordHits >= minNeeded))
+        ? bigramHits >= 2 || (bigramHits >= 1 && charOrWordHits >= minNeeded)
         : charOrWordHits >= minNeeded;
       if (qualified) {
         seen.add(String(r.id));

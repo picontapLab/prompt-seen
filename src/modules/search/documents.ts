@@ -93,9 +93,7 @@ export function searchDocuments({ index, prompt, template, pages }: DocumentSour
     if (refMode !== 'required') return [];
     const lang = locale.split('-')[0]!.toLowerCase();
     const out =
-      lang === 'zh'
-        ? ['原图编辑', '图生图', '修图', '参考图']
-        : ['image edit', 'photo editing', 'reference image'];
+      lang === 'zh' ? ['原图编辑', '图生图', '修图', '参考图'] : ['image edit', 'photo editing', 'reference image'];
     if ((refCount ?? 0) >= 2) out.push(lang === 'zh' ? '多图参考' : 'multi-image');
     return out;
   };
@@ -140,9 +138,7 @@ export function searchDocuments({ index, prompt, template, pages }: DocumentSour
         p.hasGifOutput || p.cover.mimeType === 'image/gif' ? 'GIF' : '',
       ].join(' \n'),
       model: [p.model.displayName, p.model.providerModelId].filter(Boolean).join(' \n'),
-      body: detail
-        ? [detail.prompt.text, explanationText(detail.body), ...extraGuidance].join('\n')
-        : p.promptOpening,
+      body: detail ? [detail.prompt.text, explanationText(detail.body), ...extraGuidance].join('\n') : p.promptOpening,
     });
   }
 
@@ -185,7 +181,9 @@ export function searchDocuments({ index, prompt, template, pages }: DocumentSour
       ].join(' \n'),
       model: '',
       body: detail
-        ? [detail.version.body.replace(/\{\{\s*\w+\s*\}\}/g, ' '), explanationText(detail.body), ...extraGuidance].join('\n')
+        ? [detail.version.body.replace(/\{\{\s*\w+\s*\}\}/g, ' '), explanationText(detail.body), ...extraGuidance].join(
+            '\n',
+          )
         : t.bodyExcerpt,
     });
   }
