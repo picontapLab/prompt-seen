@@ -48,6 +48,9 @@ const report = (result: Result, message: string) => {
 };
 
 const UA = 'Mozilla/5.0 (compatible; prompt-seen-check-live/1.0)';
+/** How often a Pages payload that does not match is fetched in all, and the pause between. */
+const PAYLOAD_ATTEMPTS = 4;
+const PAYLOAD_RETRY_MS = 5_000;
 async function get(address: string, init: { method?: string; agent?: string } = {}) {
   return fetch(address, {
     method: init.method ?? 'GET',
@@ -253,12 +256,23 @@ async function main() {
         `${prompt.internal}__next._tree.txt`,
         url.paths.generated(prompt.popupFile),
       ]) {
-        const res = await get(fetchUrl(internal));
-        const ok =
-          res.status === 200 && fs.readFileSync(path.join(dist, internal)).equals(Buffer.from(await res.arrayBuffer()));
+        // Right after an upload a Pages edge can answer one file wrongly for a few seconds
+        // (7b740c1e7's deploy: one payload failed, the same file matched minutes later), so a
+        // mismatch is asked again before it counts.
+        const expected = fs.readFileSync(path.join(dist, internal));
+        let seen = '';
+        let ok = false;
+        for (let attempt = 1; attempt <= PAYLOAD_ATTEMPTS && !ok; attempt++) {
+          if (attempt > 1) await new Promise((r) => setTimeout(r, PAYLOAD_RETRY_MS));
+          const res = await get(fetchUrl(internal)).catch((e: Error) => e);
+          const body = res instanceof Error || res.status !== 200 ? null : Buffer.from(await res.arrayBuffer());
+          ok = !!body && expected.equals(body);
+          seen = res instanceof Error ? res.message : `${res.status}, ${body?.length ?? 0} of ${expected.length} bytes`;
+          if (!ok && attempt < PAYLOAD_ATTEMPTS) console.log(`  Pages payload ${internal}: ${seen}, asking again…`);
+        }
         report(
           ok ? 'pass' : 'fail',
-          `Pages payload ${internal}: ${ok ? 'matches export' : 'missing or differs from export'}`,
+          `Pages payload ${internal}: ${ok ? 'matches export' : `missing or differs from export (${seen})`}`,
         );
       }
     }
