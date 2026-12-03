@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { seriousViolations } from './support/a11y';
 import { BASE, BUILD, message } from './support/artifact';
 import { localeIndex } from './support/content';
+import { COLD_SEARCH_MS } from './support/search';
 
 // Search in the browser (design doc §11.8.6, §11.10, §13.3, §16.2, §16.4): the quick panel from
 // any page, the search page, loading on intent, stale and failed indexes, and input methods.
@@ -133,7 +134,9 @@ test.describe('desktop', () => {
     await expect(input).toHaveValue(word);
     await expect(input).toBeFocused();
     const prompts = page.locator('[data-group="prompt"]');
-    await expect(prompts.getByRole('heading')).toContainText(message('en', 'search.groups.prompt'));
+    await expect(prompts.getByRole('heading')).toContainText(message('en', 'search.groups.prompt'), {
+      timeout: COLD_SEARCH_MS,
+    });
     await expect(prompts.locator('mark').first()).toBeVisible();
     await expect(page.locator('[data-search-status]')).toContainText(word);
 
@@ -215,7 +218,8 @@ test.describe('desktop', () => {
     const input = page.locator('#search-field');
     await input.fill('neon');
     await input.fill('ink');
-    await expect(page.locator('[data-search-status]')).toContainText('“ink”');
+    // The index loads cold, 800 ms later than usual.
+    await expect(page.locator('[data-search-status]')).toContainText('“ink”', { timeout: COLD_SEARCH_MS });
     const titles = await page.locator('[data-group] li').allTextContents();
     expect(titles.length).toBeGreaterThan(0);
     for (const t of titles.slice(0, 5)) expect(t.toLowerCase()).toMatch(/ink/);
